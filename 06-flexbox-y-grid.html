@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flexbox y Grid · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="flexbox-y-grid">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 11</span><h1>Maquetación con Flexbox y Grid</h1><p class="lede">Tu página ya tiene letra, colores e imágenes livianas, pero todo está apilado de arriba abajo: la marca encima del menú, el retrato encima del texto, una tarjeta debajo de otra. Este capítulo acomoda las cajas. Flexbox ordena una fila o una columna, como la cabecera y las etiquetas; Grid dibuja una cuadrícula de filas y columnas, como la presentación y la galería de proyectos. Y position resuelve lo que se sale de la cuadrícula, como los puntos de la línea de tiempo.</p></header>
+<section><h2>Cómo se maquetaba antes: tablas y <code>float</code></h2><div class="prose"><p>Abre <code>index.html</code> de la carpeta <code>cap05_texto_color_e_imagenes/</code>. Todo se ve bien, pero en una sola columna: la marca «Rocío Andrade» arriba y el menú debajo, el retrato encima de su nombre, Habilidades encima de Formación. Así acomoda el navegador las cajas de bloque cuando nadie le dice otra cosa, como viste en el capítulo 4: una debajo de otra. La <b>maquetación</b> (<i>layout</i>) es decidir dónde va cada caja, y es lo que hace este capítulo. Al terminar, tu página se verá como la de <code>cap06_flexbox_y_grid/</code>, y la única diferencia entre las dos carpetas estará en <code>css/estilos.css</code>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Arreglar una vitrina con lo que hay a mano es posible: una caja de zapatos para levantar un producto, cinta para que otro no se caiga. Funciona, pero cualquier cambio desarma todo. Un mueble con estantes y separadores ajustables hace lo mismo sin trucos, y cuando llega mercancía nueva se mueve un estante. La historia de la maquetación en la web es el paso de la cinta al mueble.</p></div><div class="prose"><p>En los años noventa, CSS casi no existía, y la única forma de poner dos cosas lado a lado era una <b>tabla</b> (<code>table</code>): una tabla invisible, sin bordes, con una celda para el menú y otra para el contenido. Funcionaba, pero era mentir con el marcado: el HTML decía «esto es una tabla de datos», y un lector de pantalla anunciaba filas y columnas donde solo había una página. Ya viste en el capítulo 3 por qué importa que cada etiqueta diga lo que es.</p><p>En los años 2000 llegó el turno de <b><code>float</code></b>, una propiedad pensada para que el texto rodee una imagen, como en una revista. Si a la caja del menú le ponías <code>float: left</code>, el contenido se acomodaba a su lado. Durante una década, casi todos los sitios se armaron así, con trucos para cosas que parecían simples: que dos columnas llegaran a la misma altura o que el pie no se metiera debajo de una caja flotante (el famoso <i>clearfix</i>). <code>float</code> sigue sirviendo para lo que nació, el texto alrededor de una imagen, y para nada más.</p><p>Las dos herramientas de hoy se pensaron para maquetar. <b>Flexbox</b> tuvo su primera versión candidata a estándar en 2012, y <b>Grid</b> llegó a los navegadores principales en 2017. Hoy funcionan en todos, y con ellas el HTML queda semántico y el CSS decide filas, columnas y alturas.</p></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="Tres épocas de la maquetación. Primera, años noventa: tablas, una tabla invisible con celdas para la cabecera, el menú, el contenido y el pie; el marcado dice tabla de datos cuando no lo es. Segunda, años dos mil: float, cajas que flotan a la izquierda y a la derecha como imágenes en un texto, con trucos para limpiar los flotantes y columnas que no llegan a la misma altura. Tercera, desde 2017 en todos los navegadores: Flexbox para filas o columnas y Grid para cuadrículas, herramientas hechas para maquetar.">
+<text x="20" y="24" class="t t-xs t-m">1. AÑOS 90: TABLAS INVISIBLES</text>
+<rect x="20" y="40" width="250" height="180" rx="6" class="caja"/>
+<rect x="30" y="50" width="230" height="34" class="c-apl"/><text x="145" y="72" class="t t-s k-apl" text-anchor="middle">&lt;td colspan="2"&gt; cabecera</text>
+<rect x="30" y="90" width="70" height="90" class="c-apl"/><text x="65" y="138" class="t t-s k-apl" text-anchor="middle">&lt;td&gt;</text>
+<rect x="106" y="90" width="154" height="90" class="c-apl"/><text x="183" y="138" class="t t-s k-apl" text-anchor="middle">&lt;td&gt; contenido</text>
+<rect x="30" y="186" width="230" height="26" class="c-apl"/><text x="145" y="204" class="t t-s k-apl" text-anchor="middle">&lt;td colspan="2"&gt; pie</text>
+<text x="20" y="246" class="t t-s">El marcado dice «tabla de datos»</text>
+<text x="20" y="264" class="t t-s">y no lo es: el lector de pantalla</text>
+<text x="20" y="282" class="t t-s">anuncia filas y columnas sin sentido.</text>
+<text x="320" y="24" class="t t-xs t-m">2. AÑOS 2000: FLOAT</text>
+<rect x="320" y="40" width="250" height="180" rx="6" class="caja"/>
+<rect x="330" y="50" width="230" height="30" class="c-tra"/><text x="445" y="70" class="t t-s k-tra" text-anchor="middle">cabecera</text>
+<rect x="330" y="88" width="70" height="70" class="c-tra"/><text x="365" y="120" class="t t-s k-tra" text-anchor="middle">float:</text><text x="365" y="136" class="t t-s k-tra" text-anchor="middle">left</text>
+<rect x="408" y="88" width="152" height="110" class="c-tra"/><text x="484" y="140" class="t t-s k-tra" text-anchor="middle">contenido</text>
+<path d="M330 158V198H400" class="ln ln-d"/><text x="336" y="182" class="t t-s t-m">hueco</text>
+<rect x="330" y="204" width="230" height="10" class="c-tra"/>
+<text x="320" y="246" class="t t-s">Pensado para que el texto rodee</text>
+<text x="320" y="264" class="t t-s">una imagen. Columnas de distinta</text>
+<text x="320" y="282" class="t t-s">altura y trucos como el «clearfix».</text>
+<text x="620" y="24" class="t t-xs t-m">3. DESDE 2017: FLEXBOX Y GRID</text>
+<rect x="620" y="40" width="260" height="180" rx="6" class="caja"/>
+<rect x="630" y="50" width="240" height="30" rx="4" class="d-casa"/><text x="640" y="70" class="t t-s k-casa">flex: marca ··· menú</text>
+<rect x="630" y="88" width="76" height="110" rx="4" class="d-oper"/>
+<rect x="712" y="88" width="76" height="110" rx="4" class="d-oper"/>
+<rect x="794" y="88" width="76" height="110" rx="4" class="d-oper"/>
+<text x="750" y="148" class="t t-s k-oper" text-anchor="middle">grid</text>
+<rect x="630" y="204" width="240" height="10" rx="2" class="d-casa"/>
+<text x="620" y="246" class="t t-s">Herramientas hechas para maquetar:</text>
+<text x="620" y="264" class="t t-s">el HTML queda semántico y el CSS</text>
+<text x="620" y="282" class="t t-s">decide filas, columnas y alturas.</text>
+<path d="M276 130H314M576 130H614" class="ln" style="stroke-width:2"/>
+<text x="450" y="316" class="t t-s t-m" text-anchor="middle">float sigue sirviendo para lo que nació: que el texto rodee una imagen.</text>
+</svg></div><figcaption><b>Tres épocas de la maquetación.</b> A la izquierda, una tabla invisible de los años noventa: celdas para la cabecera, el menú, el contenido y el pie, y el marcado que dice «tabla» cuando no lo es. En el centro, <code>float</code>: cajas que flotan a un lado, columnas de distinta altura y un hueco que hay que limpiar con trucos. A la derecha, Flexbox para la fila de la cabecera y Grid para las columnas: herramientas hechas para eso.</figcaption></figure></section>
+<section><h2>Flexbox: el eje principal y el eje cruzado</h2><div class="prose"><p>Empecemos por la cabecera. Rocío quiere su nombre a la izquierda y el menú a la derecha, en la misma fila. Es un problema de <b>una dimensión</b>: ordenar cajas a lo largo de una línea. Para eso está el <b>modelo de caja flexible</b> (<i>flexible box layout</i>), Flexbox para los amigos.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una repisa con libros. Puedes ponerlos todos contra la izquierda, todos en el centro o repartidos con el mismo espacio entre ellos; y puedes decidir si se apoyan abajo, si cuelgan de arriba o si se estiran hasta tocar el estante de encima. La repisa es el contenedor; los libros, las cajas. Y si giras la repisa y la pones vertical, las mismas reglas valen de arriba abajo.</p></div><div class="prose"><p>Flexbox se activa en el <b>contenedor</b> (<i>flex container</i>), no en las cajas: con <code>display: flex</code>, sus hijos directos pasan a ser <b>elementos flexibles</b> (<i>flex items</i>) y se ponen en fila. Eso solo ya cambia mucho. La cabecera de Rocío tiene dos hijos, la marca y el <code>nav</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.cabecera {</span>
+<span class="ln">  display: flex;</span>
+<span class="ln">  flex-wrap: wrap;</span>
+<span class="ln">  align-items: center;</span>
+<span class="ln">  justify-content: space-between;</span>
+<span class="ln">  gap: var(--espacio);</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Todo en Flexbox gira alrededor de dos ejes. El <b>eje principal</b> (<i>main axis</i>) es la dirección en que se ponen las cajas; por defecto, de izquierda a derecha. El <b>eje cruzado</b> (<i>cross axis</i>) es el perpendicular, de arriba abajo. La propiedad <code>flex-direction</code> elige el eje principal: <code>row</code> (fila, la opción por defecto), <code>column</code> (columna), y sus versiones al revés, <code>row-reverse</code> y <code>column-reverse</code>. Al cambiar la dirección, los dos ejes giran juntos, y todas las demás propiedades los siguen.</p><p>Hay un detalle que confunde al principio: «izquierda a derecha» vale para idiomas como el español. En árabe o hebreo, que se escriben de derecha a izquierda, <code>row</code> empieza a la derecha. Por eso Flexbox habla de <b>inicio</b> y <b>fin</b> (<code>flex-start</code>, <code>flex-end</code>), no de izquierda y derecha.</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 340" style="min-width:760px" role="img" aria-label="Los dos ejes de Flexbox. A la izquierda, un contenedor con flex-direction row: las cajas van en fila, el eje principal corre de izquierda a derecha, con su inicio y su fin, y el eje cruzado corre de arriba abajo. A la derecha, el mismo contenedor con flex-direction column: las cajas se apilan, el eje principal corre de arriba abajo y el cruzado de izquierda a derecha. Abajo, qué propiedad mueve cada eje: justify-content reparte en el eje principal y align-items alinea en el eje cruzado. Al cambiar la dirección, los ejes giran y las propiedades siguen la regla.">
+<defs>
+<marker id="f06d2-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f06d2-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">FLEX-DIRECTION: ROW (LA OPCIÓN POR DEFECTO)</text>
+<rect x="50" y="54" width="360" height="150" rx="8" class="caja" style="stroke-dasharray:6 4;stroke-width:2"/>
+<rect x="64" y="94" width="80" height="44" rx="20" class="c-tra"/><text x="104" y="121" class="t t-s k-tra" text-anchor="middle">Acuarela</text>
+<rect x="152" y="94" width="88" height="44" rx="20" class="c-tra"/><text x="196" y="121" class="t t-s k-tra" text-anchor="middle">Tipografía</text>
+<rect x="248" y="94" width="68" height="44" rx="20" class="c-tra"/><text x="282" y="121" class="t t-s k-tra" text-anchor="middle">Marca</text>
+<path d="M54 44H404" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#f06d2-p)"/>
+<text x="56" y="38" class="t t-s t-b" style="fill:var(--accent)">eje principal →</text>
+<path d="M36 58V198" style="stroke:var(--good);stroke-width:2.5" marker-end="url(#f06d2-c)"/>
+<text x="30" y="130" class="t t-s t-b" style="fill:var(--good)" text-anchor="middle" transform="rotate(-90 30 130)">eje cruzado</text>
+<text x="56" y="222" class="t t-s t-m">inicio</text><text x="404" y="222" class="t t-s t-m" text-anchor="end">fin</text>
+<text x="490" y="24" class="t t-xs t-m">FLEX-DIRECTION: COLUMN</text>
+<rect x="520" y="54" width="200" height="190" rx="8" class="caja" style="stroke-dasharray:6 4;stroke-width:2"/>
+<rect x="534" y="66" width="96" height="40" rx="18" class="c-tra"/><text x="582" y="91" class="t t-s k-tra" text-anchor="middle">Acuarela</text>
+<rect x="534" y="114" width="96" height="40" rx="18" class="c-tra"/><text x="582" y="139" class="t t-s k-tra" text-anchor="middle">Tipografía</text>
+<rect x="534" y="162" width="96" height="40" rx="18" class="c-tra"/><text x="582" y="187" class="t t-s k-tra" text-anchor="middle">Marca</text>
+<path d="M506 58V240" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#f06d2-p)"/>
+<text x="500" y="150" class="t t-s t-b" style="fill:var(--accent)" text-anchor="middle" transform="rotate(-90 500 150)">eje principal</text>
+<path d="M524 44H716" style="stroke:var(--good);stroke-width:2.5" marker-end="url(#f06d2-c)"/>
+<text x="526" y="38" class="t t-s t-b" style="fill:var(--good)">eje cruzado →</text>
+<text x="740" y="80" class="t t-s">Las cajas se</text>
+<text x="740" y="98" class="t t-s">apilan: el eje</text>
+<text x="740" y="116" class="t t-s">principal gira</text>
+<text x="740" y="134" class="t t-s">y el cruzado</text>
+<text x="740" y="152" class="t t-s">con él.</text>
+<rect x="20" y="262" width="860" height="66" rx="8" class="caja"/>
+<text x="36" y="286" class="t t-s t-mono t-b" style="fill:var(--accent)">justify-content</text>
+<text x="170" y="286" class="t t-s">reparte las cajas y el espacio libre a lo largo del eje principal</text>
+<text x="36" y="312" class="t t-s t-mono t-b" style="fill:var(--good)">align-items</text>
+<text x="170" y="312" class="t t-s">las ubica en el eje cruzado (arriba, al centro, abajo o estiradas)</text>
+</svg></div><figcaption><b>Los dos ejes de Flexbox.</b> A la izquierda, un contenedor con <code>flex-direction: row</code>: tres etiquetas en fila, el eje principal en azul de izquierda a derecha, con su inicio y su fin, y el eje cruzado en verde de arriba abajo. A la derecha, el mismo contenedor con <code>flex-direction: column</code>: las etiquetas apiladas y los dos ejes girados. Abajo, qué propiedad mueve cada eje: <code>justify-content</code> el principal y <code>align-items</code> el cruzado.</figcaption></figure></section>
+<section><h2>Alinear, distribuir y repartir el espacio con <code>flex</code></h2><div class="prose"><p>Con las cajas en fila, falta decidir dónde se ubican. Tres propiedades del contenedor y una de las cajas lo resuelven casi todo.</p><p><b><code>justify-content</code></b> reparte el espacio libre a lo largo del eje principal. <code>flex-start</code> junta todo al inicio, <code>center</code> en el medio y <code>flex-end</code> al final. <code>space-between</code> pega la primera caja al inicio y la última al fin, y reparte el resto entre ellas: es la línea que pone la marca de Rocío a la izquierda y el menú a la derecha. <code>space-around</code> le da a cada caja el mismo margen a los dos lados, y <code>space-evenly</code> deja todos los huecos iguales, también los de los bordes.</p><p><b><code>align-items</code></b> ubica las cajas en el eje cruzado. Por defecto vale <code>stretch</code>: cada caja se estira hasta la altura de la fila. <code>center</code> las centra, que es lo que usa la cabecera para que la marca, con letra más grande, quede alineada con el menú. También están <code>flex-start</code>, <code>flex-end</code> y <code>baseline</code>, que alinea la línea base del texto de cada caja.</p><p><b><code>flex-wrap</code></b> decide qué pasa cuando las cajas no caben. Con <code>nowrap</code>, la opción por defecto, todas van en una línea aunque se aprieten o se salgan. Con <code>wrap</code>, las que no caben pasan a la línea siguiente. Las etiquetas de Habilidades lo usan: cinco píldoras de distinto ancho que se acomodan en las líneas que hagan falta. Y <b><code>gap</code></b> pone un hueco fijo entre las cajas, sin sumar margen en los bordes.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.etiquetas {</span>
+<span class="ln">  display: flex;</span>
+<span class="ln">  flex-wrap: wrap;</span>
+<span class="ln">  gap: 0.5rem;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La propiedad que va <b>en las cajas</b> es <b><code>flex</code></b>, y decide quién se queda con el espacio libre. Con <code>flex: none</code>, la caja mide lo que su contenido. Con <code>flex: 1</code>, crece para llenar el espacio que sobra. Si una caja tiene <code>flex: 1</code> y otra <code>flex: 2</code>, el espacio se reparte en tres partes: una para la primera y dos para la segunda. Es la forma de decir «el buscador ocupa todo lo que deja libre el botón», sin calcular anchos. Cuando una caja crece, <code>justify-content</code> deja de notarse: ya no queda espacio libre que repartir.</p></div><figure class="fig fig-comparacion" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="Los valores de justify-content y el reparto con flex, con tres cajas en una fila. flex-start: las tres juntas al inicio. center: juntas en el medio. flex-end: juntas al final. space-between: la primera al inicio, la última al final y el espacio libre repartido entre ellas; así queda la cabecera de Rocío. space-around: cada caja con el mismo margen a los dos lados, así que los bordes quedan con la mitad. space-evenly: espacios exactamente iguales, también en los bordes. Abajo, el reparto con la propiedad flex: si la caja del medio tiene flex 1, se queda con todo el espacio libre; si dos cajas tienen flex 1 y flex 2, la segunda recibe el doble de espacio libre que la primera.">
+<text x="20" y="24" class="t t-xs t-m">JUSTIFY-CONTENT: EL ESPACIO LIBRE EN EL EJE PRINCIPAL</text>
+<g class="t t-s t-mono">
+<text x="20" y="58">flex-start</text><text x="20" y="102">center</text><text x="20" y="146">flex-end</text>
+<text x="20" y="190">space-between</text><text x="20" y="234">space-around</text><text x="20" y="278">space-evenly</text>
+</g>
+<rect x="150" y="40" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="154" y="44" width="60" height="22" rx="4" class="c-tra"/><rect x="218" y="44" width="60" height="22" rx="4" class="c-tra"/><rect x="282" y="44" width="60" height="22" rx="4" class="c-tra"/>
+<rect x="150" y="84" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="294" y="88" width="60" height="22" rx="4" class="c-tra"/><rect x="358" y="88" width="60" height="22" rx="4" class="c-tra"/><rect x="422" y="88" width="60" height="22" rx="4" class="c-tra"/>
+<rect x="150" y="128" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="438" y="132" width="60" height="22" rx="4" class="c-tra"/><rect x="502" y="132" width="60" height="22" rx="4" class="c-tra"/><rect x="566" y="132" width="60" height="22" rx="4" class="c-tra"/>
+<rect x="150" y="172" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="154" y="176" width="60" height="22" rx="4" class="c-tra"/><rect x="360" y="176" width="60" height="22" rx="4" class="c-tra"/><rect x="566" y="176" width="60" height="22" rx="4" class="c-tra"/>
+<rect x="150" y="216" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="203" y="220" width="60" height="22" rx="4" class="c-tra"/><rect x="360" y="220" width="60" height="22" rx="4" class="c-tra"/><rect x="517" y="220" width="60" height="22" rx="4" class="c-tra"/>
+<rect x="150" y="260" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="227" y="264" width="60" height="22" rx="4" class="c-tra"/><rect x="360" y="264" width="60" height="22" rx="4" class="c-tra"/><rect x="493" y="264" width="60" height="22" rx="4" class="c-tra"/>
+<text x="650" y="58" class="t t-s">todo al inicio (por defecto)</text>
+<text x="650" y="102" class="t t-s">juntas, en el medio</text>
+<text x="650" y="146" class="t t-s">todo al final</text>
+<text x="650" y="190" class="t t-s t-b">extremos pegados a los bordes:</text>
+<text x="650" y="206" class="t t-s t-b">la cabecera de Rocío</text>
+<text x="650" y="234" class="t t-s">mismo margen a cada lado</text>
+<text x="650" y="278" class="t t-s">huecos iguales, también afuera</text>
+<text x="20" y="326" class="t t-xs t-m">FLEX: QUIÉN SE QUEDA CON EL ESPACIO LIBRE</text>
+<rect x="150" y="340" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="154" y="344" width="60" height="22" rx="4" class="c-tra"/><rect x="218" y="344" width="344" height="22" rx="4" class="d-casa"/><rect x="566" y="344" width="60" height="22" rx="4" class="c-tra"/>
+<text x="390" y="360" class="t t-s t-mono k-casa" text-anchor="middle">flex: 1</text>
+<text x="20" y="360" class="t t-s">una que crece</text>
+<rect x="150" y="380" width="480" height="30" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="154" y="384" width="60" height="22" rx="4" class="c-tra"/><rect x="218" y="384" width="133" height="22" rx="4" class="d-casa"/><rect x="355" y="384" width="271" height="22" rx="4" class="d-oper"/>
+<text x="284" y="400" class="t t-s t-mono k-casa" text-anchor="middle">flex: 1</text>
+<text x="488" y="400" class="t t-s t-mono k-oper" text-anchor="middle">flex: 2</text>
+<text x="20" y="400" class="t t-s">1 parte y 2 partes</text>
+<text x="650" y="360" class="t t-s">se estira hasta llenar la fila</text>
+<text x="650" y="392" class="t t-s">el espacio se reparte en</text>
+<text x="650" y="408" class="t t-s">3 partes: 1 y 2</text>
+</svg></div><figcaption><b>Los valores de <code>justify-content</code> y el reparto con <code>flex</code>.</b> Seis filas con las mismas tres cajas: <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code> (la cabecera de Rocío), <code>space-around</code> y <code>space-evenly</code>, cada una con su espacio libre en otro lugar. Abajo, dos filas con <code>flex</code>: una caja con <code>flex: 1</code> que se estira hasta llenar la fila, y dos cajas con <code>flex: 1</code> y <code>flex: 2</code> que se reparten el espacio en una parte y dos partes.</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Editor visual de Flexbox: cambia dirección, alineación y reparto y mira moverse las cajas</h3></div><p class="hint">Las cajas son las cinco etiquetas de Habilidades o las dos de la cabecera de Rocío, dentro de un contenedor con <code>display: flex</code>. Cambia <code>flex-direction</code> y mira girar los ejes; prueba cada valor de <code>justify-content</code> y <code>align-items</code>; achica el contenedor y compara <code>nowrap</code> con <code>wrap</code>; dale <code>flex: 1</code> a la caja resaltada. Debajo aparece el CSS que resulta, listo para copiar.</p><style>
+[id="06-lab-1"] .p06a-pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+[id="06-lab-1"] .p06a-escena{position:relative;padding:26px 8px 8px 26px;margin-top:10px;overflow-x:auto}
+[id="06-lab-1"] .p06a-caja{min-height:190px;border:2px dashed var(--accent);border-radius:10px;padding:8px;background:var(--paper);transition:width .2s}
+@media (prefers-reduced-motion: reduce){[id="06-lab-1"] .p06a-caja,[id="06-lab-1"] .p06a-item{transition:none}}
+[id="06-lab-1"] .p06a-item{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:4px 12px;font:600 .85rem var(--f-display);color:var(--ink);white-space:nowrap;transition:all .2s;min-width:0}
+[id="06-lab-1"] .p06a-item.marca{border-radius:6px;font-family:Georgia,serif;font-size:1rem}
+[id="06-lab-1"] .p06a-item.crece{background:var(--accent-soft);border-color:var(--accent)}
+[id="06-lab-1"] .p06a-eje{position:absolute;font:700 .72rem var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+[id="06-lab-1"] .p06a-eje.pri{color:var(--accent)}
+[id="06-lab-1"] .p06a-eje.cru{color:var(--good)}
+[id="06-lab-1"] .p06a-css{margin:10px 0 0;font:500 .8rem/1.5 var(--f-mono);background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre}
+</style>
+<p class="hint">Las cajas son los elementos de la página de Rocío y el recuadro punteado es su contenedor con <code>display: flex</code>. Lo que cambias se aplica con CSS de verdad: el navegador acomoda las cajas.</p>
+<div class="p06a-pre btns" id="p06a-pre" role="group" aria-label="Ejemplo"><button type="button" data-p="etiquetas" aria-pressed="true">Las etiquetas de Habilidades</button><button type="button" data-p="cabecera" aria-pressed="false">La cabecera</button></div>
+<div class="opciones">
+  <label>flex-direction (el eje principal)<select id="p06a-dir"><option>row</option><option>row-reverse</option><option>column</option><option>column-reverse</option></select></label>
+  <label>justify-content (en el eje principal)<select id="p06a-jc"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select></label>
+  <label>align-items (en el eje cruzado)<select id="p06a-ai"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option><option>baseline</option></select></label>
+  <label>flex-wrap<select id="p06a-wrap"><option>nowrap</option><option>wrap</option></select></label>
+  <label>Reparto: la caja resaltada lleva<select id="p06a-flex"><option value="0">flex: none (no crece)</option><option value="1">flex: 1 (crece)</option><option value="2">flex: 2 (crece el doble)</option></select></label>
+</div>
+<div class="ctls" style="margin-top:8px">
+  <label class="ctl">gap <output id="p06a-gap-o">8 px</output><input type="range" id="p06a-gap" min="0" max="32" step="4" value="8"></label>
+  <label class="ctl">Ancho del contenedor <output id="p06a-w-o">100 %</output><input type="range" id="p06a-w" min="40" max="100" step="5" value="100"></label>
+</div>
+<div class="p06a-escena">
+  <span class="p06a-eje pri" id="p06a-epri"></span><span class="p06a-eje cru" id="p06a-ecru"></span>
+  <div class="p06a-caja" id="p06a-caja"></div>
+</div>
+<pre class="p06a-css" id="p06a-css" aria-label="El CSS que resulta"></pre>
+<div class="readout texto" id="p06a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>El editor de Flexbox de las herramientas del navegador</h3></div><p>Chrome y Edge traen un editor de Flexbox con botones. Vas a usarlo sobre la cabecera de Rocío. Necesitas la carpeta <code>cap06_flexbox_y_grid/</code> del proyecto.</p><ol class="steps"><li><span>Abre <code>index.html</code> y haz clic derecho sobre «Rocío Andrade», arriba a la izquierda. Elige <b>Inspeccionar</b>.</span></li><li><span>En el panel <b>Elementos</b> (<i>Elements</i>), sube un nivel hasta <code>&lt;header class="cabecera"&gt;</code>. A su lado verás una insignia que dice <code>flex</code>. Haz clic en ella: la página dibuja el contorno del contenedor y de sus dos cajas.</span></li><li><span>En el panel <b>Estilos</b> (<i>Styles</i>), busca la regla <code>.cabecera</code>. Junto a <code>display: flex</code> hay un botón pequeño con un ícono de cuadrícula: es el editor de Flexbox. Ábrelo.</span></li><li><span>Prueba los botones de <code>justify-content</code> uno por uno y mira la página. Después prueba <code>flex-direction: column</code>.</span></li><li><span>Deja la combinación que más te guste y mira cómo cambió la regla en <b>Estilos</b>. Selecciona las líneas nuevas y cópialas.</span></li><li><span>Recarga la página.</span></li></ol><p><b>Qué observar:</b> cada botón cambia una línea de CSS y la página se reacomoda al instante. Con <code>column</code>, la marca y el menú se apilan como en la carpeta del capítulo 5, y <code>justify-content</code> pasa a mover las cajas de arriba abajo, porque el eje principal giró. Las líneas copiadas son CSS normal: podrías pegarlas en <code>css/estilos.css</code>. Al recargar, todo vuelve a su lugar, porque los cambios solo existían en tu navegador. Firefox tiene una herramienta parecida en su inspector, con su propia insignia <code>flex</code>.</p></div></section>
+<section><h2>Grid: filas, columnas y huecos</h2><div class="prose"><p>Flexbox ordena una línea. Pero la presentación de Rocío es otra cosa: el retrato en una columna y su nombre, su oficio y su botón en otra, alineados. Y la galería de proyectos son tarjetas en filas y columnas a la vez. Son problemas de <b>dos dimensiones</b>, y para eso está el <b>diseño de cuadrícula</b> (<i>grid layout</i>), Grid.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una hoja de cálculo tiene filas y columnas numeradas, y una celda se nombra por su fila y su columna. Si quieres un título que ocupe tres columnas, combinas tres celdas. Grid es eso para tu página: dibujas la cuadrícula en el contenedor y después dices qué caja ocupa qué celdas.</p></div><div class="prose"><p>Como en Flexbox, se activa en el contenedor, con <code>display: grid</code>. Después se dibujan las columnas con <b><code>grid-template-columns</code></b> y, si hace falta, las filas con <b><code>grid-template-rows</code></b>: una medida por cada <b>pista</b> (<i>track</i>), es decir, por cada columna o fila. La presentación de Rocío tiene dos columnas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.presentacion {</span>
+<span class="ln">  display: grid;</span>
+<span class="ln">  grid-template-columns: auto 1fr;</span>
+<span class="ln">  gap: calc(var(--espacio) * 2);</span>
+<span class="ln">  align-items: center;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>auto</code> hace que la primera columna mida lo que mide su contenido, el retrato de 16rem. <code>1fr</code> le da a la segunda todo lo que sobra; en la sección siguiente verás qué es <code>fr</code>. Las cajas hijas se ubican solas, una por <b>celda</b> (<i>cell</i>), en orden: el <code>picture</code> en la primera, el bloque de texto en la segunda. <code>gap</code> pone el hueco entre columnas y filas, y <code>align-items: center</code> centra el texto a la altura del retrato. Habilidades y Formación usan la misma idea con dos columnas iguales, <code>1fr 1fr</code>, dentro de <code>.dos-columnas</code>.</p><p>Entre pista y pista hay <b>líneas</b> (<i>grid lines</i>), numeradas desde 1. Una cuadrícula de tres columnas tiene cuatro líneas verticales: la 1 a la izquierda de todo y la 4 a la derecha. Con ellas, una caja puede ocupar más de una celda: <code>grid-column: 2 / 4</code> quiere decir «de la línea 2 a la línea 4», dos columnas. También se cuenta desde el final con números negativos: <code>-1</code> es siempre la última línea, así que <code>grid-column: 1 / -1</code> ocupa todo el ancho, sin importar cuántas columnas haya. Varias celdas juntas forman un <b>área</b> (<i>grid area</i>).</p></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:760px" role="img" aria-label="Las partes de una cuadrícula de Grid. Una cuadrícula de tres columnas y tres filas con huecos entre ellas. Las líneas verticales están numeradas de 1 a 4 arriba, y de menos 4 a menos 1 abajo, contando desde el final; las horizontales de 1 a 4 a la izquierda. Se señalan una pista, que es una columna o una fila completa; una celda, la unión de una fila y una columna; un área, un rectángulo de varias celdas, que va de la línea de columna 2 a la 4 y de la fila 2 a la 4; y el hueco, el espacio entre pistas que pone gap. A la derecha, el CSS: display grid, grid-template-columns 16rem 1fr 1fr, gap 1rem, y para el área grid-column 2 barra 4 y grid-row 2 barra 4.">
+<g class="t t-s t-mono t-b">
+<text x="60" y="34" text-anchor="middle">1</text><text x="236" y="34" text-anchor="middle">2</text><text x="384" y="34" text-anchor="middle">3</text><text x="532" y="34" text-anchor="middle">4</text>
+<text x="60" y="352" text-anchor="middle" class="t-m">-4</text><text x="236" y="352" text-anchor="middle" class="t-m">-3</text><text x="384" y="352" text-anchor="middle" class="t-m">-2</text><text x="532" y="352" text-anchor="middle" class="t-m">-1</text>
+<text x="40" y="58" text-anchor="end">1</text><text x="40" y="146" text-anchor="end">2</text><text x="40" y="240" text-anchor="end">3</text><text x="40" y="332" text-anchor="end">4</text>
+</g>
+<rect x="60" y="54" width="164" height="80" class="c-tra"/>
+<rect x="248" y="54" width="124" height="80" class="caja"/>
+<rect x="396" y="54" width="136" height="80" class="caja"/>
+<rect x="60" y="146" width="164" height="82" class="caja"/>
+<rect x="60" y="240" width="164" height="88" class="caja"/>
+<rect x="248" y="146" width="284" height="182" class="d-casa"/>
+<rect x="224" y="54" width="24" height="274" class="d-sis" style="opacity:.6"/>
+<path d="M60 44V338M236 44V338M384 44V338M532 44V338" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M50 54H542M50 140H542M50 234H542M50 328H542" class="ln ln-d" style="stroke-width:1.2"/>
+<text x="142" y="90" class="t t-s t-b k-tra" text-anchor="middle">celda</text>
+<text x="142" y="108" class="t t-s k-tra" text-anchor="middle">fila 1, columna 1</text>
+<text x="390" y="272" class="t t-s t-b k-casa" text-anchor="middle">área</text>
+<text x="390" y="290" class="t t-s k-casa" text-anchor="middle">columnas 2 a 4, filas 2 a 4</text>
+<text x="210" y="192" class="t t-s t-b k-sis" text-anchor="end">hueco (gap) →</text>
+<path d="M66 366H222" class="ln s-tra" style="stroke-width:3"/>
+<text x="66" y="384" class="t t-s k-tra">pista: la columna 1</text>
+<rect x="580" y="54" width="300" height="176" rx="8" class="caja"/>
+<text x="594" y="78" class="t t-s t-mono">.cuadricula {</text>
+<text x="606" y="98" class="t t-s t-mono">  display: grid;</text>
+<text x="606" y="118" class="t t-s t-mono">  grid-template-columns:</text>
+<text x="618" y="138" class="t t-s t-mono">    16rem 1fr 1fr;</text>
+<text x="606" y="158" class="t t-s t-mono">  gap: 1rem;</text>
+<text x="594" y="178" class="t t-s t-mono">}</text>
+<text x="594" y="202" class="t t-s t-mono k-casa">.area { grid-column: 2 / 4;</text>
+<text x="594" y="220" class="t t-s t-mono k-casa">        grid-row: 2 / 4; }</text>
+<text x="580" y="262" class="t t-s">Las líneas se cuentan desde 1.</text>
+<text x="580" y="280" class="t t-s">Desde el final, con negativos:</text>
+<text x="580" y="298" class="t t-s">-1 es siempre la última línea.</text>
+<text x="580" y="322" class="t t-s">«2 / 4» es «de la línea 2 a la 4»:</text>
+<text x="580" y="340" class="t t-s">ocupa dos pistas.</text>
+</svg></div><figcaption><b>Las partes de una cuadrícula.</b> Tres columnas y tres filas con huecos entre ellas. Arriba, las líneas verticales numeradas de 1 a 4; abajo, las mismas contadas desde el final, de -4 a -1; a la izquierda, las horizontales. En color, una celda (fila 1, columna 1), una pista (la columna 1 entera), un área que va de la línea 2 a la 4 en columnas y en filas, y el hueco que pone <code>gap</code>. A la derecha, el CSS de la cuadrícula y del área.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Las insignias <code>grid</code> y la superposición de la cuadrícula</h3></div><p>Vas a ver la cuadrícula de la presentación de Rocío dibujada encima de la página, con sus líneas numeradas, y después la de los proyectos. Usa la carpeta <code>cap06_flexbox_y_grid/</code>.</p><ol class="steps"><li><span>Abre <code>index.html</code>, haz clic derecho sobre el nombre «Rocío Andrade» grande y elige <b>Inspeccionar</b>.</span></li><li><span>En <b>Elementos</b>, sube hasta <code>&lt;section class="presentacion"&gt;</code> y haz clic en su insignia <code>grid</code>. La página dibuja la cuadrícula encima: las dos columnas, el hueco rayado y los números de las líneas.</span></li><li><span>Abre la pestaña <b>Diseño</b> (<i>Layout</i>), junto a <b>Estilos</b> y <b>Calculado</b>. En <b>Configuración de superposición</b> (<i>Overlay display settings</i>), activa y desactiva <b>Mostrar números de línea</b> (<i>Show line numbers</i>) y <b>Mostrar tamaños de pista</b> (<i>Show track sizes</i>).</span></li><li><span>Con los tamaños de pista visibles, cambia el ancho de la ventana del navegador y mira cómo cambian los números.</span></li><li><span>Abre <code>proyectos.html</code>, inspecciona una tarjeta y activa la insignia <code>grid</code> de <code>&lt;ul class="proyectos"&gt;</code>. Achica la ventana hasta que la tercera tarjeta baje.</span></li></ol><p><b>Qué observar:</b> la primera columna de la presentación mide siempre 256 px, el retrato, y la segunda cambia con la ventana: es la que tiene <code>1fr</code>. Las líneas van del 1 al 3, y también aparecen los negativos. En proyectos, las columnas se reducen de tres a dos, y a una, sin ninguna consulta de medios; los tamaños de pista muestran que todas las columnas miden lo mismo. Fíjate también en lo que falla: si la ventana es angosta, la presentación no cambia a una columna y el texto queda apretado contra el retrato. Eso lo arregla el capítulo 7.</p></div></section>
+<section><h2>Áreas con nombre y <code>fr</code></h2><div class="prose"><p>La unidad <b><code>fr</code></b> (<i>fraction</i>, fracción) es una parte del espacio que queda libre. El navegador primero resta lo que tiene medida fija y los huecos, y reparte el resto entre las <code>fr</code>. Con <code>grid-template-columns: 16rem 1fr 1fr</code> en un contenedor de 960 píxeles y huecos de 16, la primera columna toma 256 píxeles, los dos huecos 32, y quedan 672 que se dividen en dos partes de 336. Con <code>1fr 2fr</code>, la segunda columna recibe el doble que la primera. Es el mismo reparto que <code>flex: 1</code> y <code>flex: 2</code>, aplicado a columnas.</p><p>Con los números de línea se puede ubicar todo, pero hay una forma más fácil de leer: ponerle <b>nombre a las áreas</b>. Con <code>grid-template-areas</code>, dibujas la cuadrícula con palabras, una línea entre comillas por cada fila, y después cada caja dice en qué área va con <code>grid-area</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">body {</span>
+<span class="ln">  display: grid;</span>
+<span class="ln">  grid-template-columns: 16rem 1fr 1fr;</span>
+<span class="ln">  grid-template-areas:</span>
+<span class="ln">    "cabecera    cabecera    cabecera"</span>
+<span class="ln">    "retrato     texto       texto"</span>
+<span class="ln">    "experiencia experiencia experiencia"</span>
+<span class="ln">    "habilidades formacion   formacion"</span>
+<span class="ln">    "pie         pie         pie";</span>
+<span class="ln">  gap: 1rem;</span>
+<span class="ln">}</span>
+<span class="ln">.retrato { grid-area: retrato; }</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El texto es un dibujo de la página: quien lo lee ve dónde va cada cosa sin hacer cuentas. Un punto (<code>.</code>) deja una celda vacía. Y hay una regla que el navegador hace cumplir: <b>cada área tiene que ser un rectángulo</b>. Si dibujas una L, la declaración entera no vale, el navegador la descarta y las cajas se acomodan solas, una por celda. Rocío no usa áreas con nombre en su página, porque con dos cuadrículas pequeñas le basta <code>grid-template-columns</code>; pero en una página con más regiones son la forma más clara, y en el capítulo 7 sirven para cambiar la maquetación entera según el ancho cambiando solo el dibujo.</p></div><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:780px" role="img" aria-label="Áreas con nombre y la unidad fr. A la izquierda, el texto de grid-template-areas en cinco líneas entre comillas: cabecera cabecera cabecera; retrato texto texto; experiencia experiencia experiencia; habilidades formacion formacion; pie pie pie. En el centro, el mismo dibujo convertido en la página: cada nombre ocupa su rectángulo. A la derecha, cómo se reparte el ancho con 16rem 1fr 1fr en un contenedor de 960 píxeles con huecos de 16: la primera columna toma 256, los huecos 32, y quedan 672 que fr divide en dos partes de 336. Abajo, la cuadrícula automática de proyectos: repeat auto-fit minmax 16rem 1fr pone tres tarjetas por fila en una pantalla ancha y dos en una más angosta, sin consultas de medios.">
+<text x="20" y="24" class="t t-xs t-m">1. LAS ÁREAS SE DIBUJAN CON TEXTO</text>
+<rect x="20" y="36" width="300" height="140" rx="8" class="caja"/>
+<g class="t t-s t-mono">
+<text x="32" y="58">grid-template-areas:</text>
+<text x="44" y="80" class="k-apl">"cabecera cabecera cabecera"</text>
+<text x="44" y="100"><tspan class="k-sis">"retrato</tspan> <tspan class="k-fis">texto texto"</tspan></text>
+<text x="44" y="120" class="k-oper">"experiencia experiencia …"</text>
+<text x="44" y="140"><tspan class="k-tra">"habilidades</tspan> <tspan class="k-casa">formacion …"</tspan></text>
+<text x="44" y="160" class="k-inet">"pie pie pie"</text>
+</g>
+<path d="M326 106H354" class="ln" style="stroke-width:2"/>
+<text x="360" y="24" class="t t-xs t-m">2. Y SE VUELVEN LA PÁGINA</text>
+<rect x="360" y="36" width="260" height="26" rx="4" class="c-apl"/><text x="490" y="54" class="t t-s k-apl" text-anchor="middle">cabecera</text>
+<rect x="360" y="66" width="70" height="40" rx="4" class="d-sis"/><text x="395" y="90" class="t t-s k-sis" text-anchor="middle">retrato</text>
+<rect x="434" y="66" width="186" height="40" rx="4" class="c-fis"/><text x="527" y="90" class="t t-s k-fis" text-anchor="middle">texto</text>
+<rect x="360" y="110" width="260" height="26" rx="4" class="d-oper"/><text x="490" y="128" class="t t-s k-oper" text-anchor="middle">experiencia</text>
+<rect x="360" y="140" width="70" height="26" rx="4" class="c-tra"/><text x="395" y="158" class="t t-s k-tra" text-anchor="middle">habilid.</text>
+<rect x="434" y="140" width="186" height="26" rx="4" class="d-casa"/><text x="527" y="158" class="t t-s k-casa" text-anchor="middle">formacion</text>
+<rect x="360" y="170" width="260" height="20" rx="4" class="d-inet"/><text x="490" y="184" class="t t-s k-inet" text-anchor="middle">pie</text>
+<text x="660" y="24" class="t t-xs t-m">3. 16REM 1FR 1FR EN 960 PX</text>
+<rect x="660" y="40" width="64" height="36" rx="3" class="d-sis"/><text x="692" y="62" class="t t-s t-mono" text-anchor="middle">256</text>
+<rect x="728" y="40" width="72" height="36" rx="3" class="c-fis"/><text x="764" y="62" class="t t-s t-mono" text-anchor="middle">336</text>
+<rect x="804" y="40" width="72" height="36" rx="3" class="c-fis"/><text x="840" y="62" class="t t-s t-mono" text-anchor="middle">336</text>
+<text x="660" y="98" class="t t-s">960 − 256 − 2 huecos de 16</text>
+<text x="660" y="116" class="t t-s">= 672 libres → 2 fr de 336</text>
+<text x="660" y="140" class="t t-s t-m">fr = una parte del espacio</text>
+<text x="660" y="156" class="t t-s t-m">que queda después de lo fijo</text>
+<text x="20" y="232" class="t t-xs t-m">4. LA CUADRÍCULA DE PROYECTOS: REPEAT(AUTO-FIT, MINMAX(16REM, 1FR))</text>
+<rect x="20" y="246" width="520" height="110" rx="8" class="caja" style="stroke-dasharray:6 4"/>
+<rect x="32" y="258" width="160" height="86" rx="6" class="d-oper"/><text x="112" y="306" class="t t-s k-oper" text-anchor="middle">Cuentos del río</text>
+<rect x="200" y="258" width="160" height="86" rx="6" class="d-oper"/><text x="280" y="306" class="t t-s k-oper" text-anchor="middle">Mercado de flores</text>
+<rect x="368" y="258" width="160" height="86" rx="6" class="d-oper"/><text x="448" y="306" class="t t-s k-oper" text-anchor="middle">El café de la esquina</text>
+<text x="20" y="376" class="t t-s">Ancho: caben tres de al menos 16rem → tres columnas.</text>
+<rect x="580" y="246" width="300" height="160" rx="8" class="caja" style="stroke-dasharray:6 4"/>
+<rect x="592" y="258" width="134" height="66" rx="6" class="d-oper"/><text x="659" y="295" class="t t-s k-oper" text-anchor="middle">Cuentos…</text>
+<rect x="734" y="258" width="134" height="66" rx="6" class="d-oper"/><text x="801" y="295" class="t t-s k-oper" text-anchor="middle">Mercado…</text>
+<rect x="592" y="330" width="134" height="66" rx="6" class="d-oper"/><text x="659" y="367" class="t t-s k-oper" text-anchor="middle">El café…</text>
+<text x="20" y="396" class="t t-s">Más angosto: caben dos → la tercera baja sola. Sin @media.</text>
+</svg></div><figcaption><b>Áreas con nombre y <code>fr</code>.</b> ① El texto de <code>grid-template-areas</code> con las cinco filas de la página de Rocío, cada nombre de un color. ② El mismo dibujo convertido en la página: cada nombre ocupa su rectángulo. ③ Cómo se reparte el ancho con <code>16rem 1fr 1fr</code> en 960 píxeles: 256 para el retrato y 336 para cada <code>fr</code>. ④ La cuadrícula de proyectos con <code>repeat(auto-fit, minmax(16rem, 1fr))</code>: tres tarjetas por fila en una pantalla ancha y dos en una más angosta, sin consultas de medios.</figcaption></figure><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Editor visual de Grid: dibuja las áreas de la página personal y mira el CSS que resulta</h3></div><p class="hint">Un tablero de tres columnas y cinco filas. Elige un área de la página de Rocío (cabecera, retrato, texto, experiencia, habilidades, formación o pie) y pinta celdas; a la derecha, la vista previa se acomoda con <code>grid-template-areas</code> de verdad, y abajo aparece el CSS. Cambia el ancho de las columnas, prueba el ejemplo en forma de L y mira qué hace el navegador cuando un área no es un rectángulo.</p><style>
+[id="06-lab-2"] .p06b-pal{display:flex;flex-wrap:wrap;gap:6px}
+[id="06-lab-2"] .p06b-pal button{border-left:8px solid var(--line)}
+[id="06-lab-2"] .p06b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:10px;align-items:start}
+[id="06-lab-2"] .p06b-tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+[id="06-lab-2"] .p06b-tablero button{min-height:42px;border:1.5px dashed var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 .72rem var(--f-mono);cursor:pointer;padding:2px;overflow-wrap:anywhere}
+[id="06-lab-2"] .p06b-vista{display:grid;gap:6px;min-height:240px;padding:6px;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+[id="06-lab-2"] .p06b-vista div{border-radius:6px;padding:6px;font:600 .78rem var(--f-body);color:var(--ink);min-width:0;overflow-wrap:anywhere}
+[id="06-lab-2"] .p06b-css{margin:10px 0 0;font:500 .8rem/1.5 var(--f-mono);background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre}
+[id="06-lab-2"] .p06b-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+</style>
+<p class="hint">Elige un área de la página de Rocío y haz clic en las celdas del tablero para pintarla. Cada área debe ser un rectángulo. La vista previa usa <code>grid-template-areas</code> de verdad: si el texto no es válido, el navegador lo descarta y verás las cajas acomodarse solas, una por celda.</p>
+<div class="p06b-pal btns" id="p06b-pal" role="group" aria-label="Área para pintar"></div>
+<div class="opciones" style="margin-top:8px">
+  <label>grid-template-columns<select id="p06b-col"><option>16rem 1fr 1fr</option><option>1fr 1fr 1fr</option><option>1fr 2fr 1fr</option><option>auto 1fr 1fr</option></select></label>
+  <label>Ejemplos<select id="p06b-ej"><option value="">Elige uno…</option><option value="rocio">La página de Rocío</option><option value="movil">Una sola columna</option><option value="roto">Un área en forma de L (no vale)</option><option value="vacio">Tablero vacío</option></select></label>
+</div>
+<div class="p06b-cols">
+  <div><p class="p06b-t">Tablero: 3 columnas × 5 filas</p><div class="p06b-tablero" id="p06b-tab"></div></div>
+  <div><p class="p06b-t">Vista previa</p><div class="p06b-vista" id="p06b-vista"></div></div>
+</div>
+<pre class="p06b-css" id="p06b-css" aria-label="El CSS que resulta"></pre>
+<div class="readout texto" id="p06b-out" aria-live="polite"></div></div></section>
+<section><h2><code>gap</code>, y cuándo usar Flexbox y cuándo Grid</h2><div class="prose"><p><b><code>gap</code></b> ya apareció varias veces: pone un hueco entre filas y columnas, en Grid y en Flexbox, y nunca en los bordes de afuera. Con un valor, el mismo hueco en las dos direcciones; con dos, primero el de las filas y después el de las columnas. <code>.dos-columnas</code> usa <code>gap: 0 calc(var(--espacio) * 2)</code>: nada entre filas y dos espacios entre columnas. Antes de <code>gap</code> se usaban márgenes en cada caja, y siempre sobraba uno en la última.</p><p>La galería de proyectos tiene la línea más útil del capítulo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.proyectos {</span>
+<span class="ln">  display: grid;</span>
+<span class="ln">  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));</span>
+<span class="ln">  gap: calc(var(--espacio) * 1.5);</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Léela de adentro hacia afuera. <code>minmax(16rem, 1fr)</code> dice «cada columna mide como mínimo 16rem y como máximo una parte del espacio». <code>repeat(auto-fit, …)</code> dice «pon tantas columnas como quepan». En una pantalla ancha caben tres de al menos 16rem; en una más angosta, dos, y la tercera tarjeta baja sola; y las columnas que quedan se estiran para llenar el ancho. Una sola regla, y la galería se adapta sin ninguna consulta de medios.</p><p>¿Y cuándo usar cada una? La regla corta es: <b>Flexbox para una dimensión, Grid para dos.</b> Si las cajas van en una línea y cada una mide según su contenido (un menú, una fila de botones, las etiquetas, la marca y el menú), es Flexbox: el contenido manda. Si quieres filas y columnas alineadas entre sí (la presentación, una galería, la página entera), es Grid: la cuadrícula manda. Se combinan sin problema: en la página de Rocío, la cabecera es Flexbox, y adentro el menú es otro Flexbox; la presentación es Grid, y adentro el texto es un bloque normal.</p></div></section>
+<section><h2>Posicionamiento: <code>relative</code>, <code>absolute</code>, <code>fixed</code> y <code>sticky</code></h2><div class="prose"><p>Flexbox y Grid acomodan cajas en su flujo. A veces hace falta lo contrario: sacar una caja del flujo y ponerla en un punto exacto, encima de otras. Para eso está <b><code>position</code></b>, con cinco valores.</p></div><div class="analogia"><b>Imagínalo así</b><p>En una pizarra de corcho, los papeles se pegan uno al lado del otro: ese es el flujo. Pero de vez en cuando clavas una chinche de color en la esquina de un papel para marcarlo. La chinche no ocupa lugar en la fila de papeles: está encima, y su posición se mide desde el papel en que la clavaste.</p></div><div class="prose"><ul><li><b><code>static</code></b> es el valor por defecto: la caja sigue el flujo y las propiedades <code>top</code>, <code>left</code>, <code>right</code> y <code>bottom</code> no hacen nada.</li><li><b><code>relative</code></b> corre la caja desde su lugar normal, pero el hueco que ocupaba queda reservado, así que nada se mueve a su alrededor. Su uso más común es otro: convertir a la caja en la <b>referencia</b> de sus hijos con <code>absolute</code>.</li><li><b><code>absolute</code></b> saca la caja del flujo, como si no ocupara lugar, y la ubica respecto del <b>ancestro posicionado</b> más cercano, el primero hacia arriba que tenga un <code>position</code> distinto de <code>static</code>.</li><li><b><code>fixed</code></b> la ubica respecto de la ventana: no se mueve cuando la persona baja por la página. Es el botón de chat de la esquina de muchos sitios.</li><li><b><code>sticky</code></b> se comporta normal hasta que, al desplazarse, la caja toca el borde que le indiques (por ejemplo <code>top: 0</code>), y ahí se queda pegada. Es lo que hace que el encabezado de una tabla larga siga a la vista.</li></ul><p>La línea de tiempo de Rocío es la chinche en el corcho. Cada trabajo es un <code>li</code> con <code>position: relative</code>, y el punto de color es un <b>seudoelemento</b> (<i>pseudo-element</i>), <code>::before</code>, una caja que CSS crea sin que exista en el HTML. El punto tiene <code>position: absolute</code> y se ubica con <code>left</code> y <code>top</code> respecto de su <code>li</code>, justo encima de la línea vertical:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.linea-de-tiempo li { position: relative; padding-bottom: 1.5rem; }</span>
+<span class="ln"></span>
+<span class="ln">.linea-de-tiempo li::before {</span>
+<span class="ln">  content: "";</span>
+<span class="ln">  position: absolute;</span>
+<span class="ln">  left: calc(-1.25rem - 9px);</span>
+<span class="ln">  top: 0.4rem;</span>
+<span class="ln">  width: 15px;</span>
+<span class="ln">  height: 15px;</span>
+<span class="ln">  border-radius: 50%;</span>
+<span class="ln">  background: var(--color-acento);</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>left: calc(-1.25rem - 9px)</code> lo lleva hacia la izquierda: 1,25rem, el relleno de la lista, y 9 píxeles más, la mitad del punto (7,5) y la mitad de la línea de 3 píxeles (1,5), para que quede centrado sobre ella. Si quitas el <code>position: relative</code> del <code>li</code>, los tres puntos se miden desde el siguiente ancestro posicionado y, como no hay ninguno, desde la página: se amontonan en la esquina de arriba, casi fuera de la pantalla, lejos de su trabajo. Pruébalo en Elementos desmarcando esa línea en <b>Estilos</b>.</p><p><code>position</code> es una herramienta de precisión, no de maquetación. Si te encuentras posicionando con <code>absolute</code> las columnas de una página, vuelve a Grid: una caja absoluta no le avisa a nadie cuánto mide, y el texto que tiene alrededor no se aparta.</p></div><figure class="fig fig-esquema" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:780px" role="img" aria-label="Los cinco valores de position. static, el de siempre: la caja sigue el flujo. relative: la caja se corre desde su lugar, pero su hueco original queda reservado; y sirve de referencia para sus hijos absolutos. absolute: la caja sale del flujo y se ubica respecto del ancestro posicionado más cercano; así va el punto de la línea de tiempo de Rocío, un before con position absolute dentro de un li con position relative, a la izquierda de la línea. fixed: se ubica respecto de la ventana y no se mueve al desplazarse, como un botón de chat. sticky: se comporta normal hasta que, al desplazarse, toca el borde indicado y se queda pegada, como un encabezado de tabla o una cabecera.">
+<defs>
+<marker id="f06d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">STATIC (POR DEFECTO)</text>
+<rect x="20" y="36" width="150" height="150" rx="6" class="caja"/>
+<rect x="32" y="48" width="126" height="30" rx="3" class="d-inet"/>
+<rect x="32" y="84" width="126" height="30" rx="3" class="c-tra"/>
+<rect x="32" y="120" width="126" height="30" rx="3" class="d-inet"/>
+<text x="20" y="206" class="t t-s">sigue el flujo: una</text>
+<text x="20" y="222" class="t t-s">caja debajo de otra</text>
+<text x="196" y="24" class="t t-xs t-m">RELATIVE</text>
+<rect x="196" y="36" width="150" height="150" rx="6" class="caja"/>
+<rect x="208" y="48" width="126" height="30" rx="3" class="d-inet"/>
+<rect x="208" y="84" width="126" height="30" rx="3" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="228" y="96" width="126" height="30" rx="3" class="c-tra"/>
+<rect x="208" y="120" width="126" height="30" rx="3" class="d-inet" style="opacity:.8"/>
+<text x="196" y="206" class="t t-s">se corre, pero su</text>
+<text x="196" y="222" class="t t-s">hueco queda guardado</text>
+<text x="372" y="24" class="t t-xs t-m">ABSOLUTE: LA LÍNEA DE TIEMPO</text>
+<rect x="372" y="36" width="190" height="150" rx="6" class="caja"/>
+<path d="M404 46V178" style="stroke:var(--line);stroke-width:3"/>
+<circle cx="404" cy="62" r="7" class="c-apl" style="stroke-width:2"/>
+<circle cx="404" cy="108" r="7" class="c-apl" style="stroke-width:2"/>
+<circle cx="404" cy="154" r="7" class="c-apl" style="stroke-width:2"/>
+<rect x="420" y="50" width="130" height="30" rx="3" class="c-tra" style="stroke-dasharray:4 3"/>
+<text x="428" y="69" class="t t-s t-mono k-tra">li: relative</text>
+<rect x="420" y="96" width="130" height="30" rx="3" class="c-tra" style="stroke-dasharray:4 3"/>
+<rect x="420" y="142" width="130" height="30" rx="3" class="c-tra" style="stroke-dasharray:4 3"/>
+<text x="372" y="206" class="t t-s">el punto (::before, absolute)</text>
+<text x="372" y="222" class="t t-s">se mide desde su li</text>
+<text x="588" y="24" class="t t-xs t-m">FIXED</text>
+<rect x="588" y="36" width="130" height="150" rx="6" class="caja" style="stroke-width:2"/>
+<path d="M600 54H700M600 72H690M600 90H700M600 108H680M600 126H700" class="ln"/>
+<rect x="664" y="148" width="44" height="28" rx="14" class="d-sis"/>
+<text x="686" y="166" class="t t-s k-sis" text-anchor="middle">chat</text>
+<text x="588" y="206" class="t t-s">quieto en la ventana</text>
+<text x="588" y="222" class="t t-s">aunque bajes</text>
+<text x="744" y="24" class="t t-xs t-m">STICKY</text>
+<rect x="744" y="36" width="136" height="150" rx="6" class="caja" style="stroke-width:2"/>
+<rect x="744" y="36" width="136" height="26" rx="6" class="d-casa"/>
+<text x="812" y="53" class="t t-s k-casa" text-anchor="middle">top: 0</text>
+<path d="M756 76H866M756 94H856M756 112H866M756 130H846M756 148H866M756 166H856" class="ln"/>
+<text x="744" y="206" class="t t-s">normal hasta tocar el</text>
+<text x="744" y="222" class="t t-s">borde; ahí se pega</text>
+<rect x="20" y="250" width="860" height="136" rx="8" class="caja"/>
+<text x="36" y="274" class="t t-s t-b">El punto de la línea de tiempo de Rocío</text>
+<g class="t t-s t-mono">
+<text x="36" y="300">.linea-de-tiempo li { <tspan class="k-tra">position: relative;</tspan> }   /* la referencia */</text>
+<text x="36" y="322">.linea-de-tiempo li::before {</text>
+<text x="56" y="342">content: ""; <tspan class="k-apl">position: absolute;</tspan> left: calc(-1.25rem - 9px); top: 0.4rem;</text>
+<text x="56" y="362">width: 15px; height: 15px; border-radius: 50%; background: var(--color-acento);</text>
+<text x="36" y="380">}</text>
+</g>
+</svg></div><figcaption><b>Los cinco valores de <code>position</code>.</b> De izquierda a derecha: <code>static</code>, las cajas una debajo de otra; <code>relative</code>, una caja corrida con su hueco original punteado; <code>absolute</code>, la línea de tiempo de Rocío, con cada punto medido desde su <code>li</code>; <code>fixed</code>, un botón de chat quieto en la esquina de la ventana; <code>sticky</code>, un encabezado pegado arriba mientras el resto se desplaza. Abajo, el CSS del punto de la línea de tiempo, con <code>position: relative</code> en el <code>li</code> y <code>position: absolute</code> en el <code>::before</code>.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Un panel con barra lateral.</b> Los paneles de administración de casi cualquier servicio en línea, la tienda, el banco o el correo, tienen la misma forma: una cabecera arriba, una barra lateral con el menú a la izquierda y el contenido en el resto. Hoy se arma con unas pocas líneas de Grid, <code>grid-template-columns: 15rem 1fr</code> y un par de áreas con nombre, y la cabecera de arriba es un Flexbox con el logotipo a un lado y el usuario al otro. Si la barra lateral tiene que seguir a la vista mientras el contenido baja, lleva <code>position: sticky; top: 0</code>. Antes de 2017, esa misma pantalla exigía <code>float</code>, alturas calculadas y a veces JavaScript para igualar las columnas.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Flexbox para una dimensión, Grid para dos.</b> Antes se maquetaba con tablas invisibles y con <code>float</code>, dos trucos que el CSS de hoy ya no necesita. Flexbox ordena cajas en una línea: el contenedor lleva <code>display: flex</code>, <code>flex-direction</code> elige el eje principal, <code>justify-content</code> reparte el espacio en ese eje, <code>align-items</code> ubica las cajas en el cruzado, <code>flex-wrap</code> deja pasar de línea y <code>flex</code> en las cajas decide quién crece. Grid dibuja filas y columnas: <code>grid-template-columns</code> define las pistas, las líneas se numeran desde 1 (y desde -1 al final), <code>fr</code> reparte el espacio que sobra y <code>grid-template-areas</code> dibuja la página con palabras, siempre en rectángulos. <code>gap</code> separa sin márgenes, y <code>repeat(auto-fit, minmax(16rem, 1fr))</code> arma una galería que se adapta sola. <code>position</code> saca una caja del flujo: <code>absolute</code> se mide desde el ancestro con <code>relative</code>, como los puntos de la línea de tiempo, <code>fixed</code> desde la ventana y <code>sticky</code> se pega al desplazarse. La página de Rocío ya tiene su forma en una pantalla ancha; en un teléfono, sus columnas fijas se aprietan, y eso es lo que resuelve el capítulo siguiente.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué se dejó de maquetar con tablas?</summary><p>Porque el marcado decía «tabla de datos» cuando no lo era: los lectores de pantalla anunciaban filas y columnas sin sentido, y cualquier cambio de diseño obligaba a rehacer el HTML.</p></details><details><summary>La cabecera de Rocío tiene <code>flex-direction: row</code> y <code>justify-content: space-between</code>. Si cambias a <code>column</code>, ¿qué mueve ahora <code>justify-content</code>?</summary><p>Mueve las cajas de arriba abajo, porque el eje principal giró y pasó a ser vertical; <code>justify-content</code> siempre trabaja sobre el eje principal.</p></details><details><summary>¿Qué hace <code>flex-wrap: wrap</code> en las etiquetas de Habilidades?</summary><p>Deja que las etiquetas que no caben en la línea pasen a la siguiente, en lugar de apretarse o salirse del contenedor.</p></details><details><summary>En una cuadrícula de cuatro columnas, ¿qué ocupa <code>grid-column: 1 / -1</code>?</summary><p>Todo el ancho: va de la primera línea a la última, sin importar cuántas columnas haya.</p></details><details><summary>Con <code>grid-template-columns: 200px 1fr 3fr</code> en un contenedor de 1.000 píxeles sin huecos, ¿cuánto mide cada columna?</summary><p>200, 200 y 600 píxeles: después de restar los 200 fijos quedan 800, que se reparten en cuatro partes de 200, una para la segunda columna y tres para la tercera.</p></details><details><summary>¿Por qué el navegador descarta un <code>grid-template-areas</code> con un área en forma de L?</summary><p>Porque cada área con nombre tiene que ser un rectángulo; si no lo es, la declaración entera no es válida y las cajas se acomodan solas, una por celda.</p></details><details><summary>¿Qué pasa con los puntos de la línea de tiempo si quitas <code>position: relative</code> del <code>li</code>?</summary><p>Se miden desde el siguiente ancestro posicionado y, como no hay ninguno, desde la página: los tres quedan uno encima de otro en la esquina de arriba, lejos de su trabajo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es <code>subgrid</code> y qué problema resuelve cuando las tarjetas de una cuadrícula tienen títulos de distinto largo?<small>Pista: busca «CSS subgrid card alignment».</small></li><li>¿En qué se diferencian <code>auto-fit</code> y <code>auto-fill</code> cuando hay menos tarjetas que columnas posibles?<small>Pista: busca «auto-fit vs auto-fill grid».</small></li><li>¿Qué hace la propiedad <code>order</code> en Flexbox y en Grid, y por qué puede confundir a quien navega con el teclado?<small>Pista: busca «CSS order property accessibility reading order».</small></li><li>¿Qué es un contexto de apilamiento (<i>stacking context</i>) y por qué un <code>z-index</code> muy alto a veces no pone una caja encima de otra?<small>Pista: busca «stacking context z-index MDN».</small></li><li>¿Qué es la colocación automática densa (<code>grid-auto-flow: dense</code>) de Grid y cuándo se usa?<small>Pista: busca «grid-auto-flow dense masonry».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener">Conceptos básicos de Flexbox en MDN <small>los dos ejes, el contenedor y los elementos flexibles</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout" target="_blank" rel="noopener">Conceptos básicos de Grid en MDN <small>pistas, líneas, celdas, áreas y la unidad <code>fr</code></small></a><a class="vid" href="https://web.dev/learn/css/grid" target="_blank" rel="noopener">Grid, en Learn CSS de web.dev <small>Grid de principio a fin, con <code>auto-fit</code> y áreas con nombre, en inglés</small></a><a class="vid" href="https://developer.chrome.com/docs/devtools/css/grid" target="_blank" rel="noopener">Inspect CSS grid, en la documentación de Chrome DevTools <small>las insignias, la superposición y la pestaña Diseño, en inglés</small></a><a class="vid" href="https://flexboxfroggy.com/#es" target="_blank" rel="noopener">Flexbox Froggy <small>un juego gratuito, sin cuenta, para practicar las propiedades de Flexbox</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const P={
+    etiquetas:{items:['Ilustración digital','Acuarela','Tipografía','Identidad de marca','Maquetación editorial'],marca:-1,crece:1,sel:'.etiquetas',v:{dir:'row',jc:'flex-start',ai:'stretch',wrap:'nowrap',flex:'0',gap:8,w:100}},
+    cabecera:{items:['Rocío Andrade','Inicio · Proyectos · Contacto'],marca:0,crece:1,sel:'.cabecera',v:{dir:'row',jc:'flex-start',ai:'stretch',wrap:'nowrap',flex:'0',gap:8,w:100}}
+  };
+  let p='etiquetas';
+  const caja=$('#p06a-caja');
+  function armar(){
+    const d=P[p];
+    caja.innerHTML=d.items.map((t,i)=>'<span class="p06a-item'+(i===d.marca?' marca':'')+(i===d.crece?' crece':'')+'">'+t+'</span>').join('');
+    const v=d.v;$('#p06a-dir').value=v.dir;$('#p06a-jc').value=v.jc;$('#p06a-ai').value=v.ai;$('#p06a-wrap').value=v.wrap;$('#p06a-flex').value=v.flex;$('#p06a-gap').value=v.gap;$('#p06a-w').value=v.w;
+    raiz.querySelectorAll('#p06a-pre button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));
+  }
+  function pintar(msg){
+    const dir=$('#p06a-dir').value,jc=$('#p06a-jc').value,ai=$('#p06a-ai').value,wrap=$('#p06a-wrap').value,fl=$('#p06a-flex').value,gap=+$('#p06a-gap').value,w=+$('#p06a-w').value;
+    Object.assign(caja.style,{display:'flex',flexDirection:dir,justifyContent:jc,alignItems:ai,flexWrap:wrap,gap:gap+'px',width:w+'%'});
+    const it=caja.children[P[p].crece];
+    if(it)it.style.flex=fl==='0'?'none':fl;
+    $('#p06a-gap-o').textContent=gap+' px';$('#p06a-w-o').textContent=w+' %';
+    const fila=dir.indexOf('row')===0, inv=dir.indexOf('reverse')>0;
+    const ep=$('#p06a-epri'),ec=$('#p06a-ecru');
+    if(fila){ep.textContent='eje principal '+(inv?'←':'→');ep.style.cssText='left:26px;top:4px';ec.textContent='↓ cruzado';ec.style.cssText='left:0;top:26px;writing-mode:vertical-rl';}
+    else{ep.textContent='eje principal '+(inv?'↑':'↓');ep.style.cssText='left:0;top:26px;writing-mode:vertical-rl';ec.textContent='cruzado →';ec.style.cssText='left:26px;top:4px';}
+    const nom=P[p].items[P[p].crece];
+    $('#p06a-css').textContent=P[p].sel+' {\n  display: flex;\n  flex-direction: '+dir+';\n  justify-content: '+jc+';\n  align-items: '+ai+';\n  flex-wrap: '+wrap+';\n  gap: '+gap+'px;\n}\n/* «'+nom+'» */\n'+P[p].sel+' > :nth-child('+(P[p].crece+1)+') { flex: '+(fl==='0'?'none':fl)+'; }';
+    let t=msg?msg+' ':'';
+    const desborda=caja.scrollWidth>caja.clientWidth+1||caja.scrollHeight>caja.clientHeight+1;
+    if(wrap==='nowrap'&&desborda&&fila)t+='Las cajas no caben y, con nowrap, se salen del contenedor: prueba flex-wrap: wrap. ';
+    if(fl!=='0')t+='«'+nom+'» se queda con el espacio libre de la fila'+(fl==='2'?' (con flex: 2 pediría el doble que otra caja con flex: 1)':'')+', así que justify-content ya no tiene espacio que repartir. ';
+    if(p==='cabecera'&&jc==='space-between'&&fila&&fl==='0')t+='Así queda la cabecera de Rocío: la marca a un lado y el menú al otro, con todo el espacio libre en medio. ';
+    if(ai==='stretch'&&fila)t+='Con align-items: stretch, cada caja se estira hasta la altura de su fila en el eje cruzado. ';
+    $('#p06a-out').textContent=t||'Cambia una propiedad y mira cómo se mueven las cajas.';
+  }
+  const EXPL={
+    'p06a-dir':v=>'flex-direction: '+v+' cambia hacia dónde corre el eje principal; el cruzado queda perpendicular.',
+    'p06a-jc':v=>'justify-content: '+v+' reparte el espacio libre a lo largo del eje principal.',
+    'p06a-ai':v=>'align-items: '+v+' ubica las cajas en el eje cruzado.',
+    'p06a-wrap':v=>v==='wrap'?'flex-wrap: wrap deja que las cajas pasen a otra línea cuando no caben.':'flex-wrap: nowrap obliga a todas las cajas a ir en una sola línea.',
+    'p06a-flex':v=>v==='0'?'flex: none: la caja mide lo que su contenido.':'flex: '+v+': la caja crece para ocupar espacio libre.'
+  };
+  ['p06a-dir','p06a-jc','p06a-ai','p06a-wrap','p06a-flex'].forEach(id=>$('#'+id).addEventListener('change',()=>{P[p].v[id.slice(5)]=$('#'+id).value;pintar(EXPL[id]($('#'+id).value));}));
+  $('#p06a-gap').addEventListener('input',()=>{P[p].v.gap=+$('#p06a-gap').value;pintar('gap pone un hueco fijo entre cajas, sin margen en los bordes.');});
+  $('#p06a-w').addEventListener('input',()=>{P[p].v.w=+$('#p06a-w').value;pintar('Achicaste el contenedor, como si la pantalla fuera más angosta.');});
+  $('#p06a-pre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;p=b.dataset.p;armar();pintar(p==='cabecera'?'La cabecera tiene dos cajas: la marca y el nav con el menú (que por dentro es otro contenedor flex). Prueba justify-content: space-between y align-items: center.':'Las cinco etiquetas de Habilidades. Achica el contenedor y prueba flex-wrap: wrap.');});
+  armar();pintar('Las cinco etiquetas de Habilidades. Achica el contenedor y prueba flex-wrap: wrap.');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const AREAS=[['cabecera','c-apl'],['retrato','d-sis'],['texto','c-fis'],['experiencia','d-oper'],['habilidades','c-tra'],['formacion','d-casa'],['pie','d-inet']];
+  const COLOR=Object.fromEntries(AREAS);
+  const ETIQ={cabecera:'Cabecera: marca y menú',retrato:'Retrato',texto:'Nombre, oficio y botón',experiencia:'Experiencia',habilidades:'Habilidades',formacion:'Formación',pie:'Pie'};
+  const C=3,F=5;
+  const EJ={
+    rocio:['cabecera cabecera cabecera','retrato texto texto','experiencia experiencia experiencia','habilidades formacion formacion','pie pie pie'],
+    movil:['cabecera cabecera cabecera','retrato retrato retrato','texto texto texto','experiencia experiencia experiencia','pie pie pie'],
+    roto:['cabecera cabecera cabecera','retrato texto texto','retrato retrato experiencia','habilidades formacion formacion','pie pie pie'],
+    vacio:['. . .','. . .','. . .','. . .','. . .']
+  };
+  let celdas=[],pincel='cabecera';
+  $('#p06b-pal').innerHTML=AREAS.map(a=>'<button type="button" data-a="'+a[0]+'" aria-pressed="'+(a[0]===pincel)+'" style="border-left-color:var(--'+a[1]+')">'+a[0]+'</button>').join('')+'<button type="button" data-a="." aria-pressed="false">. (vacía)</button>';
+  function cargar(n){celdas=EJ[n].map(f=>f.split(' '));}
+  function rect(nombre){
+    let f0=F,f1=-1,c0=C,c1=-1,n=0;
+    for(let f=0;f<F;f++)for(let c=0;c<C;c++)if(celdas[f][c]===nombre){n++;f0=Math.min(f0,f);f1=Math.max(f1,f);c0=Math.min(c0,c);c1=Math.max(c1,c);}
+    return n===(f1-f0+1)*(c1-c0+1);
+  }
+  function pintar(msg){
+    const tab=$('#p06b-tab');
+    tab.innerHTML='';
+    for(let f=0;f<F;f++)for(let c=0;c<C;c++){
+      const b=document.createElement('button');b.type='button';b.dataset.f=f;b.dataset.c=c;
+      const v=celdas[f][c];b.textContent=v;b.setAttribute('aria-label','Fila '+(f+1)+', columna '+(c+1)+': '+(v==='.'?'vacía':v));
+      if(v!=='.'){b.style.background='var(--'+COLOR[v]+'-s)';b.style.border='2px solid var(--'+COLOR[v]+')';}
+      tab.appendChild(b);
+    }
+    raiz.querySelectorAll('#p06b-pal button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===pincel)));
+    const texto=celdas.map(f=>'"'+f.join(' ')+'"').join(' ');
+    const usadas=AREAS.map(a=>a[0]).filter(a=>celdas.some(f=>f.includes(a)));
+    const malas=usadas.filter(a=>!rect(a));
+    const valido=CSS.supports('grid-template-areas',texto);
+    const vista=$('#p06b-vista');
+    vista.style.gridTemplateColumns=$('#p06b-col').value;
+    vista.style.gridTemplateAreas=valido?texto:'none';
+    vista.innerHTML=usadas.map(a=>'<div style="background:var(--'+COLOR[a]+'-s);border:2px solid var(--'+COLOR[a]+');grid-area:'+(valido?a:'auto')+'">'+ETIQ[a]+'</div>').join('');
+    $('#p06b-css').textContent='body {\n  display: grid;\n  grid-template-columns: '+$('#p06b-col').value+';\n  grid-template-areas:\n'+celdas.map(f=>'    "'+f.join(' ')+'"').join('\n')+';\n  gap: 1rem;\n}\n'+usadas.map(a=>'.'+a+' { grid-area: '+a+'; }').join('\n');
+    let t=(msg?msg+' ':'');
+    if(!usadas.length)t+='El tablero está vacío: pinta un área.';
+    else if(!valido)t+='El navegador rechazó grid-template-areas porque '+malas.join(' y ')+' no '+(malas.length===1?'forma':'forman')+' un rectángulo. Descartó la declaración entera y acomodó cada caja en la celda siguiente, una tras otra.';
+    else t+='Válido: '+usadas.length+' áreas sobre una cuadrícula de 3 columnas y 5 filas. Las celdas con punto quedan vacías.';
+    if(valido&&$('#p06b-col').value==='16rem 1fr 1fr'&&usadas.includes('retrato'))t+=' La primera columna mide 16rem (el ancho del retrato) y las otras dos se reparten el resto en partes iguales (1fr cada una).';
+    $('#p06b-out').textContent=t;
+  }
+  $('#p06b-pal').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;pincel=b.dataset.a;pintar('Pincel: '+(pincel==='.'?'celda vacía':pincel)+'.');});
+  $('#p06b-tab').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;celdas[+b.dataset.f][+b.dataset.c]=pincel;pintar('Pintaste la fila '+(+b.dataset.f+1)+', columna '+(+b.dataset.c+1)+' como «'+pincel+'».');
+    const nb=$('#p06b-tab').children[(+b.dataset.f)*C+(+b.dataset.c)];if(nb)nb.focus();});
+  $('#p06b-col').addEventListener('change',()=>pintar('Cambiaste el ancho de las columnas: fr reparte el espacio que sobra, auto mide lo que pide el contenido.'));
+  $('#p06b-ej').addEventListener('change',()=>{const v=$('#p06b-ej').value;if(!v)return;cargar(v);pintar({rocio:'Así se dibuja la página de inicio de Rocío con áreas.',movil:'Todo en una columna, como en un teléfono. El capítulo 7 cambia las áreas según el ancho.',roto:'El retrato ocupa tres celdas en forma de L.',vacio:'Tablero vacío.'}[v]);});
+  cargar('rocio');pintar('Así se dibuja la página de inicio de Rocío con áreas. Pinta celdas y mira cómo cambian el CSS y la vista previa.');
+})();
+</script>
+</body>
+</html>

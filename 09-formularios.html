@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formularios · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="formularios">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 11</span><h1>Formularios en HTML puro</h1><p class="lede">Hasta ahora, la página de contacto de Rocío Andrade tenía solo un enlace a su correo. Funciona si quien la visita tiene un programa de correo configurado, y aun así Rocío recibe mensajes sin el tipo de encargo, sin fecha y sin presupuesto. Este capítulo convierte esa página en un formulario: cada campo con su etiqueta, el tipo de entrada que abre el teclado correcto en el teléfono, y la validación que el navegador hace solo, sin una línea de JavaScript. Al final lo envías de verdad a un servicio de prueba y miras en las herramientas del navegador qué viajó y cómo.</p></header>
+<section><div class="prose"><p>En el capítulo anterior, la página personal quedó lista para que la use cualquiera: con el teclado, con un lector de pantalla, con poca visión. Le falta una cosa que casi todas las páginas personales tienen: una forma de que alguien escriba. Hasta ahora, <code>contacto.html</code> tenía un enlace <code>mailto:</code> que abre el programa de correo de quien hace clic. Si esa persona no tiene uno configurado (pasa mucho en computadores de trabajo o prestados), el clic no hace nada. Y cuando sí funciona, Rocío recibe correos como «hola, ¿cuánto cobras?», sin saber si es un libro o un cartel, ni para cuándo.</p><p>Un formulario resuelve las dos cosas. Pide lo que Rocío necesita saber, en el orden en que lo necesita, y no deja enviar el mensaje hasta que lo obligatorio esté completo. Lo mejor: todo eso lo hace el navegador con HTML puro. En este capítulo no escribes JavaScript.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el formulario en papel de una ventanilla. Cada casilla tiene un rótulo impreso al lado («Nombre», «Correo»), algunas son para marcar con una equis y otras para escribir, y las que van juntas están dentro de un recuadro con título. Antes de recibirlo, la persona de la ventanilla le echa un vistazo: «le falta la firma», «esta fecha ya pasó». Esa revisión rápida evita ir y volver. Pero cuando el formulario llega a la oficina de atrás, alguien lo revisa otra vez con cuidado, porque la ventanilla puede equivocarse o alguien pudo saltársela. Un formulario web funciona igual: el navegador es la ventanilla y el servidor, la oficina de atrás.</p></div><div class="prose"><p>La carpeta de este capítulo es <code>cap09_formularios/</code> del proyecto <code>pagina-personal</code>. Ábrela al lado del texto y compárala con <code>cap08_accesibilidad_del_marcado/</code>: cambian <code>contacto.html</code>, que ahora tiene el formulario, y <code>css/estilos.css</code>, que agrega un bloque «Formulario» al final.</p></div></section>
+<section><h2><code>form</code>, <code>action</code> y <code>method</code>: adónde van los datos</h2><div class="prose"><p>Un <b>formulario</b> (<i>form</i>) es un grupo de campos que viajan juntos a un mismo destino. En HTML es el elemento <code>form</code>, y lo que va dentro (cajas de texto, listas, casillas y un botón) son sus <b>controles</b> (<i>form controls</i>). El de Rocío empieza así:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;form class="formulario" action="https://httpbin.org/post" method="post"&gt;</span>
+<span class="ln">  …los campos…</span>
+<span class="ln">  &lt;p&gt;&lt;button class="boton" type="submit"&gt;Enviar mensaje&lt;/button&gt;&lt;/p&gt;</span>
+<span class="ln">&lt;/form&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Dos atributos deciden el viaje:</p><ul><li><code>action</code> es la dirección del destinatario: el URL al que el navegador manda los datos. Si falta, los manda a la misma página.</li><li><code>method</code> es la forma de enviarlos. Con <code>get</code>, los datos se pegan al final del URL, después de un <code>?</code>, como en un buscador: <code>https://ejemplo.com/buscar?q=ilustradora</code>. Con <code>post</code>, viajan dentro del cuerpo de la petición, sin verse en la barra de direcciones.</li></ul><p>Una regla sencilla: <b>GET</b> (<i>obtener</i>) para pedir algo, como una búsqueda que se puede guardar en favoritos o compartir; <b>POST</b> (<i>publicar</i>, <i>enviar</i>) para mandar algo que cambia cosas del otro lado, como un mensaje, un pedido o una inscripción. Un mensaje de contacto es POST: no tiene sentido que quede en el historial del navegador ni en un enlace compartido. (Qué más pasa en una petición, con sus encabezados y sus códigos de respuesta, está en <a href="https://aaramirez.github.io/backend/02-http-a-fondo.html" target="_blank" rel="noopener">HTTP a fondo</a>, del curso «Backend y APIs».)</p><p>¿Y qué viaja exactamente? Cada campo con un atributo <code>name</code> aporta una pareja <b>nombre=valor</b>. El navegador las une con <code>&amp;</code> y cambia los caracteres especiales por códigos: el espacio se vuelve <code>+</code>, la í se vuelve <code>%C3%AD</code> y la arroba, <code>%40</code>. Ese formato se llama <code>application/x-www-form-urlencoded</code>, y es el que usan los formularios si no se les dice otra cosa. Con cuatro campos de Rocío, el cuerpo del mensaje queda así:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">nombre=Roc%C3%ADo+Andrade&amp;correo=rocio%40rocioandrade.example&amp;tipo=cartel&amp;presupuesto=500-2000</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Fíjate en lo que <b>no</b> aparece: el texto de las etiquetas, el <code>id</code> de cada campo, el CSS. Solo viajan los <code>name</code> y lo que la persona escribió o eligió. Un campo sin <code>name</code> no viaja, aunque esté lleno: es el error más común cuando un formulario «no manda nada».</p><p>¿Por qué <code>https://httpbin.org/post</code>? Porque una página estática, como la de Rocío, no tiene un programa propio que reciba mensajes: es solo un montón de archivos (eso lo verás en el <a href="10-publicar.html">capítulo 10</a>). <b>httpbin</b> es un servicio público y gratuito para probar peticiones: no guarda nada y responde con un texto que repite lo que recibió. Sirve para ver el viaje completo sin montar un servidor. En la página real de Rocío, <code>action</code> apuntaría a un servicio de formularios, como verás al final del capítulo.</p></div><figure class="fig fig-flujo" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 440" style="min-width:720px" role="img" aria-label="El viaje de un formulario. Tres participantes: la persona, el navegador y el servidor de httpbin.org. Uno: la persona llena los campos y pulsa Enviar mensaje. Dos: el navegador revisa cada campo con sus reglas; si alguno falla, se detiene, pone el foco en el primer campo con error y muestra un mensaje, sin que nada salga del computador. Tres: si todo está bien, arma las parejas nombre igual valor y las envía con POST al URL de action. Cuatro: el servidor responde y el navegador muestra la respuesta como una página nueva. Los pasos uno y dos ocurren en tu computador; el tres y el cuatro, por la red.">
+<defs>
+<marker id="f09d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f09d1-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f09d1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<rect x="20" y="16" width="150" height="42" rx="8" class="caja"/>
+<text x="95" y="42" class="t t-s t-b" text-anchor="middle">la persona</text>
+<path d="M95 58V420" class="vida"/>
+<rect x="250" y="16" width="170" height="42" rx="8" class="c-apl"/>
+<text x="335" y="35" class="t t-s t-b k-apl" text-anchor="middle">el navegador</text>
+<text x="335" y="50" class="t t-xs t-m" text-anchor="middle">CONTACTO.HTML</text>
+<path d="M335 58V420" class="vida"/>
+<rect x="520" y="16" width="170" height="42" rx="8" class="c-red"/>
+<text x="605" y="35" class="t t-s t-b k-red" text-anchor="middle">servidor</text>
+<text x="605" y="50" class="t t-xs t-m" text-anchor="middle">HTTPBIN.ORG</text>
+<path d="M605 58V420" class="vida"/>
+<path d="M95 100H331" class="ln" marker-end="url(#f09d1-a)"/>
+<text x="104" y="92" class="t t-s">① llena y pulsa «Enviar mensaje»</text>
+<rect x="345" y="120" width="150" height="54" rx="6" class="caja"/>
+<text x="356" y="140" class="t t-s t-b">② revisa cada campo</text>
+<text x="356" y="157" class="t t-s t-m">required, type, pattern,</text>
+<text x="356" y="170" class="t t-s t-m">minlength, min</text>
+<path d="M331 196H99" class="ln" style="stroke:var(--warm)" marker-end="url(#f09d1-w)"/>
+<text x="110" y="190" class="t t-s" style="fill:var(--warm)">si algo falla: foco y burbuja</text>
+<text x="110" y="214" class="t t-s t-m">«Completa este campo». No sale nada.</text>
+<path d="M339 262H601" class="ln" style="stroke:var(--accent)" marker-end="url(#f09d1-c)"/>
+<text x="348" y="254" class="t t-s t-b">③ POST https://httpbin.org/post</text>
+<text x="348" y="280" class="t t-s t-mono">nombre=Roc%C3%ADo+Andrade&amp;…</text>
+<path d="M601 330H339" class="ln" marker-end="url(#f09d1-a)"/>
+<text x="352" y="322" class="t t-s">④ 200 OK y un texto con lo recibido</text>
+<path d="M331 380H99" class="ln" marker-end="url(#f09d1-a)"/>
+<text x="110" y="372" class="t t-s">ve la respuesta como página nueva</text>
+<rect x="730" y="76" width="112" height="152" rx="8" class="d-casa"/>
+<text x="786" y="140" class="t t-s t-b k-casa" text-anchor="middle">en tu</text>
+<text x="786" y="156" class="t t-s t-b k-casa" text-anchor="middle">computador</text>
+<text x="786" y="176" class="t t-xs t-m" text-anchor="middle">PASOS ① Y ②</text>
+<rect x="730" y="238" width="112" height="160" rx="8" class="d-inet"/>
+<text x="786" y="310" class="t t-s t-b k-inet" text-anchor="middle">por la red</text>
+<text x="786" y="330" class="t t-xs t-m" text-anchor="middle">PASOS ③ Y ④</text>
+</svg></div><figcaption><b>El viaje de un formulario.</b> Tres participantes con sus líneas de vida: la persona, el navegador y el servidor de httpbin.org. ① La persona llena los campos y pulsa «Enviar mensaje». ② El navegador revisa cada campo con sus reglas; si alguno falla, el viaje se detiene ahí: marca el primer campo con error, le pone el foco y muestra un mensaje, sin que nada salga del computador. ③ Si todo está bien, arma las parejas nombre=valor y las envía con POST al URL de <code>action</code>. ④ El servidor responde, y el navegador muestra la respuesta como una página nueva. A la derecha, dos franjas: «en tu computador» para los pasos ① y ②, y «por la red» para ③ y ④.</figcaption></figure><div class="prose"><p>Ese paso ② es el tema de la mitad de este capítulo: el navegador revisa <b>antes</b> de enviar, en tu computador, y por eso los errores aparecen al instante.</p></div></section>
+<section><h2><code>label</code>: cada campo con su nombre</h2><div class="prose"><p>Un campo de texto vacío es una caja en blanco. Para saber qué escribir, necesita un rótulo, y en HTML el rótulo es el elemento <code>label</code>. Se conecta con su campo de una de dos formas.</p><p>La primera, con <code>for</code> e <code>id</code>: el <code>for</code> del <code>label</code> lleva el mismo valor que el <code>id</code> del campo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;label for="correo"&gt;Tu correo *&lt;/label&gt;</span>
+<span class="ln">&lt;input id="correo" name="correo" type="email" autocomplete="email" required&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La segunda, envolviendo el campo dentro del <code>label</code>, como en los botones de opción del presupuesto:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;label&gt;&lt;input type="radio" name="presupuesto" value="500-2000"&gt; De 500 a 2.000 USD&lt;/label&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>¿Qué gana la persona con esa conexión? Tres cosas. Al hacer clic en el texto del rótulo, el foco va al campo (en una casilla de verificación, el clic en el texto la marca, y así el blanco para el dedo es mucho más grande). El lector de pantalla, al llegar al campo, dice su nombre: «Tu correo, asterisco, obligatorio, editar texto». Y las herramientas de voz pueden encontrarlo: quien dice «clic en Tu correo» llega al campo correcto. En el lenguaje del <a href="08-accesibilidad-del-marcado.html">capítulo 8</a>, el <code>label</code> le da al campo su <b>nombre accesible</b> (<i>accessible name</i>).</p><p>Dos tentaciones que conviene evitar. La primera es usar solo el texto de ejemplo dentro del campo, el atributo <code>placeholder</code>, como rótulo: desaparece en cuanto la persona empieza a escribir, suele tener poco contraste y muchos lectores de pantalla no lo leen como nombre. La segunda es poner el rótulo en un párrafo suelto, sin <code>label</code>: se ve igual, pero el campo queda sin nombre.</p><p>El atributo <code>autocomplete</code> es un regalo pequeño: le dice al navegador qué dato va en ese campo (<code>name</code>, <code>email</code>, <code>tel</code>), y el navegador ofrece llenarlo con lo que ya tiene guardado. En un teléfono, eso ahorra escribir el correo letra por letra.</p></div><figure class="fig fig-esquema" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 860 400" style="min-width:720px" role="img" aria-label="Anatomía de un campo. Al centro, el campo del correo de Rocío con su rótulo Tu correo encima. A la izquierda, el label con for igual correo, unido por una línea punteada al id igual correo del campo: es el par que da el nombre accesible. A la derecha, type igual email, que decide el teclado y la revisión del formato; required, que lo hace obligatorio; y autocomplete igual email, que deja al navegador llenarlo. Abajo, name igual correo, con una flecha hacia una etiqueta de equipaje que dice correo igual rocio por ciento 40 rocioandrade punto example: lo único que viaja. Al pie: sin name no viaja; sin label no tiene nombre.">
+<defs>
+<marker id="f09d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f09d2-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<text x="300" y="98" class="t t-b">Tu correo *</text>
+<rect x="300" y="110" width="260" height="40" rx="6" class="caja" style="stroke-width:2"/>
+<text x="312" y="135" class="t t-m">rocio@rocioandrade.example</text>
+<rect x="20" y="40" width="220" height="62" rx="8" class="c-apl"/>
+<text x="32" y="62" class="t t-s t-b k-apl">el rótulo</text>
+<text x="32" y="80" class="t t-s t-mono">&lt;label for="correo"&gt;</text>
+<text x="32" y="95" class="t t-xs t-m">CLIC EN EL TEXTO = FOCO</text>
+<path d="M240 72C270 72 270 92 296 94" class="ln ln-d" marker-end="url(#f09d2-a)"/>
+<rect x="20" y="150" width="220" height="62" rx="8" class="c-apl"/>
+<text x="32" y="172" class="t t-s t-b k-apl">el campo</text>
+<text x="32" y="190" class="t t-s t-mono">&lt;input id="correo"</text>
+<text x="32" y="205" class="t t-xs t-m">FOR E ID: EL MISMO VALOR</text>
+<path d="M240 180C266 180 276 160 296 150" class="ln ln-d" marker-end="url(#f09d2-a)"/>
+<text x="130" y="234" class="t t-s" text-anchor="middle">= el nombre accesible:</text>
+<text x="130" y="250" class="t t-s t-m" text-anchor="middle">«Tu correo, obligatorio»</text>
+<rect x="620" y="30" width="222" height="56" rx="8" class="caja"/>
+<text x="632" y="52" class="t t-s t-mono t-b">type="email"</text>
+<text x="632" y="70" class="t t-s t-m">teclado con @ y revisa la forma</text>
+<path d="M618 60C590 70 580 100 562 116" class="ln" marker-end="url(#f09d2-a)"/>
+<rect x="620" y="100" width="222" height="56" rx="8" class="caja"/>
+<text x="632" y="122" class="t t-s t-mono t-b">required</text>
+<text x="632" y="140" class="t t-s t-m">no se envía vacío</text>
+<path d="M618 128H564" class="ln" marker-end="url(#f09d2-a)"/>
+<rect x="620" y="170" width="222" height="56" rx="8" class="caja"/>
+<text x="632" y="192" class="t t-s t-mono t-b">autocomplete="email"</text>
+<text x="632" y="210" class="t t-s t-m">el navegador ofrece llenarlo</text>
+<path d="M618 196C590 190 578 165 562 148" class="ln" marker-end="url(#f09d2-a)"/>
+<rect x="330" y="200" width="200" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="430" y="225" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">name="correo"</text>
+<path d="M430 152V196" class="ln" style="stroke:var(--accent)" marker-end="url(#f09d2-c)"/>
+<path d="M430 242V284" class="ln" style="stroke:var(--accent)" marker-end="url(#f09d2-c)"/>
+<path d="M250 290H630L650 308L630 326H250Z" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="632" cy="308" r="4" class="caja"/>
+<text x="264" y="313" class="t t-s t-mono">correo=rocio%40rocioandrade.example</text>
+<text x="430" y="346" class="t t-xs t-m" text-anchor="middle">LO ÚNICO QUE VIAJA</text>
+<text x="430" y="382" class="t t-s t-b" text-anchor="middle">Sin name no viaja; sin label no tiene nombre.</text>
+</svg></div><figcaption><b>Anatomía de un campo.</b> Al centro, el campo del correo de Rocío con su rótulo encima. Varias flechas señalan sus partes. A la izquierda, el <code>label</code> con <code>for="correo"</code>, unido por una línea punteada al <code>id="correo"</code> del campo: es el par que da el nombre accesible. Arriba a la derecha, <code>type="email"</code>: el teclado y la revisión del formato. En medio a la derecha, <code>required</code> y <code>autocomplete="email"</code>. Abajo, <code>name="correo"</code> destacado, con una flecha hacia una etiqueta de equipaje que dice <code>correo=rocio%40rocioandrade.example</code>: lo único que viaja. Al pie: «sin <code>name</code> no viaja; sin <code>label</code> no tiene nombre».</figcaption></figure></section>
+<section><h2>Tipos de entrada: texto, correo, número, fecha, casillas y opciones</h2><div class="prose"><p>El elemento <code>input</code> es una navaja suiza: con el atributo <code>type</code> cambia por completo. El formulario de Rocío usa casi todos los tipos que necesita una página personal:</p><div class="tbl"><table><thead><tr><th>Campo de Rocío</th><th>Elemento y tipo</th><th>Qué hace el navegador</th></tr></thead><tbody><tr><td>Tu nombre</td><td><code>input type="text"</code></td><td>Una línea de texto libre</td></tr><tr><td>Tu correo</td><td><code>input type="email"</code></td><td>Revisa que tenga forma de correo y, en el teléfono, muestra un teclado con @</td></tr><tr><td>Tu teléfono</td><td><code>input type="tel"</code></td><td>Muestra el teclado numérico del teléfono; no revisa el formato</td></tr><tr><td>Tipo de encargo</td><td><code>select</code> con sus <code>option</code></td><td>Una lista desplegable de opciones cerradas</td></tr><tr><td>Presupuesto</td><td><code>input type="radio"</code></td><td>Botones de opción: se elige uno solo del grupo</td></tr><tr><td>¿Para cuándo?</td><td><code>input type="date"</code></td><td>Un calendario para elegir la fecha</td></tr><tr><td>Tu mensaje</td><td><code>textarea</code></td><td>Texto de varias líneas</td></tr><tr><td>Acepto</td><td><code>input type="checkbox"</code></td><td>Una casilla que se marca o no</td></tr></tbody></table></div><p>Algunos detalles que no son evidentes. Los <b>botones de opción</b> (<i>radio buttons</i>) forman grupo porque comparten el mismo <code>name</code>; por eso solo se puede marcar uno, y lo que viaja es el <code>value</code> del elegido (<code>presupuesto=500-2000</code>). La <b>casilla de verificación</b> (<i>checkbox</i>) sin <code>value</code> envía <code>on</code> cuando está marcada, y no envía nada cuando no lo está. En la lista desplegable, la primera opción tiene <code>value=""</code>: así «Elige uno» cuenta como vacío y <code>required</code> puede exigir una elección de verdad.</p><p>El tipo <code>tel</code> sorprende: no revisa nada. Los números de teléfono del mundo tienen tantos formatos (con prefijo de país, con paréntesis, con extensiones) que el navegador no se arriesga. Lo que sí hace es pedirle al teléfono su teclado de marcar. Tampoco conviene <code>type="number"</code> para un teléfono: está pensado para cantidades, puede mostrar flechitas para subir y bajar el valor y no acepta el <code>+</code> del prefijo.</p><p>Hay más tipos para otras páginas: <code>url</code> para una dirección web, <code>search</code> para un buscador, <code>password</code> para claves (oculta lo que se escribe), <code>number</code> para cantidades, <code>range</code> para un deslizador y <code>color</code> para elegir un color. Y si algún navegador viejo no conoce un tipo, lo trata como <code>text</code>: el formulario sigue funcionando.</p></div><figure class="fig fig-comparacion" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 380" style="min-width:740px" role="img" aria-label="Cada tipo, su teclado y su revisión. Tabla de cinco filas. text: teclado de letras; el navegador no revisa nada; ejemplo, Tu nombre. email: letras con la arroba y el punto a la vista; revisa que haya algo antes y después de la arroba; ejemplo, Tu correo. tel: teclado de marcar; no revisa nada, para eso está pattern; ejemplo, Tu teléfono. number: teclado de números; revisa que sea un número y su rango; ejemplo, una cantidad. date: un calendario en lugar de teclado; revisa que sea una fecha real y su rango; ejemplo, para cuándo lo necesitas.">
+<defs>
+<symbol id="i09-letras" viewBox="0 0 60 34"><rect x="0.5" y="0.5" width="59" height="33" rx="4" fill="none" stroke="currentColor"/><g fill="currentColor" opacity=".55"><rect x="5" y="5" width="6" height="6" rx="1"/><rect x="13" y="5" width="6" height="6" rx="1"/><rect x="21" y="5" width="6" height="6" rx="1"/><rect x="29" y="5" width="6" height="6" rx="1"/><rect x="37" y="5" width="6" height="6" rx="1"/><rect x="45" y="5" width="6" height="6" rx="1"/><rect x="9" y="14" width="6" height="6" rx="1"/><rect x="17" y="14" width="6" height="6" rx="1"/><rect x="25" y="14" width="6" height="6" rx="1"/><rect x="33" y="14" width="6" height="6" rx="1"/><rect x="41" y="14" width="6" height="6" rx="1"/><rect x="15" y="23" width="30" height="6" rx="1"/></g></symbol>
+<symbol id="i09-marcar" viewBox="0 0 60 34"><rect x="0.5" y="0.5" width="59" height="33" rx="4" fill="none" stroke="currentColor"/><g fill="currentColor" opacity=".55"><rect x="12" y="4" width="10" height="5" rx="1"/><rect x="25" y="4" width="10" height="5" rx="1"/><rect x="38" y="4" width="10" height="5" rx="1"/><rect x="12" y="11" width="10" height="5" rx="1"/><rect x="25" y="11" width="10" height="5" rx="1"/><rect x="38" y="11" width="10" height="5" rx="1"/><rect x="12" y="18" width="10" height="5" rx="1"/><rect x="25" y="18" width="10" height="5" rx="1"/><rect x="38" y="18" width="10" height="5" rx="1"/><rect x="12" y="25" width="10" height="5" rx="1"/><rect x="25" y="25" width="10" height="5" rx="1"/><rect x="38" y="25" width="10" height="5" rx="1"/></g></symbol>
+<symbol id="i09-cal" viewBox="0 0 60 34"><rect x="12.5" y="2.5" width="35" height="29" rx="3" fill="none" stroke="currentColor"/><path d="M12.5 10.5h35" stroke="currentColor"/><g fill="currentColor" opacity=".55"><circle cx="18" cy="16" r="1.6"/><circle cx="24" cy="16" r="1.6"/><circle cx="30" cy="16" r="1.6"/><circle cx="36" cy="16" r="1.6"/><circle cx="42" cy="16" r="1.6"/><circle cx="18" cy="22" r="1.6"/><circle cx="24" cy="22" r="1.6"/><circle cx="36" cy="22" r="1.6"/><circle cx="42" cy="22" r="1.6"/><circle cx="18" cy="28" r="1.6"/><circle cx="24" cy="28" r="1.6"/></g><circle cx="30" cy="22" r="3" style="fill:var(--accent)"/></symbol>
+</defs>
+<text x="20" y="28" class="t t-xs t-m">TIPO</text>
+<text x="150" y="28" class="t t-xs t-m">TECLADO EN EL TELÉFONO</text>
+<text x="380" y="28" class="t t-xs t-m">LO QUE EL NAVEGADOR REVISA SOLO</text>
+<text x="680" y="28" class="t t-xs t-m">EN EL FORMULARIO DE ROCÍO</text>
+<path d="M20 38H840" class="ln"/>
+<g>
+<text x="20" y="74" class="t t-b t-mono">text</text>
+<use href="#i09-letras" x="150" y="50" width="60" height="34" class="ico"/>
+<text x="222" y="72" class="t t-s t-m">letras</text>
+<text x="380" y="72" class="t t-s">nada</text>
+<text x="680" y="72" class="t t-s">Tu nombre</text>
+<path d="M20 96H840" class="ln" style="stroke:var(--line)"/>
+</g>
+<g>
+<text x="20" y="132" class="t t-b t-mono">email</text>
+<use href="#i09-letras" x="150" y="108" width="60" height="34" class="ico"/>
+<text x="222" y="130" class="t t-s t-m">letras, con @ y .</text>
+<text x="380" y="130" class="t t-s">algo antes y después de la @</text>
+<text x="680" y="130" class="t t-s">Tu correo</text>
+<path d="M20 154H840" class="ln" style="stroke:var(--line)"/>
+</g>
+<g>
+<rect x="14" y="160" width="830" height="58" rx="6" style="fill:var(--warm-soft)"/>
+<text x="20" y="192" class="t t-b t-mono">tel</text>
+<use href="#i09-marcar" x="150" y="168" width="60" height="34" class="ico"/>
+<text x="222" y="190" class="t t-s t-m">de marcar</text>
+<text x="380" y="183" class="t t-s">nada</text>
+<text x="380" y="200" class="t t-s t-b" style="fill:var(--warm)">no revisa: para eso, pattern</text>
+<text x="680" y="190" class="t t-s">Tu teléfono</text>
+</g>
+<g>
+<text x="20" y="252" class="t t-b t-mono">number</text>
+<use href="#i09-marcar" x="150" y="228" width="60" height="34" class="ico"/>
+<text x="222" y="250" class="t t-s t-m">números</text>
+<text x="380" y="250" class="t t-s">que sea un número (y min, max)</text>
+<text x="680" y="250" class="t t-s">no lo usa</text>
+<path d="M20 274H840" class="ln" style="stroke:var(--line)"/>
+</g>
+<g>
+<text x="20" y="310" class="t t-b t-mono">date</text>
+<use href="#i09-cal" x="150" y="286" width="60" height="34" class="ico"/>
+<text x="222" y="308" class="t t-s t-m">un calendario</text>
+<text x="380" y="308" class="t t-s">que sea una fecha real (y min, max)</text>
+<text x="680" y="308" class="t t-s">¿Para cuándo?</text>
+<path d="M20 332H840" class="ln"/>
+</g>
+<text x="20" y="362" class="t t-s t-m">Un navegador que no conoce un tipo lo trata como text: el formulario sigue funcionando.</text>
+</svg></div><figcaption><b>Cada tipo, su teclado y su revisión.</b> Una tabla de cinco filas: <code>text</code>, <code>email</code>, <code>tel</code>, <code>number</code> y <code>date</code>. Tres columnas: un dibujo pequeño del teclado que muestra un teléfono (letras; letras con @ y punto a la vista; teclado de marcar; números; un calendario en lugar de teclado), lo que el navegador revisa solo (nada; que haya algo antes y después de la @; nada; que sea un número; que sea una fecha real) y dónde lo usa el formulario de Rocío (<code>number</code> no lo usa). La fila de <code>tel</code> lleva una nota: «no revisa: para eso, <code>pattern</code>».</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El teclado del teléfono según el tipo de campo</h3></div><p class="hint">Elige un <code>type</code> y mira el teclado que mostraría un teléfono, la línea de HTML que resulta y lo que el navegador revisa con ese tipo. El teclado es un dibujo simulado: cada teléfono y cada teclado instalado lo dibujan a su manera. Abajo hay un campo real con ese tipo; si abres esta página en tu teléfono y lo tocas, ves el teclado de verdad.</p><style>
+[id="09-lab-2"] .c09b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="09-lab-2"] .c09b-tel{max-width:320px;margin:0 auto;border:2px solid var(--line);border-radius:22px;background:var(--paper);padding:14px 10px 12px;display:grid;gap:8px;width:100%;box-sizing:border-box}
+[id="09-lab-2"] .c09b-campo{border:2px solid var(--accent);border-radius:6px;background:var(--card);padding:6px 8px;font:500 .85rem var(--f-body);min-height:1.4em;color:var(--ink)}
+[id="09-lab-2"] .c09b-campo small{display:block;color:var(--muted);font-size:.72rem}
+[id="09-lab-2"] .c09b-teclado{display:grid;gap:5px}
+[id="09-lab-2"] .c09b-fila{display:flex;gap:4px;justify-content:center}
+[id="09-lab-2"] .c09b-k{flex:1 1 0;min-width:0;max-width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--card);border:1px solid var(--line);font:600 .78rem var(--f-mono);color:var(--ink)}
+[id="09-lab-2"] .c09b-k.c09b-anc{max-width:none;flex:3 1 0}
+[id="09-lab-2"] .c09b-k.c09b-dest{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+[id="09-lab-2"] .c09b-num .c09b-k{max-width:none;height:38px;font-size:.95rem}
+[id="09-lab-2"] .c09b-num .c09b-k small{font:500 .55rem var(--f-body);color:var(--muted);margin-left:4px}
+[id="09-lab-2"] .c09b-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font:500 .72rem var(--f-mono);text-align:center}
+[id="09-lab-2"] .c09b-cal span{padding:5px 0;border-radius:4px;background:var(--card);border:1px solid var(--line)}
+[id="09-lab-2"] .c09b-cal span.c09b-hoy{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="09-lab-2"] .c09b-cal b{font:700 .72rem var(--f-display);color:var(--muted);padding:3px 0}
+[id="09-lab-2"] pre.c09b-cod{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:500 .78rem/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+[id="09-lab-2"] .c09b-real{display:grid;gap:4px;font:600 .86rem var(--f-display)}
+[id="09-lab-2"] .c09b-real input{font:500 1rem var(--f-body);padding:.45rem .6rem;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="09-lab-2"] .c09b-real input:user-invalid{border-color:var(--warm)}
+[id="09-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="btns" id="c09b-tipos" role="group" aria-label="Tipo de campo">
+  <button type="button" data-t="text" aria-pressed="false">text</button>
+  <button type="button" data-t="email" aria-pressed="true">email</button>
+  <button type="button" data-t="tel" aria-pressed="false">tel</button>
+  <button type="button" data-t="number" aria-pressed="false">number</button>
+  <button type="button" data-t="url" aria-pressed="false">url</button>
+  <button type="button" data-t="search" aria-pressed="false">search</button>
+  <button type="button" data-t="date" aria-pressed="false">date</button>
+</div>
+<div class="c09b-cols">
+  <div class="c09b-tel" aria-hidden="true">
+    <div class="c09b-campo" id="c09b-campo"></div>
+    <div id="c09b-teclado"></div>
+  </div>
+  <div style="display:grid;gap:10px;min-width:0">
+    <pre class="c09b-cod" id="c09b-cod" tabindex="0" aria-label="HTML del campo"></pre>
+    <label class="c09b-real">Pruébalo de verdad (en tu teléfono, toca el campo)
+      <input id="c09b-real" type="email" autocomplete="off">
+    </label>
+    <div class="readout texto" id="c09b-out" aria-live="polite"></div>
+  </div>
+</div>
+<p class="hint">El teclado de la izquierda es un dibujo simulado, parecido a los de Android e iOS: cada teléfono y cada teclado instalado lo dibujan a su manera.</p></div></section>
+<section><h2>Validación nativa: <code>required</code>, <code>pattern</code>, <code>min</code>, <code>max</code></h2><div class="prose"><p><b>Validar</b> (<i>validate</i>) es revisar que un dato cumple las reglas antes de aceptarlo. Los navegadores traen una revisión incorporada, la <b>validación nativa</b> (<i>built-in form validation</i>, o <i>constraint validation</i> en la especificación), que se activa con atributos. El formulario de Rocío usa estos:</p><ul><li><code>required</code>: el campo no puede quedar vacío. En una lista, exige elegir una opción con valor; en una casilla, que esté marcada; en un grupo de botones de opción, que haya uno elegido.</li><li><code>minlength</code> y <code>maxlength</code>: cuántos caracteres como mínimo y como máximo. El nombre pide al menos 2; el mensaje, entre 20 y 2.000.</li><li><code>min</code> y <code>max</code>: el valor más bajo y el más alto, para números y fechas. La fecha de entrega lleva <code>min="2026-01-01"</code>.</li><li><code>type</code>: el propio tipo es una regla. <code>email</code> exige algo con forma de correo.</li><li><code>pattern</code>: una plantilla que el texto tiene que cumplir completo.</li></ul><p>El atributo <code>pattern</code> merece una mirada lenta, porque es el único que parece jeroglífico. El del teléfono de Rocío es este:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;input id="telefono" name="telefono" type="tel" autocomplete="tel"</span>
+<span class="ln">       pattern="[0-9 +\(\)\-]{7,20}" aria-describedby="ayuda-telefono"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee así: los corchetes <code>[ ]</code> dicen «uno de estos caracteres»: un dígito del 0 al 9, un espacio, un <code>+</code>, un paréntesis que abre, uno que cierra o un guion. Las llaves <code>{7,20}</code> dicen «entre 7 y 20 de ellos». Y el navegador exige que <b>todo</b> el texto cumpla, no solo un pedazo. Así, <code>+57 (300) 000-0000</code> pasa y <code>abc1234</code> no. Esa plantilla es una <b>expresión regular</b> (<i>regular expression</i>), un pequeño lenguaje para describir textos; no necesitas aprenderlo para tu página, basta con entender esta.</p><p>¿Y las barras invertidas antes de los paréntesis y del guion? Hoy el navegador compila <code>pattern</code> con la bandera <code>v</code> de las expresiones regulares, y en ese modo esos caracteres tienen que ir escapados con <code>\</code> cuando son literales; sin escapar, el patrón queda inválido y el navegador lo ignora en silencio (MDN lo documenta en la página del atributo <code>pattern</code>).</p><p>Cuando un campo vacío no es obligatorio, como el teléfono, el <code>pattern</code> no se revisa: vacío está bien. Solo se revisa si la persona escribió algo.</p><p>¿Qué pasa al pulsar «Enviar mensaje» con algo mal? El navegador no envía nada. Busca el primer campo que no cumple, le pone el foco, lo desplaza a la vista y muestra al lado una burbuja con el motivo. Estos son los mensajes reales que dio Chrome en español, en esta máquina, para los campos de Rocío:</p><div class="tbl"><table><thead><tr><th>Lo que se escribió</th><th>Regla que falla</th><th>Mensaje de Chrome</th></tr></thead><tbody><tr><td>Nombre vacío</td><td><code>required</code></td><td>«Completa este campo»</td></tr><tr><td>Correo <code>rocio</code></td><td><code>type="email"</code></td><td>«Incluye un signo "@" en la dirección de correo electrónico. La dirección "rocio" no incluye el signo "@".»</td></tr><tr><td>Correo <code>rocio@</code></td><td><code>type="email"</code></td><td>«Introduce texto detrás del signo "@". La dirección "rocio@" está incompleta.»</td></tr><tr><td>Teléfono <code>abc1234</code></td><td><code>pattern</code></td><td>«Utiliza un formato que coincida con el solicitado»</td></tr><tr><td>Fecha <code>2025-12-01</code></td><td><code>min</code></td><td>«El valor debe ser igual o posterior a 01/01/2026.»</td></tr><tr><td>Tipo de encargo sin elegir</td><td><code>required</code></td><td>«Selecciona un elemento de la lista»</td></tr><tr><td>Casilla sin marcar</td><td><code>required</code></td><td>«Selecciona esta casilla de verificación si quieres continuar»</td></tr></tbody></table></div><p>Los mensajes los escribe el navegador, en el idioma del navegador: Firefox y Safari dicen lo mismo con otras palabras. Un detalle curioso de <code>minlength</code>: el navegador lo revisa solo cuando el texto lo escribió una persona. Si el valor llega puesto por un programa, no lo cuenta. Lo vas a ver en el laboratorio.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Validación nativa: el formulario de contacto de Rocío</h3></div><p class="hint">Es una copia del formulario de <code>contacto.html</code>, con los mismos campos y atributos. Escribe datos inválidos (o usa los botones para llenarlo) y pulsa «Enviar mensaje»: el navegador muestra su propio mensaje en el primer campo con error. La tabla de abajo muestra, para cada campo, si es válido, qué regla falla y el mensaje exacto de tu navegador. Activa <code>novalidate</code> para ver qué pasa sin la revisión. Aquí no se envía nada: si todo está bien, el laboratorio te muestra lo que viajaría.</p><style>
+[id="09-lab-1"] .c09a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+[id="09-lab-1"] .c09a-form{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px;display:grid;gap:10px;min-width:0}
+[id="09-lab-1"] .c09a-form p{margin:0}
+[id="09-lab-1"] .c09a-form label{display:block;font:600 .88rem var(--f-body);margin-bottom:3px;color:var(--ink)}
+[id="09-lab-1"] .c09a-form fieldset{margin:0;border:1.5px solid var(--line);border-radius:6px;padding:6px 10px 8px}
+[id="09-lab-1"] .c09a-form legend{font:600 .88rem var(--f-body);padding:0 4px}
+[id="09-lab-1"] .c09a-form fieldset label{font-weight:400;display:flex;gap:6px;align-items:center;margin:2px 0}
+[id="09-lab-1"] .c09a-form input:not([type="radio"],[type="checkbox"]),[id="09-lab-1"] .c09a-form select,[id="09-lab-1"] .c09a-form textarea{width:100%;box-sizing:border-box;padding:.45rem .6rem;font:inherit;font-size:.92rem;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:6px}
+[id="09-lab-1"] .c09a-form small{display:block;color:var(--muted);font-size:.8rem}
+[id="09-lab-1"] .c09a-form :user-invalid{border-color:var(--warm)}
+[id="09-lab-1"] .c09a-casilla{display:flex;gap:6px;align-items:start}
+[id="09-lab-1"] .c09a-casilla label{font-weight:400!important}
+[id="09-lab-1"] .c09a-tbl{overflow-x:auto}
+[id="09-lab-1"] .c09a-tbl table{font-size:.8rem}
+[id="09-lab-1"] .c09a-tbl td,[id="09-lab-1"] .c09a-tbl th{padding:5px 6px}
+[id="09-lab-1"] .c09a-tbl code{font-size:.76rem}
+[id="09-lab-1"] .c09a-si{color:var(--good);font-weight:700}
+[id="09-lab-1"] .c09a-no{color:var(--warm);font-weight:700}
+[id="09-lab-1"] pre.c09a-envio{margin:6px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .76rem/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+[id="09-lab-1"] .c09a-opc{display:flex;gap:8px;align-items:center;font:500 .86rem var(--f-display)}
+[id="09-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">El mismo formulario de <code>cap09_formularios/contacto.html</code>. Los mensajes de la tabla y de la burbuja los escribe tu navegador, en su idioma. Nada sale de esta página: el envío es simulado.</p>
+<div class="btns">
+  <button type="button" id="c09a-validos">Llenar con datos válidos</button>
+  <button type="button" id="c09a-invalidos">Llenar con datos inválidos</button>
+  <button type="button" id="c09a-vaciar">Vaciar</button>
+</div>
+<label class="c09a-opc"><input type="checkbox" id="c09a-novalidate"> Agregar <code>novalidate</code> al formulario (sin revisión del navegador)</label>
+<div class="c09a-cols">
+  <form class="c09a-form" id="c09a-form" action="https://httpbin.org/post" method="post" aria-label="Formulario de contacto de Rocío (copia)">
+    <p><label for="c09a-nombre">Tu nombre *</label>
+      <input id="c09a-nombre" name="nombre" type="text" autocomplete="name" required minlength="2"></p>
+    <p><label for="c09a-correo">Tu correo *</label>
+      <input id="c09a-correo" name="correo" type="email" autocomplete="email" required></p>
+    <p><label for="c09a-telefono">Tu teléfono</label>
+      <input id="c09a-telefono" name="telefono" type="tel" autocomplete="tel" pattern="[0-9 +\(\)\-]{7,20}" aria-describedby="c09a-ayuda">
+      <small id="c09a-ayuda">Solo números, espacios, +, paréntesis y guiones.</small></p>
+    <p><label for="c09a-tipo">Tipo de encargo *</label>
+      <select id="c09a-tipo" name="tipo" required>
+        <option value="">Elige uno</option>
+        <option value="libro">Libro ilustrado</option>
+        <option value="cartel">Cartel</option>
+        <option value="marca">Identidad de marca</option>
+        <option value="otro">Otro</option>
+      </select></p>
+    <fieldset>
+      <legend>Presupuesto aproximado</legend>
+      <label><input type="radio" name="presupuesto" value="menos-500"> Menos de 500 USD</label>
+      <label><input type="radio" name="presupuesto" value="500-2000"> De 500 a 2.000 USD</label>
+      <label><input type="radio" name="presupuesto" value="mas-2000"> Más de 2.000 USD</label>
+    </fieldset>
+    <p><label for="c09a-fecha">¿Para cuándo lo necesitas?</label>
+      <input id="c09a-fecha" name="fecha" type="date" min="2026-01-01"></p>
+    <p><label for="c09a-mensaje">Tu mensaje *</label>
+      <textarea id="c09a-mensaje" name="mensaje" rows="3" required minlength="20" maxlength="2000"></textarea></p>
+    <p class="c09a-casilla"><input id="c09a-acepto" name="acepto" type="checkbox" required>
+      <label for="c09a-acepto">Acepto que Rocío use estos datos solo para responderme *</label></p>
+    <p><button type="submit" class="primary" id="c09a-enviar">Enviar mensaje</button></p>
+  </form>
+  <div>
+    <div class="c09a-tbl"><table>
+      <thead><tr><th scope="col">Campo</th><th scope="col">¿Válido?</th><th scope="col">Regla que falla</th><th scope="col">Mensaje del navegador</th></tr></thead>
+      <tbody id="c09a-filas"></tbody>
+    </table></div>
+  </div>
+</div>
+<div class="readout texto" id="c09a-out" aria-live="polite"></div></div><div class="prose"><p>Por dentro, cada campo lleva un objeto llamado <code>validity</code> con una lista de preguntas de sí o no: ¿falta el valor? (<code>valueMissing</code>), ¿no tiene la forma del tipo? (<code>typeMismatch</code>), ¿no cumple el patrón? (<code>patternMismatch</code>), ¿es muy corto? (<code>tooShort</code>), ¿está por debajo del mínimo? (<code>rangeUnderflow</code>), y otras. Si todas son «no», <code>valid</code> es «sí». Las herramientas del navegador te dejan hacer esas preguntas directamente, sin programar nada.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Pregúntale a un campo por qué no es válido, en la Consola</h3></div><p>Vas a abrir el formulario de Rocío con doble clic y a consultar su validación en la Consola (<i>Console</i>) de las herramientas del desarrollador. No hace falta internet.</p><ol class="steps"><li><span>Abre <code>cap09_formularios/contacto.html</code> con doble clic. Abre las herramientas con F12 (en macOS, Cmd+Opción+I) y ve a la pestaña Consola.</span></li><li><span>Escribe <code>abc1234</code> en el campo del teléfono. En la Consola, escribe esta línea y pulsa Enter:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>document.querySelector("#telefono").validity</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Despliega el objeto con el triángulo y busca cuál de las propiedades está en <code>true</code>.</span></li><li><span>Pregunta el mensaje que mostraría el navegador:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>document.querySelector("#telefono").validationMessage</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="5" style="counter-reset:st 4"><li><span>Ahora escribe una sola letra en «Tu nombre», por ejemplo <code>R</code>, y repite las dos líneas cambiando <code>#telefono</code> por <code>#nombre</code>.</span></li><li><span>Por último, pregunta por el formulario entero:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>document.querySelector("form").checkValidity()</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> en el teléfono, <code>patternMismatch</code> está en <code>true</code> y <code>valid</code> en <code>false</code>, y el mensaje es el mismo que muestra la burbuja («Utiliza un formato que coincida con el solicitado», en Chrome en español). En el nombre con una letra, la que se enciende es <code>tooShort</code>, porque lo escribiste tú; si el valor lo pusiera un programa, <code>minlength</code> no contaría. <code>checkValidity()</code> responde <code>false</code> mientras quede un campo obligatorio vacío: es la misma revisión que hace el navegador al pulsar «Enviar mensaje». En Firefox, la Consola funciona igual y los mensajes cambian de palabras.</p></div></section>
+<section><h2>Mensajes de error y las pseudoclases <code>:invalid</code> y <code>:user-invalid</code></h2><div class="prose"><p>La burbuja del navegador tiene ventajas: aparece sola, en el idioma de la persona, junto al campo y con el foco puesto, y los lectores de pantalla la anuncian. También tiene límites: no se puede cambiar su aspecto con CSS, desaparece a los pocos segundos y dice el problema en términos generales. «Utiliza un formato que coincida con el solicitado» no explica cuál es el formato.</p><p>Por eso el formulario de Rocío agrega una ayuda visible debajo del teléfono y la conecta con el campo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;small id="ayuda-telefono"&gt;Solo números, espacios, +, paréntesis y guiones.&lt;/small&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El atributo <code>aria-describedby="ayuda-telefono"</code> del campo apunta a ese texto: el lector de pantalla lo lee después del nombre del campo, y quien ve la pantalla lo tiene a la vista antes de equivocarse. Es la mejor clase de mensaje de error: el que evita el error. Si además le pones un atributo <code>title</code> a un campo con <code>pattern</code>, muchos navegadores agregan ese texto a la burbuja. Para cambiar el texto de la burbuja por completo hace falta JavaScript (la función <code>setCustomValidity</code>), y eso es tema del curso de <a href="https://aaramirez.github.io/javascript/temario.html" target="_blank" rel="noopener">JavaScript</a>.</p><p>Y aquí entra el CSS. Desde el <a href="04-css-cascada-y-caja.html">capítulo 4</a> conoces las <b>pseudoclases</b> (<i>pseudo-classes</i>), como <code>:hover</code> o <code>:focus-visible</code>: palabras que seleccionan un elemento según su estado. Para los formularios hay varias:</p><ul><li><code>:invalid</code> selecciona todo campo que hoy no cumple sus reglas. <code>:valid</code>, todo el que sí.</li><li><code>:user-invalid</code> selecciona el campo que no cumple <b>después de que la persona lo tocó</b>: escribió y salió del campo, o intentó enviar el formulario. <code>:user-valid</code> es su par.</li><li><code>:required</code> y <code>:optional</code> seleccionan según tengan <code>required</code> o no.</li></ul><p>La diferencia entre las dos primeras importa mucho. Un formulario recién abierto tiene todos sus campos obligatorios vacíos, así que todos son <code>:invalid</code> desde el primer instante. Si pintas <code>:invalid</code> de rojo, la persona abre la página de contacto y la ve llena de errores antes de escribir una sola letra: es como si la ventanilla te regañara al entrar. Con <code>:user-invalid</code>, el borde rojo aparece solo donde la persona ya pasó y se equivocó. Por eso el CSS de Rocío dice:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">/* Marca el error solo después de que la persona tocó el campo. */</span>
+<span class="ln">.formulario :user-invalid { border-color: #c62828; }</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>:user-invalid</code> funciona en Chrome, Edge, Firefox y Safari desde noviembre de 2023 (MDN lo marca como <i>Baseline</i>, disponible en todos los navegadores principales). Antes de esa fecha, lograr ese efecto exigía JavaScript.</p><p>Una última regla de accesibilidad: el error no puede ser solo un color. Quien no distingue el rojo, o quien usa un lector de pantalla, no ve un borde. Las pautas WCAG lo piden en el criterio 3.3.1, «Identificación de errores»: el error se describe con texto. En el formulario de Rocío, el texto lo pone la burbuja y la ayuda bajo el teléfono; el borde rojo es un refuerzo.</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 330" style="min-width:740px" role="img" aria-label="Cuándo se pinta el error. Línea de tiempo con cuatro momentos del campo Tu correo: la página se abre con el campo vacío; la persona escribe rocio; sale del campo; corrige a rocio arroba rocioandrade punto example. Con :invalid, el campo está rojo desde el primer momento, antes de escribir, y sigue rojo hasta la corrección. Con :user-invalid, el campo está neutro al abrir y mientras escribe, se pone rojo al salir con rocio y vuelve a neutro al corregir. Regla de Rocío: punto formulario dos puntos user-invalid, border-color numeral c62828.">
+<defs>
+<marker id="f09d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<path d="M150 50H846" class="ln" marker-end="url(#f09d4-a)"/>
+<text x="846" y="40" class="t t-xs t-m" text-anchor="end">TIEMPO</text>
+<g class="t t-s" text-anchor="middle">
+<circle cx="230" cy="50" r="5" style="fill:var(--accent)"/><text x="230" y="76">1. se abre la página</text>
+<circle cx="400" cy="50" r="5" style="fill:var(--accent)"/><text x="400" y="76">2. escribe «rocio»</text>
+<circle cx="570" cy="50" r="5" style="fill:var(--accent)"/><text x="570" y="76">3. sale del campo</text>
+<circle cx="740" cy="50" r="5" style="fill:var(--accent)"/><text x="740" y="76">4. corrige el correo</text>
+</g>
+<text x="20" y="134" class="t t-b t-mono">:invalid</text>
+<text x="20" y="152" class="t t-s t-m">desde el inicio</text>
+<rect x="160" y="112" width="140" height="34" rx="5" class="caja" style="stroke:var(--warm);stroke-width:3"/>
+<rect x="330" y="112" width="140" height="34" rx="5" class="caja" style="stroke:var(--warm);stroke-width:3"/>
+<text x="342" y="134" class="t t-s t-mono">rocio</text>
+<rect x="500" y="112" width="140" height="34" rx="5" class="caja" style="stroke:var(--warm);stroke-width:3"/>
+<text x="512" y="134" class="t t-s t-mono">rocio</text>
+<rect x="652" y="112" width="194" height="34" rx="5" class="caja"/>
+<text x="660" y="134" class="t t-s t-mono">rocio@rocioandrade.example</text>
+<text x="230" y="166" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">error antes de escribir</text>
+<text x="20" y="214" class="t t-b t-mono">:user-invalid</text>
+<text x="20" y="232" class="t t-s t-m">después de tocarlo</text>
+<rect x="160" y="192" width="140" height="34" rx="5" class="caja"/>
+<rect x="330" y="192" width="140" height="34" rx="5" class="caja"/>
+<text x="342" y="214" class="t t-s t-mono">rocio</text>
+<rect x="500" y="192" width="140" height="34" rx="5" class="caja" style="stroke:var(--warm);stroke-width:3"/>
+<text x="512" y="214" class="t t-s t-mono">rocio</text>
+<rect x="652" y="192" width="194" height="34" rx="5" class="caja"/>
+<text x="660" y="214" class="t t-s t-mono">rocio@rocioandrade.example</text>
+<text x="570" y="246" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">ahora sí: ya lo tocó</text>
+<path d="M20 268H840" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="300" class="t t-s">La regla de Rocío:</text>
+<text x="140" y="300" class="t t-s t-mono t-b">.formulario :user-invalid { border-color: #c62828; }</text>
+</svg></div><figcaption><b><code>:invalid</code> o <code>:user-invalid</code>: cuándo se pinta el error.</b> Una línea de tiempo horizontal con cuatro momentos del campo «Tu correo»: la página se abre (vacío), la persona escribe <code>rocio</code>, sale del campo, y corrige a <code>rocio@rocioandrade.example</code>. Dos filas debajo. En la fila <code>:invalid</code>, el campo está rojo desde el primer momento, con una nota naranja: «error antes de escribir». En la fila <code>:user-invalid</code>, el campo está neutro al abrir y mientras escribe, se pone rojo al salir con <code>rocio</code>, y vuelve a neutro al corregir. Al pie, la regla de Rocío: <code>.formulario :user-invalid { border-color: #c62828; }</code>.</figcaption></figure></section>
+<section><h2>Agrupar con <code>fieldset</code> y <code>legend</code></h2><div class="prose"><p>Algunos campos solo tienen sentido juntos. Los tres botones de opción del presupuesto dicen «Menos de 500 USD», «De 500 a 2.000 USD» y «Más de 2.000 USD», pero ¿500 dólares de qué? El título del grupo es lo que les da sentido. Para eso están <code>fieldset</code>, el recuadro que agrupa, y <code>legend</code>, su título:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;fieldset&gt;</span>
+<span class="ln">  &lt;legend&gt;Presupuesto aproximado&lt;/legend&gt;</span>
+<span class="ln">  &lt;label&gt;&lt;input type="radio" name="presupuesto" value="menos-500"&gt; Menos de 500 USD&lt;/label&gt;</span>
+<span class="ln">  &lt;label&gt;&lt;input type="radio" name="presupuesto" value="500-2000"&gt; De 500 a 2.000 USD&lt;/label&gt;</span>
+<span class="ln">  &lt;label&gt;&lt;input type="radio" name="presupuesto" value="mas-2000"&gt; Más de 2.000 USD&lt;/label&gt;</span>
+<span class="ln">&lt;/fieldset&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En la pantalla, el navegador dibuja un borde con la leyenda incrustada arriba (el CSS de Rocío solo le cambia el color y redondea las esquinas). Para un lector de pantalla, el cambio es mayor: al entrar al grupo dice «Presupuesto aproximado, grupo», y en cada opción repite de qué se trata. Sin el <code>fieldset</code>, la persona oiría «De 500 a 2.000 USD, botón de opción, 2 de 3» sin saber qué está eligiendo.</p><p>¿Cuándo usarlo? Siempre para un grupo de botones de opción o de casillas que responden a una misma pregunta. En formularios largos, también para separar bloques: «Tus datos», «Tu proyecto». Un formulario de cuatro campos sueltos no lo necesita. Y un detalle útil: un <code>fieldset</code> con el atributo <code>disabled</code> desactiva de un golpe todos los campos que contiene.</p></div></section>
+<section><h2>Lo que el navegador no puede validar: la validación en el servidor está en Backend y APIs</h2><div class="prose"><p>Hasta aquí, el navegador hizo de ventanilla. Ahora la parte que más se olvida: <b>esa revisión se puede saltar</b>. Cualquiera puede abrir el panel Elementos, borrar el <code>required</code> de un campo y enviar. Puede agregar <code>novalidate</code> al formulario, como en el laboratorio. O puede no usar el formulario en absoluto, y mandar los datos directo al URL de <code>action</code> desde la terminal. Esto es lo que respondió httpbin al recibir un nombre de una letra, un correo que no es correo y un mensaje de cuatro letras, enviados con <code>curl</code>:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -s https://httpbin.org/post -d "nombre=R" -d "correo=no-es-un-correo" -d "mensaje=Hola"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -s https://httpbin.org/post -d "nombre=R" -d "correo=no-es-un-correo" -d "mensaje=Hola"</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La parte de la respuesta que importa:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">  "form": {</span>
+<span class="ln">    "correo": "no-es-un-correo",</span>
+<span class="ln">    "mensaje": "Hola",</span>
+<span class="ln">    "nombre": "R"</span>
+<span class="ln">  },</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El servidor lo recibió todo, porque httpbin no revisa nada. Ninguna regla del HTML viajó con los datos: <code>required</code>, <code>pattern</code> y <code>minlength</code> existen solo en la página. Por eso la regla es doble. La validación del navegador es para <b>la persona</b>: le avisa al instante y le ahorra un viaje. La del servidor es para <b>el sistema</b>: vuelve a revisar todo, porque es lo único que no se puede saltar. Eso se programa en el servidor, y está en el curso <a href="https://aaramirez.github.io/backend/temario.html" target="_blank" rel="noopener">«Backend y APIs»</a>.</p><p>Hay cosas que el navegador ni siquiera puede intentar. Puede revisar que un correo tenga forma de correo, pero no que exista ni que sea de quien lo escribe. No sabe si ese teléfono contesta, si el mensaje es publicidad o si la misma persona ya escribió cien veces en un minuto. Todo eso necesita a alguien del otro lado.</p></div><figure class="fig fig-comparacion" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 860 400" style="min-width:740px" role="img" aria-label="La ventanilla y la oficina de atrás. A la izquierda, el navegador, para la persona: revisa campo vacío, forma del correo, patrón del teléfono, largo del mensaje y fecha mínima, y se salta con las herramientas del navegador, con novalidate o con curl. A la derecha, el servidor, para el sistema: revisa otra vez las mismas cinco reglas y además si el correo existe, si es publicidad, cuántos mensajes llegan por minuto, y guarda el mensaje y avisa a Rocío. Entre los dos, una flecha con las parejas nombre igual valor: las reglas del HTML no viajan.">
+<defs>
+<marker id="f09d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<symbol id="i09-ok" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6.5" style="fill:var(--good-soft);stroke:var(--good)"/><path d="M3.8 7.2l2.2 2.2 4.2-4.6" fill="none" style="stroke:var(--good)" stroke-width="1.8"/></symbol>
+</defs>
+<rect x="20" y="20" width="300" height="360" rx="10" class="c-apl"/>
+<text x="36" y="48" class="t t-b k-apl">El navegador</text>
+<text x="36" y="66" class="t t-xs t-m">PARA LA PERSONA: AVISA AL INSTANTE</text>
+<g class="t t-s">
+<use href="#i09-ok" x="36" y="88" width="14" height="14"/><text x="58" y="99">¿campo obligatorio vacío?</text>
+<use href="#i09-ok" x="36" y="116" width="14" height="14"/><text x="58" y="127">¿el correo tiene forma de correo?</text>
+<use href="#i09-ok" x="36" y="144" width="14" height="14"/><text x="58" y="155">¿el teléfono cumple el patrón?</text>
+<use href="#i09-ok" x="36" y="172" width="14" height="14"/><text x="58" y="183">¿el mensaje tiene 20 caracteres?</text>
+<use href="#i09-ok" x="36" y="200" width="14" height="14"/><text x="58" y="211">¿la fecha es de 2026 en adelante?</text>
+</g>
+<rect x="34" y="250" width="272" height="110" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="46" y="274" class="t t-s t-b" style="fill:var(--warm)">Se puede saltar:</text>
+<text x="46" y="296" class="t t-s">· borrando atributos en Elementos</text>
+<text x="46" y="316" class="t t-s">· con novalidate en el form</text>
+<text x="46" y="336" class="t t-s">· enviando directo con curl</text>
+<rect x="540" y="20" width="300" height="360" rx="10" class="c-red"/>
+<text x="556" y="48" class="t t-b k-red">El servidor</text>
+<text x="556" y="66" class="t t-xs t-m">PARA EL SISTEMA: NO SE PUEDE SALTAR</text>
+<g class="t t-s">
+<use href="#i09-ok" x="556" y="88" width="14" height="14"/><text x="578" y="99">las mismas cinco reglas, otra vez</text>
+<use href="#i09-ok" x="556" y="128" width="14" height="14"/><text x="578" y="139">¿el correo existe?</text>
+<use href="#i09-ok" x="556" y="156" width="14" height="14"/><text x="578" y="167">¿es publicidad automática?</text>
+<use href="#i09-ok" x="556" y="184" width="14" height="14"/><text x="578" y="195">¿cuántos mensajes por minuto?</text>
+<use href="#i09-ok" x="556" y="212" width="14" height="14"/><text x="578" y="223">guardar y avisar a Rocío</text>
+</g>
+<text x="690" y="300" class="t t-s t-m" text-anchor="middle">Se programa en el servidor:</text>
+<text x="690" y="318" class="t t-s t-m" text-anchor="middle">curso «Backend y APIs»</text>
+<path d="M326 150H534" class="ln" marker-end="url(#f09d5-a)"/>
+<text x="430" y="140" class="t t-xs t-mono" text-anchor="middle">nombre=R&amp;correo=…</text>
+<text x="430" y="176" class="t t-s t-b" text-anchor="middle">las reglas</text>
+<text x="430" y="192" class="t t-s t-b" text-anchor="middle">del HTML</text>
+<text x="430" y="208" class="t t-s t-b" text-anchor="middle">no viajan</text>
+</svg></div><figcaption><b>La ventanilla y la oficina de atrás.</b> Dos columnas. A la izquierda, «el navegador (para la persona)»: campo vacío, forma de correo, patrón del teléfono, largo del mensaje, fecha mínima, con una marca verde cada uno, y abajo «se salta con las herramientas, con <code>novalidate</code> o con <code>curl</code>», en naranja. A la derecha, «el servidor (para el sistema)»: las mismas cinco reglas, otra vez, y además «¿el correo existe?», «¿es publicidad?», «¿cuántos mensajes por minuto?», «guardar y avisar a Rocío». Entre las dos, una flecha con las parejas nombre=valor, sin ninguna de las reglas: «las reglas del HTML no viajan».</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Envía el formulario de verdad y mira la petición en la pestaña Red</h3></div><p>Vas a enviar el formulario de Rocío a httpbin.org, el servicio de prueba, y a ver en la pestaña Red (<i>Network</i>) qué viajó y cómo. Necesitas internet. No pongas datos reales: httpbin no guarda nada, pero es un servicio público.</p><ol class="steps"><li><span>Abre <code>cap09_formularios/contacto.html</code> con doble clic y abre las herramientas (F12). Ve a la pestaña Red y marca la casilla <b>Conservar registro</b> (<i>Preserve log</i>), para que la lista no se borre al cambiar de página.</span></li><li><span>Llena el formulario con datos inventados: un nombre, un correo como <code>prueba@ejemplo.com</code>, un tipo de encargo, un presupuesto, un mensaje de al menos 20 caracteres, y marca la casilla. Pulsa «Enviar mensaje».</span></li><li><span>En la lista de Red, haz clic en la petición llamada <code>post</code>. En <b>Encabezados</b> (<i>Headers</i>), mira el método y el código de estado. Abajo, en los encabezados de la petición, busca <code>Content-Type</code> y <code>Origin</code>.</span></li><li><span>Abre la pestaña <b>Carga útil</b> (<i>Payload</i>): ahí están los datos del formulario. Prueba el botón que alterna entre la vista decodificada y el código fuente.</span></li><li><span>Mira la página que quedó en la pantalla: es la respuesta de httpbin.</span></li></ol><p><b>Qué observar:</b> el método es <code>POST</code>, el estado <code>200</code> y el <code>Content-Type</code>, <code>application/x-www-form-urlencoded</code>. En la Carga útil aparece una línea por cada campo con <code>name</code>; el campo de la fecha y el del teléfono viajan aunque estén vacíos, y la casilla viaja como <code>acepto: on</code>. En el código fuente se ven los <code>+</code> y los <code>%40</code> del formato. <code>Origin</code> dice <code>null</code> porque la página se abrió desde un archivo y no desde un sitio. Al enviarlo desde Chrome en esta máquina, la respuesta de httpbin incluyó, entre otras cosas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">  "form": {</span>
+<span class="ln">    "acepto": "on",</span>
+<span class="ln">    "correo": "rocio@rocioandrade.example",</span>
+<span class="ln">    "fecha": "2027-03-15",</span>
+<span class="ln">    "mensaje": "Quiero un cartel para el mercado de flores de mi barrio.",</span>
+<span class="ln">    "nombre": "Rocío Andrade",</span>
+<span class="ln">    "presupuesto": "500-2000",</span>
+<span class="ln">    "telefono": "300 000 0000",</span>
+<span class="ln">    "tipo": "cartel"</span>
+<span class="ln">  },</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Si el formulario no se envía, el navegador te está avisando de un campo con error: lee la burbuja. httpbin es un servicio gratuito y a veces responde lento o con un error 502; si pasa, espera un momento y vuelve a intentarlo.</p></div><div class="ml"><b>En la práctica</b><p>En una página personal de verdad, el <code>action</code> no apunta a httpbin, sino a un servicio que recibe el formulario, lo guarda y te avisa por correo. Hay varios en el mercado, por ejemplo Formspree o los formularios de Netlify (Netlify Forms), que se activan con un atributo en el HTML si publicas allí, y muchos tienen un plan gratuito con un tope de mensajes al mes. Todos piden crear una cuenta, y todos hacen la parte de la «oficina de atrás»: vuelven a revisar los datos y filtran la publicidad automática. El HTML del formulario no cambia: el mismo <code>form</code> con sus <code>label</code>, sus tipos y su validación funciona con cualquiera de ellos. Lo que cambia es una línea, la del <code>action</code>.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Usar lo que el navegador ya sabe hacer antes de escribir código.</b> Un formulario es un <code>form</code> con un destino (<code>action</code>) y una forma de viajar (<code>method</code>): POST para mandar un mensaje. Solo viajan los campos con <code>name</code>, como parejas nombre=valor. Cada campo lleva un <code>label</code> conectado, que le da nombre en la pantalla y en el lector de pantalla. El <code>type</code> correcto abre el teclado correcto y agrega una revisión gratis. Con <code>required</code>, <code>minlength</code>, <code>min</code>, <code>max</code> y <code>pattern</code>, el navegador no deja enviar hasta que todo cumple, y muestra el motivo en su propio idioma. Con <code>:user-invalid</code>, el error se pinta solo después de que la persona tocó el campo, y siempre con un texto además del color. Los grupos de opciones van en un <code>fieldset</code> con su <code>legend</code>. Y todo esto es para ayudar a la persona: el servidor vuelve a revisar, porque cualquiera se puede saltar la ventanilla. En el capítulo siguiente, la página de Rocío sale de tu computador y queda publicada en internet, gratis.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>Llenaste un formulario, pulsaste «Enviar» y en httpbin no aparece el teléfono, aunque lo escribiste. ¿Qué es lo primero que revisas?</summary><p>Que el campo tenga un atributo <code>name</code>. Solo viajan los campos con <code>name</code>; el <code>id</code> y el <code>label</code> no se envían.</p></details><details><summary>¿Por qué el formulario de contacto usa <code>method="post"</code> y no <code>get</code>?</summary><p>Porque manda un mensaje, no pide una página. Con GET, los datos irían pegados al URL y quedarían en el historial y en cualquier enlace compartido; con POST viajan dentro del cuerpo de la petición.</p></details><details><summary>¿Qué ganan una persona con lector de pantalla y una persona con el dedo grande cuando la casilla «Acepto…» tiene su <code>label</code> conectado?</summary><p>El lector de pantalla dice el texto del rótulo al llegar a la casilla, y el clic o el toque en el texto también marca la casilla, así que el blanco es mucho más grande.</p></details><details><summary>El campo del teléfono no es obligatorio. Si alguien lo deja vacío, ¿falla el <code>pattern</code>?</summary><p>No. El <code>pattern</code> solo se revisa cuando el campo tiene algo escrito; vacío es válido si no lleva <code>required</code>.</p></details><details><summary>¿Por qué el CSS de Rocío usa <code>:user-invalid</code> y no <code>:invalid</code> para el borde rojo?</summary><p>Porque <code>:invalid</code> se aplica desde que la página se abre a todos los campos obligatorios vacíos, y la persona vería errores antes de escribir. <code>:user-invalid</code> solo marca el campo después de que la persona lo tocó o intentó enviar.</p></details><details><summary>Si el navegador ya revisa todo, ¿para qué validar en el servidor?</summary><p>Porque la revisión del navegador se puede saltar (borrando atributos, con <code>novalidate</code> o enviando directo con <code>curl</code>) y no puede saber cosas como si el correo existe. El servidor es lo único que no se puede saltar.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el tipo de codificación <code>multipart/form-data</code> y por qué un formulario que sube una imagen lo necesita en lugar del formato de siempre?<small>Pista: busca el atributo <code>enctype</code> del elemento <code>form</code> en MDN.</small></li><li>¿Qué hace el atributo <code>inputmode</code> y en qué se diferencia de cambiar el <code>type</code> de un campo?<small>Pista: busca «inputmode MDN».</small></li><li>¿Qué es un CAPTCHA, qué significa la sigla y por qué muchos servicios de formularios lo agregan?<small>Pista: busca «CAPTCHA prueba de Turing».</small></li><li>¿Qué es la técnica del «tarro de miel» (<i>honeypot</i>) contra los mensajes automáticos en un formulario?<small>Pista: busca «honeypot form spam».</small></li><li>¿Qué dice la ley de protección de datos de tu país sobre pedir un correo o un teléfono en un formulario, y por qué Rocío pide una casilla de aceptación?<small>Pista: busca «ley de protección de datos personales» y el nombre de tu país.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Forms" target="_blank" rel="noopener">Formularios web: trabajar con datos del usuario <small>el módulo de MDN para aprender formularios desde cero</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener">Validación de formularios del lado del cliente <small>los atributos de validación y sus límites, de MDN</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/pattern" target="_blank" rel="noopener">El atributo <code>pattern</code> <small>cómo se compila el patrón, con la bandera <code>v</code>, en inglés</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid" target="_blank" rel="noopener"><code>:user-invalid</code> <small>la pseudoclase y en qué navegadores funciona, en inglés</small></a><a class="vid" href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener">Forms tutorial <small>el tutorial de formularios accesibles del W3C: etiquetas, grupos y mensajes, en inglés</small></a><a class="vid" href="https://httpbin.org/" target="_blank" rel="noopener">httpbin.org <small>el servicio público de prueba que devuelve lo que recibe</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const T={
+    text:{campo:'Rocío Andrade',ej:'Tu nombre',html:'<input id="nombre" name="nombre" type="text"\n       autocomplete="name" required minlength="2">',
+      tec:'letras',dest:[],revisa:'Nada por el tipo: acepta cualquier texto. Las reglas vienen de otros atributos, como <code>required</code> y <code>minlength</code>.',
+      uso:'Nombres, títulos y cualquier texto corto.'},
+    email:{campo:'rocio@rocioandrade.example',ej:'Tu correo',html:'<input id="correo" name="correo" type="email"\n       autocomplete="email" required>',
+      tec:'letras',dest:['@','.'],revisa:'Que tenga forma de correo: algo antes y después de la <code>@</code>. No sabe si el correo existe.',
+      uso:'El correo de Rocío. El teclado pone la @ y el punto a la vista y no empieza con mayúscula.'},
+    tel:{campo:'300 000 0000',ej:'Tu teléfono',html:'<input id="telefono" name="telefono" type="tel"\n       autocomplete="tel" pattern="[0-9 +\\(\\)\\-]{7,20}">',
+      tec:'marcar',dest:[],revisa:'Nada por el tipo: los teléfonos del mundo tienen demasiados formatos. Por eso Rocío agrega <code>pattern</code>.',
+      uso:'El teléfono de Rocío. Abre el teclado de marcar, con +, * y #.'},
+    number:{campo:'3',ej:'Cantidad de ilustraciones',html:'<input id="cantidad" name="cantidad" type="number"\n       min="1" max="40" step="1">',
+      tec:'numeros',dest:[],revisa:'Que sea un número; con <code>min</code>, <code>max</code> y <code>step</code>, que esté en el rango y en los saltos permitidos.',
+      uso:'Cantidades. No sirve para un teléfono: no acepta el + del prefijo y en la computadora muestra flechitas para subir y bajar.'},
+    url:{campo:'https://rocio-andrade-ejemplo.github.io/',ej:'Tu sitio web',html:'<input id="sitio" name="sitio" type="url">',
+      tec:'letras',dest:['/','.','.com'],revisa:'Que sea una dirección completa, con su esquema, como <code>https://</code>. Sin él, no es válida.',
+      uso:'Una dirección web. El teclado pone a la vista la barra, el punto y a veces «.com».'},
+    search:{campo:'ilustradora Medellín',ej:'Buscar',html:'<input id="q" name="q" type="search">',
+      tec:'letras',dest:['Buscar'],revisa:'Nada. Se ve como un buscador: muchos navegadores agregan una equis para borrar.',
+      uso:'Buscadores. La tecla de enviar del teclado dice «Buscar» o muestra una lupa.'},
+    date:{campo:'15/03/2027',ej:'¿Para cuándo lo necesitas?',html:'<input id="fecha" name="fecha" type="date"\n       min="2026-01-01">',
+      tec:'calendario',dest:[],revisa:'Que sea una fecha real y, con <code>min</code> y <code>max</code>, que esté en el rango. Viaja siempre como <code>2027-03-15</code>, aunque se muestre como <code>15/03/2027</code>.',
+      uso:'La fecha de entrega de Rocío. En lugar de teclado, un calendario.'}
+  };
+  const FILAS=[['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l','ñ'],['⇧','z','x','c','v','b','n','m','⌫']];
+  const k=(t,c)=>'<span class="c09b-k'+(c?' '+c:'')+'">'+t+'</span>';
+  function letras(dest){
+    let h=FILAS.map(f=>'<div class="c09b-fila">'+f.map(x=>k(x)).join('')+'</div>').join('');
+    const extra=dest.filter(d=>d!=='Buscar');
+    const fin=dest.includes('Buscar')?'Buscar':'↵';
+    h+='<div class="c09b-fila">'+k('123')+extra.map(d=>k(d,'c09b-dest')).join('')+k('espacio','c09b-anc')+k(fin,dest.includes('Buscar')?'c09b-dest c09b-anc':'')+'</div>';
+    return '<div class="c09b-teclado">'+h+'</div>';
+  }
+  function marcar(){
+    const L=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
+    let h='';for(let i=0;i<4;i++)h+='<div class="c09b-fila">'+L.slice(i*3,i*3+3).map(([a,b])=>k(a+(b?'<small>'+b+'</small>':''),a==='0'?'c09b-dest':'')).join('')+'</div>';
+    return '<div class="c09b-teclado c09b-num">'+h+'</div>';
+  }
+  function numeros(){
+    const L=['1','2','3','4','5','6','7','8','9','−','0',','];
+    let h='';for(let i=0;i<4;i++)h+='<div class="c09b-fila">'+L.slice(i*3,i*3+3).map(a=>k(a)).join('')+'</div>';
+    return '<div class="c09b-teclado c09b-num">'+h+'</div>';
+  }
+  function calendario(){
+    let h='<div style="font:700 .8rem var(--f-display);text-align:center">marzo de 2027</div><div class="c09b-cal">'+['L','M','M','J','V','S','D'].map(d=>'<b>'+d+'</b>').join('');
+    // marzo de 2027 empieza en lunes
+    for(let d=1;d<=31;d++)h+='<span'+(d===15?' class="c09b-hoy"':'')+'>'+d+'</span>';
+    return h+'</div>';
+  }
+  function pintar(t){
+    const d=T[t];
+    raiz.querySelectorAll('#c09b-tipos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
+    $('#c09b-campo').innerHTML='<small>'+esc(d.ej)+'</small>'+esc(d.campo);
+    $('#c09b-teclado').innerHTML=d.tec==='letras'?letras(d.dest):d.tec==='marcar'?marcar():d.tec==='numeros'?numeros():calendario();
+    $('#c09b-cod').textContent=d.html;
+    const real=$('#c09b-real');real.type=t;real.value='';
+    $('#c09b-out').innerHTML='<b>type="'+t+'"</b>. '+d.uso+'<br><b>Qué revisa el navegador:</b> '+d.revisa;
+  }
+  $('#c09b-tipos').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pintar(b.dataset.t);});
+  $('#c09b-real').addEventListener('input',e=>{
+    const el=e.target;const t=el.type;
+    const base=$('#c09b-out').innerHTML.split('<br><b>Lo que escribiste')[0];
+    $('#c09b-out').innerHTML=base+'<br><b>Lo que escribiste:</b> <code>'+esc(el.value)+'</code> → '+(el.validity.valid?'<span class="ok">válido</span>':'<span class="warn">inválido</span>: '+esc(el.validationMessage));
+  });
+  pintar('email');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const form=$('#c09a-form');
+  const CAMPOS=[['nombre','Tu nombre'],['correo','Tu correo'],['telefono','Tu teléfono'],['tipo','Tipo de encargo'],['fecha','¿Para cuándo?'],['mensaje','Tu mensaje'],['acepto','Acepto…']];
+  const REGLAS={valueMissing:'required (vacío)',typeMismatch:'type (forma)',patternMismatch:'pattern',tooShort:'minlength',tooLong:'maxlength',rangeUnderflow:'min',rangeOverflow:'max',stepMismatch:'step',badInput:'valor ilegible'};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let tocadosPorPrograma=false;
+
+  function fallas(el){const v=el.validity,r=[];for(const k in REGLAS){if(v[k])r.push(REGLAS[k]);}return r;}
+  function tabla(){
+    $('#c09a-filas').innerHTML=CAMPOS.map(([n,et])=>{
+      const el=form.elements[n];
+      const ok=el.validity.valid;
+      return '<tr><th scope="row" style="text-transform:none;letter-spacing:0;color:var(--ink);font:600 .8rem var(--f-body)">'+et+'</th><td>'+(ok?'<span class="c09a-si">sí</span>':'<span class="c09a-no">no</span>')+'</td><td>'+(ok?'—':'<code>'+fallas(el).join(', ')+'</code>')+'</td><td>'+(ok?'':esc(el.validationMessage))+'</td></tr>';
+    }).join('');
+  }
+  function poner(datos){
+    for(const [n] of CAMPOS){const el=form.elements[n];if(el.type==='checkbox')el.checked=!!datos[n];else el.value=datos[n]||'';}
+    form.querySelectorAll('input[name="presupuesto"]').forEach(r=>{r.checked=r.value===datos.presupuesto;});
+  }
+  function cuerpo(){
+    const fd=new FormData(form);const pares=[];
+    fd.forEach((v,k)=>pares.push([k,v]));
+    return pares;
+  }
+  function decir(html){$('#c09a-out').innerHTML=html;}
+
+  $('#c09a-validos').addEventListener('click',()=>{
+    poner({nombre:'Rocío Andrade',correo:'rocio@rocioandrade.example',telefono:'300 000 0000',tipo:'cartel',presupuesto:'500-2000',fecha:'2027-03-15',mensaje:'Quiero un cartel para el mercado de flores de mi barrio.',acepto:true});
+    tocadosPorPrograma=true;tabla();
+    decir('Datos válidos puestos. Pulsa <b>Enviar mensaje</b> para ver lo que viajaría.');
+  });
+  $('#c09a-invalidos').addEventListener('click',()=>{
+    poner({nombre:'R',correo:'rocio@',telefono:'abc1234',tipo:'',fecha:'2025-12-01',mensaje:'Hola',acepto:false});
+    tocadosPorPrograma=true;tabla();
+    const n=CAMPOS.filter(([c])=>!form.elements[c].validity.valid).length;
+    decir('Datos inválidos puestos: <b>'+n+' de 7</b> campos fallan. Mira «Tu nombre» y «Tu mensaje»: tienen <code>R</code> y <code>Hola</code>, más cortos que su <code>minlength</code>, y aun así salen válidos, porque los puso un programa. <code>minlength</code> solo cuenta lo que escribe una persona: borra una letra del mensaje y escríbela de nuevo, y mira cómo cambia su fila.');
+  });
+  $('#c09a-vaciar').addEventListener('click',()=>{form.reset();tocadosPorPrograma=false;tabla();decir('Formulario vacío. Los campos obligatorios ya son inválidos (<code>:invalid</code>), pero no se pintan de naranja hasta que los toques (<code>:user-invalid</code>).');});
+  $('#c09a-novalidate').addEventListener('change',e=>{
+    form.noValidate=e.target.checked;
+    decir(e.target.checked?'Ahora el <code>form</code> tiene <code>novalidate</code>: el botón envía aunque haya errores. Es una de las formas de saltarse la ventanilla.':'Sin <code>novalidate</code>: el navegador vuelve a revisar antes de enviar.');
+  });
+  form.addEventListener('input',tabla);
+  form.addEventListener('change',tabla);
+  let invalidos=[];
+  form.addEventListener('invalid',e=>{invalidos.push(e.target);},true);
+  $('#c09a-enviar').addEventListener('click',()=>{
+    invalidos=[];
+    setTimeout(()=>{
+      if(!invalidos.length)return;
+      tabla();
+      const primero=invalidos[0];
+      const et=(CAMPOS.find(([n])=>form.elements[n]===primero)||['',primero.name])[1];
+      decir('<span class="warn">No se envió nada.</span> El navegador encontró <b>'+invalidos.length+'</b> '+(invalidos.length===1?'campo':'campos')+' con error, puso el foco en el primero («'+esc(et)+'») y mostró su burbuja: «'+esc(primero.validationMessage)+'». Los campos que el navegador ya considera tocados se pintan de naranja: son <code>:user-invalid</code>. Cada navegador decide un poco distinto cuáles marca al intentar enviar.');
+    },0);
+  });
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    tabla();
+    const pares=cuerpo();
+    const cod=new URLSearchParams(pares).toString();
+    const obj={};pares.forEach(([k,v])=>{obj[k]=v;});
+    const malos=CAMPOS.filter(([c])=>!form.elements[c].validity.valid).length;
+    decir((malos?'<span class="warn">Se envió con '+malos+' '+(malos===1?'campo inválido':'campos inválidos')+'</span>, porque <code>novalidate</code> apagó la revisión. ':'<span class="ok">Todo válido.</span> ')+
+      'Esto viajaría con <code>POST</code> a <code>https://httpbin.org/post</code> (simulado: no se envió). Cuerpo, en <code>application/x-www-form-urlencoded</code>:'+
+      '<pre class="c09a-envio">'+esc(cod)+'</pre>Y httpbin respondería con estos datos en <code>"form"</code>:<pre class="c09a-envio">'+esc(JSON.stringify(obj,null,2))+'</pre>');
+  });
+  tabla();
+  decir('Escribe en los campos o usa los botones de arriba, y pulsa <b>Enviar mensaje</b>.');
+})();
+</script>
+</body>
+</html>

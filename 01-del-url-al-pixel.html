@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Del URL al píxel · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="del-url-al-pixel">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 11</span><h1>Cómo llega una página a tu pantalla</h1><p class="lede">Escribes una dirección, aprietas Enter y en menos de un segundo aparece una página con fotos, colores y letras. Lo que viajó por la red no fue una imagen: fueron unos archivos de texto. Este capítulo sigue ese viaje paso a paso, con la página personal de Rocío Andrade como ejemplo: qué dice cada parte de la dirección, a quién le pide el navegador los archivos, qué recibe y cómo convierte ese texto en los puntos de color de tu pantalla. Al final sabrás por qué una página tarda en cargar y cómo mirarlo con las herramientas que ya trae tu navegador.</p></header>
+<section><h2>Qué es una página web: archivos de texto que viajan por la red</h2><div class="prose"><p>Rocío Andrade es ilustradora y diseñadora gráfica en Medellín. Tiene una página personal con su retrato, su experiencia, sus proyectos y una forma de escribirle. Su dirección es <code>https://rocio-andrade-ejemplo.github.io/</code>. Rocío es un personaje inventado para este curso, y esa dirección también, pero su página existe: la vas a armar tú, capítulo a capítulo, y al final vas a tener la tuya.</p><p>Piensa en lo que pasa cuando alguien escribe esa dirección y aprieta Enter. Aparece una página con una foto, títulos, colores y listas. Parece que la página viajó por la red tal como la ves. No es así.</p></div><div class="analogia"><b>Imagínalo así</b><p>Cuando compras un mueble para armar, no te llega el mueble: te llega una caja con piezas y un folleto de instrucciones. El mueble lo armas tú, en tu casa, con tus herramientas. Una página web llega igual. Por la red viajan las piezas (el texto, las fotos) y las instrucciones (qué es cada cosa y cómo debe verse). Quien arma la página que ves es tu <b>navegador</b>, en tu computador o en tu teléfono.</p></div><div class="prose"><p>Un <b>navegador</b> (<i>browser</i>) es el programa con el que visitas páginas: Chrome, Edge, Firefox o Safari. Una <b>página web</b> (<i>web page</i>) es un documento que el navegador pide por la red y muestra en la pantalla. Un <b>sitio web</b> (<i>website</i>) es un conjunto de páginas que se enlazan entre sí, como las tres de Rocío: Inicio, Proyectos y Contacto. Y el computador que guarda esos archivos y los entrega a quien los pida se llama <b>servidor</b> (<i>server</i>).</p><p>Lo importante es esto: la página de Rocío es, ante todo, un archivo de texto. Si lo abrieras con el Bloc de notas, verías algo así:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</span>
+<span class="ln">&lt;p&gt;Ilustradora y diseñadora gráfica en Medellín&lt;/p&gt;</span>
+<span class="ln">&lt;img src="img/rocio-400.jpg" alt="Retrato de Rocío Andrade"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Son palabras normales con unas marcas entre <code>&lt;</code> y <code>&gt;</code> que dicen qué es cada cosa: un título, un párrafo, una imagen. Ese lenguaje de marcas se llama HTML y lo vas a escribir desde el capítulo 2. La foto no está dentro del texto: el texto solo dice dónde buscarla (<code>img/rocio-400.jpg</code>), y el navegador hace otro pedido para traerla. Una página, entonces, son varios archivos que viajan por separado y que tu navegador junta al final.</p></div><figure class="fig fig-flujo" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 560" style="min-width:760px" role="img" aria-label="El viaje del URL al píxel, como diagrama de secuencia. Tres participantes: tu navegador, el DNS y el servidor de la página. Uno: el navegador pregunta al DNS la dirección IP de rocio-andrade-ejemplo.github.io. Dos: el DNS responde 185.199.108.153. Tres: el navegador abre una conexión segura con TLS y el servidor la acepta. Cuatro: el navegador pide GET barra. Cinco: el servidor responde 200 OK con content-type text/html y el archivo HTML. Seis: al leer el HTML, el navegador pide la foto y las demás piezas. Siete: llegan con 200 OK e image/jpeg. Al final, sin red y solo en tu equipo, el navegador arma el árbol del DOM, calcula los estilos, maqueta y pinta los píxeles. A la derecha, las fases: el nombre, la conexión, el documento, las piezas y el trabajo en tu equipo.">
+<defs>
+<marker id="f01d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="40" y="16" width="170" height="46" rx="8" class="c-apl"/>
+<text x="125" y="37" class="t t-b k-apl" text-anchor="middle">Tu navegador</text>
+<text x="125" y="53" class="t t-s t-m" text-anchor="middle">Chrome, Edge, Firefox…</text>
+<rect x="290" y="16" width="170" height="46" rx="8" class="c-red"/>
+<text x="375" y="37" class="t t-b k-red" text-anchor="middle">DNS</text>
+<text x="375" y="53" class="t t-s t-m" text-anchor="middle">la guía de nombres</text>
+<rect x="540" y="16" width="170" height="46" rx="8" class="c-tra"/>
+<text x="625" y="37" class="t t-b k-tra" text-anchor="middle">Servidor</text>
+<text x="625" y="53" class="t t-s t-m" text-anchor="middle">guarda los archivos</text>
+<path d="M125 62V440" class="vida"/>
+<path d="M375 62V180" class="vida"/>
+<path d="M625 62V440" class="vida"/>
+
+<path d="M127 100H371" class="ln s-red" marker-end="url(#f01d1-a)"/>
+<text x="133" y="92" class="t t-s">① ¿IP de rocio-andrade-ejemplo.github.io?</text>
+<path d="M373 140H129" class="ln s-red" marker-end="url(#f01d1-a)"/>
+<text x="168" y="132" class="t t-s t-mono"><tspan style="font-family:var(--f-display)">②</tspan> 185.199.108.153</text>
+
+<path d="M127 196H621" class="ln s-tra" marker-end="url(#f01d1-a)"/>
+<text x="133" y="188" class="t t-s">③ abrir una conexión segura (TLS)</text>
+<path d="M623 224H129" class="ln s-tra ln-d" marker-end="url(#f01d1-a)"/>
+<text x="400" y="218" class="t t-s t-m">lista</text>
+
+<path d="M127 270H621" class="ln s-apl" marker-end="url(#f01d1-a)"/>
+<text x="133" y="262" class="t t-s t-mono"><tspan style="font-family:var(--f-display)">④</tspan> GET /</text>
+<path d="M623 304H129" class="ln s-apl" marker-end="url(#f01d1-a)"/>
+<text x="168" y="296" class="t t-s t-mono"><tspan style="font-family:var(--f-display)">⑤</tspan> 200 OK · content-type: text/html</text>
+<rect x="470" y="282" width="110" height="18" rx="4" class="caja"/>
+<text x="525" y="295" class="t t-xs t-mono" text-anchor="middle">&lt;h1&gt;Rocío…</text>
+
+<path d="M127 360H621" class="ln s-apl" marker-end="url(#f01d1-a)"/>
+<text x="133" y="352" class="t t-s t-mono"><tspan style="font-family:var(--f-display)">⑥</tspan> GET /img/rocio-400.jpg (y lo demás)</text>
+<path d="M623 396H129" class="ln s-apl" marker-end="url(#f01d1-a)"/>
+<text x="168" y="388" class="t t-s t-mono"><tspan style="font-family:var(--f-display)">⑦</tspan> 200 OK · content-type: image/jpeg</text>
+
+<rect x="40" y="440" width="670" height="104" rx="10" class="d-casa"/>
+<text x="56" y="462" class="t t-xs k-casa">EN TU EQUIPO, SIN RED</text>
+<rect x="56" y="474" width="140" height="54" rx="8" class="caja"/>
+<text x="126" y="497" class="t t-s t-b" text-anchor="middle">armar el DOM</text>
+<text x="126" y="514" class="t t-s t-m" text-anchor="middle">leer el HTML</text>
+<path d="M198 501H215" class="ln" marker-end="url(#f01d1-a)"/>
+<rect x="218" y="474" width="140" height="54" rx="8" class="caja"/>
+<text x="288" y="497" class="t t-s t-b" text-anchor="middle">estilos</text>
+<text x="288" y="514" class="t t-s t-m" text-anchor="middle">aplicar el CSS</text>
+<path d="M360 501H377" class="ln" marker-end="url(#f01d1-a)"/>
+<rect x="380" y="474" width="140" height="54" rx="8" class="caja"/>
+<text x="450" y="497" class="t t-s t-b" text-anchor="middle">maquetación</text>
+<text x="450" y="514" class="t t-s t-m" text-anchor="middle">dónde va cada caja</text>
+<path d="M522 501H539" class="ln" marker-end="url(#f01d1-a)"/>
+<rect x="542" y="474" width="152" height="54" rx="8" class="caja"/>
+<text x="618" y="497" class="t t-s t-b" text-anchor="middle">pintado</text>
+<text x="618" y="514" class="t t-s t-m" text-anchor="middle">los píxeles en pantalla</text>
+
+<text x="810" y="34" class="t t-xs t-m" text-anchor="middle">FASES</text>
+<rect x="740" y="80" width="140" height="74" rx="6" class="c-red"/>
+<text x="810" y="112" class="t t-s t-b k-red" text-anchor="middle">el nombre</text>
+<text x="810" y="129" class="t t-s t-m" text-anchor="middle">1 ida y vuelta</text>
+<rect x="740" y="176" width="140" height="62" rx="6" class="c-tra"/>
+<text x="810" y="203" class="t t-s t-b k-tra" text-anchor="middle">la conexión</text>
+<text x="810" y="220" class="t t-s t-m" text-anchor="middle">1 o 2 idas y vueltas</text>
+<rect x="740" y="250" width="140" height="68" rx="6" class="c-apl"/>
+<text x="810" y="280" class="t t-s t-b k-apl" text-anchor="middle">el documento</text>
+<text x="810" y="297" class="t t-s t-m" text-anchor="middle">1 ida y vuelta</text>
+<rect x="740" y="340" width="140" height="68" rx="6" class="c-apl"/>
+<text x="810" y="370" class="t t-s t-b k-apl" text-anchor="middle">las piezas</text>
+<text x="810" y="387" class="t t-s t-m" text-anchor="middle">varias a la vez</text>
+<rect x="740" y="440" width="140" height="104" rx="6" class="d-casa"/>
+<text x="810" y="488" class="t t-s t-b k-casa" text-anchor="middle">tu equipo</text>
+<text x="810" y="505" class="t t-s t-m" text-anchor="middle">sin red</text>
+</svg></div><figcaption><b>El viaje del URL al píxel.</b> Tres participantes arriba: tu navegador, el servicio de nombres (DNS) y el servidor de la página. El tiempo corre hacia abajo. ① El navegador pregunta al DNS qué dirección numérica tiene <code>rocio-andrade-ejemplo.github.io</code>. ② El DNS responde con un número. ③ El navegador abre una conexión segura con el servidor. ④ Pide el archivo con <code>GET /</code>. ⑤ El servidor responde <code>200 OK</code> y manda el HTML. ⑥ Al leer el HTML, el navegador descubre que faltan la foto y otras piezas, y las pide. ⑦ Llegan. A la derecha, la última fase ocurre solo en tu equipo, sin red: armar el árbol, aplicar los estilos, calcular dónde va cada cosa y pintar los píxeles.</figcaption></figure><div class="prose"><p>Ese viaje tiene dos mitades. La primera es de la red: encontrar el servidor, pedirle los archivos y recibirlos. La segunda es de tu equipo: leer el texto y convertirlo en una imagen. Este capítulo recorre las dos, pero se detiene más en la segunda, porque es la que vas a controlar cuando escribas tu página.</p></div></section>
+<section><h2>El URL por partes</h2><div class="prose"><p>Todo empieza con la dirección. Su nombre técnico es <b>URL</b> (<i>Uniform Resource Locator</i>, localizador uniforme de recursos): la dirección completa de un archivo en la red. La escribes en la barra de arriba del navegador, la copias en un chat o la tocas cuando haces clic en un enlace.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una dirección postal se lee por partes: el país, la ciudad, la calle, el número de la casa y, a veces, «apartamento 302» o «a la atención de Rocío». Cada parte acota más la anterior. Un URL funciona igual: dice cómo llegar, a qué edificio, a qué puerta y, si hace falta, a qué parte de la página.</p></div><div class="prose"><p>Toma esta dirección, que lleva a la página de proyectos de Rocío:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">https://rocio-andrade-ejemplo.github.io/proyectos.html?vista=lista#cuentos-del-rio</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee de izquierda a derecha:</p><ul><li><code>https</code> es el <b>esquema</b> o <b>protocolo</b> (<i>scheme</i>): el idioma con el que el navegador le va a hablar al servidor. <code>https</code> es la versión cifrada de <code>http</code>, y es la que muestra el candado. Cuando abras tu página con doble clic, en el capítulo 2, vas a ver otro esquema: <code>file</code>, que significa «un archivo de este mismo computador», sin red de por medio.</li><li><code>rocio-andrade-ejemplo.github.io</code> es el <b>dominio</b> (<i>domain</i>) o nombre del servidor: a qué computador le vas a pedir el archivo. Se lee de derecha a izquierda: <code>io</code> es la terminación, <code>github.io</code> es el servicio de GitHub que publica páginas gratis y <code>rocio-andrade-ejemplo</code> es la parte de Rocío.</li><li>Entre el dominio y la ruta puede ir un <b>puerto</b> (<i>port</i>), como en <code>localhost:8000</code>: el número de la «puerta» del servidor. Casi nunca se escribe, porque cada esquema tiene uno por omisión: 443 para <code>https</code> y 80 para <code>http</code>.</li><li><code>/proyectos.html</code> es la <b>ruta</b> (<i>path</i>): qué archivo, dentro de ese servidor. Si la ruta es solo <code>/</code>, el servidor entrega su página principal, que casi siempre se llama <code>index.html</code>.</li><li><code>?vista=lista</code> son los <b>parámetros</b> o la <b>consulta</b> (<i>query string</i>): datos extra para el servidor, en pares <code>nombre=valor</code> separados por <code>&amp;</code>. Los buscadores los usan mucho: en una búsqueda, lo que escribiste viaja en un parámetro.</li><li><code>#cuentos-del-rio</code> es el <b>fragmento</b> (<i>fragment</i>): una parte de la página. Este no viaja al servidor. Lo usa solo el navegador, para saltar a la sección que tenga ese nombre.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="El URL por partes. La dirección https://rocio-andrade-ejemplo.github.io/proyectos.html?vista=lista#cuentos-del-rio separada en cinco partes de colores. https dos puntos barra barra es el esquema y responde en qué idioma se habla. rocio-andrade-ejemplo.github.io es el dominio y responde a qué servidor. barra proyectos.html es la ruta y responde qué archivo. signo de pregunta vista igual lista son los parámetros, datos extra para el servidor. numeral cuentos-del-rio es el fragmento y responde qué parte de la página. Arriba, en gris, el puerto 443 que no se escribe, entre el dominio y la ruta. Abajo, una llave marca que del esquema a los parámetros viaja al servidor y que el fragmento se queda en el navegador.">
+<defs>
+<marker id="f01d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="377" y="30" class="t t-s t-m" text-anchor="middle">puerto :443, implícito: casi nunca se escribe</text>
+<path d="M377 38V64" class="ln ln-d" marker-end="url(#f01d2-a)"/>
+
+<rect x="20" y="70" width="79" height="40" rx="6" class="c-fis"/>
+<text x="59.5" y="95" class="t t-mono" style="font-size:14px" text-anchor="middle">https://</text>
+<rect x="103" y="70" width="272" height="40" rx="6" class="c-red"/>
+<text x="239" y="95" class="t t-mono" style="font-size:14px" text-anchor="middle">rocio-andrade-ejemplo.github.io</text>
+<rect x="379" y="70" width="138" height="40" rx="6" class="c-apl"/>
+<text x="448" y="95" class="t t-mono" style="font-size:14px" text-anchor="middle">/proyectos.html</text>
+<rect x="521" y="70" width="113" height="40" rx="6" class="c-tra"/>
+<text x="577.5" y="95" class="t t-mono" style="font-size:14px" text-anchor="middle">?vista=lista</text>
+<rect x="638" y="70" width="146" height="40" rx="6" class="c-enl"/>
+<text x="711" y="95" class="t t-mono" style="font-size:14px" text-anchor="middle">#cuentos-del-rio</text>
+
+<text x="59.5" y="136" class="t t-b k-fis" text-anchor="middle">esquema</text>
+<text x="59.5" y="154" class="t t-s t-m" text-anchor="middle">¿en qué</text>
+<text x="59.5" y="169" class="t t-s t-m" text-anchor="middle">idioma?</text>
+<text x="239" y="136" class="t t-b k-red" text-anchor="middle">dominio</text>
+<text x="239" y="154" class="t t-s t-m" text-anchor="middle">¿a qué servidor?</text>
+<text x="239" y="169" class="t t-s t-m" text-anchor="middle">el DNS lo traduce a un número</text>
+<text x="448" y="136" class="t t-b k-apl" text-anchor="middle">ruta</text>
+<text x="448" y="154" class="t t-s t-m" text-anchor="middle">¿qué archivo?</text>
+<text x="448" y="169" class="t t-s t-m" text-anchor="middle">«/» es index.html</text>
+<text x="577.5" y="136" class="t t-b k-tra" text-anchor="middle">parámetros</text>
+<text x="577.5" y="154" class="t t-s t-m" text-anchor="middle">¿con qué datos</text>
+<text x="577.5" y="169" class="t t-s t-m" text-anchor="middle">extra?</text>
+<text x="711" y="136" class="t t-b k-enl" text-anchor="middle">fragmento</text>
+<text x="711" y="154" class="t t-s t-m" text-anchor="middle">¿qué parte</text>
+<text x="711" y="169" class="t t-s t-m" text-anchor="middle">de la página?</text>
+
+<path d="M20 196V208H634V196" class="ln"/>
+<path d="M327 208V222" class="ln"/>
+<text x="327" y="240" class="t t-s t-b" text-anchor="middle">viaja al servidor en la petición</text>
+<path d="M638 196V208H784V196" class="ln s-warm"/>
+<path d="M711 208V222" class="ln s-warm"/>
+<text x="711" y="240" class="t t-s t-b k-warm" text-anchor="middle">se queda en el navegador</text>
+
+<rect x="20" y="266" width="764" height="50" rx="8" class="caja"/>
+<text x="36" y="287" class="t t-s"><tspan class="t-b">Al abrir tu página con doble clic</tspan> el esquema cambia:</text>
+<text x="36" y="305" class="t t-s t-mono">file:///C:/Users/tu-nombre/pagina-personal/cap02_tu_primera_pagina/index.html</text>
+</svg></div><figcaption><b>El URL por partes.</b> La dirección <code>https://rocio-andrade-ejemplo.github.io/proyectos.html?vista=lista#cuentos-del-rio</code> en una sola fila, con cada parte en su color: el esquema, el dominio, la ruta, los parámetros y el fragmento. Debajo de cada parte, una pregunta que responde: «¿en qué idioma?», «¿a qué servidor?», «¿qué archivo?», «¿con qué datos extra?» y «¿qué parte de la página?». Una llave abajo marca qué viaja al servidor (del esquema a los parámetros) y qué se queda en el navegador (el fragmento). Arriba, en gris, el puerto que no se escribe: 443. Al pie, cómo se ve la dirección cuando abres tu página con doble clic: empieza con <code>file:///</code>.</figcaption></figure><div class="prose"><p>Hay reglas que conviene saber desde ya. Los espacios y las letras con tilde no viajan tal cual: el navegador los convierte en códigos, y <code>ó</code> se vuelve <code>%C3%B3</code>. Por eso los nombres de archivo de este curso van sin tildes, sin espacios y en minúsculas: <code>rocio-400.jpg</code>, no <code>Rocío 400.JPG</code>. El dominio no distingue mayúsculas de minúsculas, pero la ruta, en la mayoría de los servidores, sí. Y el URL es una norma con dueño: la mantiene el grupo <b>WHATWG</b> (<i>Web Hypertext Application Technology Working Group</i>), el mismo que mantiene HTML, en un documento público llamado URL Standard.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Desarma un URL: cambia el protocolo, el dominio, la ruta y los parámetros y mira qué representa cada parte</h3></div><p class="hint">Elige cada parte en las listas, o escribe una dirección completa en el campo de texto. El laboratorio la separa con el mismo lector de direcciones que usa tu navegador, pinta cada parte con su color y explica qué hace. Prueba un parámetro con tilde y mira cómo viaja, y prueba <code>file</code> para ver la dirección de un archivo de tu propio computador.</p><style>
+[id="01-lab-2"] .c01b-campo{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="01-lab-2"] .c01b-campo input{font:500 .9rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box;min-width:0}
+[id="01-lab-2"] .c01b-url{font:600 1rem/1.9 var(--f-mono);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);overflow-wrap:anywhere;font-variant-ligatures:none}
+[id="01-lab-2"] .c01b-url span{padding:2px 1px;border-radius:4px;border-bottom:3px solid transparent}
+[id="01-lab-2"] .c01b-url .esq{background:var(--c-fis-s);border-color:var(--c-fis)}
+[id="01-lab-2"] .c01b-url .dom{background:var(--c-red-s);border-color:var(--c-red)}
+[id="01-lab-2"] .c01b-url .pue{background:var(--paper);border-color:var(--muted)}
+[id="01-lab-2"] .c01b-url .rut{background:var(--c-apl-s);border-color:var(--c-apl)}
+[id="01-lab-2"] .c01b-url .par{background:var(--c-tra-s);border-color:var(--c-tra)}
+[id="01-lab-2"] .c01b-url .fra{background:var(--c-enl-s);border-color:var(--c-enl)}
+[id="01-lab-2"] .c01b-tabla{width:100%;border-collapse:collapse;font:500 .84rem var(--f-body)}
+[id="01-lab-2"] .c01b-tabla th,[id="01-lab-2"] .c01b-tabla td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+[id="01-lab-2"] .c01b-tabla td:nth-child(2){font-family:var(--f-mono);overflow-wrap:anywhere}
+[id="01-lab-2"] .c01b-tabla i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;border:2px solid}
+[id="01-lab-2"] .c01b-envuelve{overflow-x:auto}
+[id="01-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="opciones">
+  <label>Esquema <select id="c01b-esq"><option value="https:">https</option><option value="http:">http</option><option value="file:">file</option></select></label>
+  <label>Dominio <select id="c01b-dom"><option value="rocio-andrade-ejemplo.github.io">rocio-andrade-ejemplo.github.io</option><option value="rocioandrade.example">rocioandrade.example (dominio propio)</option><option value="localhost:8000">localhost:8000 (tu computador)</option></select></label>
+  <label>Ruta <select id="c01b-rut"><option value="/">/ (la página principal)</option><option value="/proyectos.html">/proyectos.html</option><option value="/contacto.html">/contacto.html</option><option value="/img/rocio-400.jpg">/img/rocio-400.jpg</option></select></label>
+  <label>Parámetros <select id="c01b-par"><option value="">(ninguno)</option><option value="?vista=lista">?vista=lista</option><option value="?q=ilustración&amp;pagina=2">?q=ilustración&amp;pagina=2</option></select></label>
+  <label>Fragmento <select id="c01b-fra"><option value="">(ninguno)</option><option value="#experiencia">#experiencia</option><option value="#cuentos-del-rio">#cuentos-del-rio</option></select></label>
+</div>
+<label class="c01b-campo">O escribe una dirección completa <input type="text" id="c01b-txt" spellcheck="false" autocomplete="off"></label>
+<div class="c01b-url" id="c01b-url" aria-label="La dirección separada por partes"></div>
+<div class="c01b-envuelve"><table class="c01b-tabla" id="c01b-tabla"><thead><tr><th>Parte</th><th>Valor</th><th>Qué hace</th></tr></thead><tbody></tbody></table></div>
+<div class="readout texto" id="c01b-out" aria-live="polite"></div></div></section>
+<section><h2>DNS, la petición y la respuesta, en una línea cada uno</h2><div class="prose"><p>Con el URL leído, el navegador sabe a qué servidor ir y qué pedirle. Lo que pasa en la red se cuenta en otros cursos de esta biblioteca. Aquí va en una línea cada paso, lo justo para seguir el viaje.</p><ul><li><b>DNS</b> (<i>Domain Name System</i>, sistema de nombres de dominio). Las computadoras se encuentran por números, no por nombres. El DNS es la guía que traduce <code>rocio-andrade-ejemplo.github.io</code> a una <b>dirección IP</b> (<i>IP address</i>) como <code>185.199.108.153</code>, que es una de las de GitHub Pages. Cómo funcionan el DNS, las direcciones IP y la red que hay debajo está en <a href="https://aaramirez.github.io/telco/09-la-web-y-las-apis.html" target="_blank" rel="noopener">«Cómo funciona un telco», capítulo 9</a>.</li><li><b>La conexión.</b> El navegador abre una conexión con ese número y, si el esquema es <code>https</code>, la cifra con <b>TLS</b> (<i>Transport Layer Security</i>, seguridad de la capa de transporte) para que nadie en el camino pueda leer ni cambiar lo que viaja.</li><li><b>La petición</b> (<i>request</i>). El navegador le habla al servidor en <b>HTTP</b> (<i>Hypertext Transfer Protocol</i>, protocolo de transferencia de hipertexto) y le dice, en esencia, «dame <code>/proyectos.html</code>». El verbo de esa petición es <code>GET</code>, «obtener».</li><li><b>La respuesta</b> (<i>response</i>). El servidor contesta con un <b>código de estado</b> (<i>status code</i>), unas líneas de datos sobre el archivo llamadas <b>encabezados</b> (<i>headers</i>) y el archivo mismo. <code>200</code> quiere decir «aquí está»; <code>404</code>, «no existe». HTTP por dentro, con sus métodos, códigos y encabezados, está en <a href="https://aaramirez.github.io/backend/02-http-a-fondo.html" target="_blank" rel="noopener">«Backend y APIs», capítulo 2</a>.</li></ul><p>Uno de esos encabezados importa mucho para este curso: <b><code>content-type</code></b> (tipo de contenido). Le dice al navegador qué clase de archivo le están mandando, para que sepa qué hacer con él. Si dice <code>text/html</code>, el navegador lo lee como una página; si dice <code>image/jpeg</code>, lo dibuja como una foto.</p><p>Un detalle de historia, en una línea: la web nació como una red de documentos enlazados que Tim Berners-Lee propuso en el CERN en 1989, y esa historia se cuenta en <a href="https://aaramirez.github.io/aplicaciones-web/01-la-web-de-documentos.html" target="_blank" rel="noopener">«Aplicaciones web», capítulo 1</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira la respuesta de un servidor con <code>curl -I</code></h3></div><p>Vas a pedirle a un servidor público solo los encabezados de su respuesta, sin el contenido, para ver el código de estado y el <code>content-type</code>. <code>curl</code> es un programa que ya viene en Windows 10 y 11, en macOS y en casi todas las distribuciones de Linux. En Windows, abre PowerShell y escribe <code>curl.exe</code>, con la extensión: en PowerShell, <code>curl</code> a secas es otro comando.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -I https://example.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -I https://example.com/no-existe</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -I https://example.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -I https://example.com/no-existe</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecuta el primer comando y busca la primera línea y la que empieza con <code>Content-Type</code>.</span></li><li><span>Ejecuta el segundo, que pide una ruta que no existe, y compara la primera línea.</span></li><li><span>Si quieres, prueba con la dirección de cualquier sitio que visites seguido.</span></li></ol><p>Así respondió el primero en esta máquina en diciembre de 2026 (la fecha y otras líneas cambian en cada consulta):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">HTTP/1.1 200 OK</span>
+<span class="ln">Date: Fri, 04 Dec 2026 03:44:52 GMT</span>
+<span class="ln">Content-Type: text/html; charset=utf-8</span>
+<span class="ln">Connection: keep-alive</span>
+<span class="ln">Server: cloudflare</span>
+<span class="ln">last-modified: Tue, 01 Dec 2026 17:44:20 GMT</span>
+<span class="ln">allow: GET, HEAD</span>
+<span class="ln">Accept-Ranges: bytes</span>
+<span class="ln">Age: 8</span>
+<span class="ln">cf-cache-status: HIT</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la primera línea trae el código de estado: <code>200 OK</code> para la página principal y <code>404 Not Found</code> para la ruta inventada. En las dos, <code>Content-Type: text/html; charset=utf-8</code> le avisa al navegador que lo que viene es una página escrita con la codificación UTF-8 (la vas a declarar en tu propia página en el capítulo 2). El resto de los encabezados son datos para el navegador y para los equipos del camino; algunos, como <code>Server: cloudflare</code>, quedan para investigar al final del capítulo.</p></div></section>
+<section><h2>HTML, CSS y JavaScript: contenido, presentación y comportamiento</h2><div class="prose"><p>Cuando la respuesta llega, el navegador recibe archivos de tres lenguajes. Cada uno se encarga de una cosa distinta, y conviene tenerlos separados desde el primer día.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una casa. Primero están las paredes, las habitaciones y las puertas: dicen qué es cada espacio, la cocina, el baño, el dormitorio. Después viene la pintura, el piso y las cortinas: cómo se ve cada espacio. Y al final la instalación eléctrica: los interruptores que hacen que algo pase cuando los tocas. Puedes pintar de nuevo sin tirar paredes, y una casa sin luz eléctrica sigue siendo una casa.</p></div><div class="prose"><ul><li><b>HTML</b> (<i>HyperText Markup Language</i>, lenguaje de marcado de hipertexto) son las paredes: el <b>contenido</b> y qué es cada cosa. «Esto es el título principal», «esto es una lista», «esto es un enlace a la página de proyectos».</li><li><b>CSS</b> (<i>Cascading Style Sheets</i>, hojas de estilo en cascada) es la pintura: la <b>presentación</b>. «Los títulos van en color terracota», «el menú va en una fila», «en un teléfono, la foto va arriba del texto».</li><li><b>JavaScript</b> es la electricidad: el <b>comportamiento</b>. «Cuando toquen este botón, abre el menú», «cuando escriban en el buscador, muestra sugerencias».</li></ul><p>Mira la misma pieza de la página de Rocío en los tres lenguajes. Primero, el HTML, que dice qué es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Después, el CSS, que dice cómo se ve, y el JavaScript, que dice qué hace:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">/* CSS: cómo se ve */</span>
+<span class="ln">h1 { color: #b4472f; font-size: 2.5rem; }</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">// JavaScript: qué hace (la página de Rocío no lo necesita)</span>
+<span class="ln">document.querySelector("h1").addEventListener("click", () =&gt; alert("¡Hola!"));</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El HTML solo dice que «Rocío Andrade» es el título principal de la página. El CSS dice que ese título es grande y de color terracota. El JavaScript haría aparecer un saludo al tocarlo. La página de Rocío no tiene ni una línea de JavaScript, y no le hace falta: un currículo en línea, con fotos, enlaces y un formulario de contacto, se hace completo con HTML y CSS. Este curso tampoco lo usa. Si después quieres aprender a programar el comportamiento de una página, JavaScript tiene <a href="https://aaramirez.github.io/javascript/temario.html" target="_blank" rel="noopener">su propio curso</a>.</p></div><figure class="fig fig-capas" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 370" style="min-width:740px" role="img" aria-label="Contenido, presentación y comportamiento: tres capas apiladas sobre la misma página de Rocío. Abajo, HTML, el contenido: la página sin estilo, con el título Rocío Andrade, un párrafo, una lista y un enlace azul subrayado, en letra negra sobre fondo blanco; dice qué es cada cosa. En el medio, CSS, la presentación: la misma página con el menú en una fila, el retrato redondo y el título en color terracota; dice cómo se ve. Arriba, en línea punteada, JavaScript, el comportamiento: un saludo que aparece al tocar el título; dice qué pasa cuando tocas algo, y este curso no lo usa. A la derecha, una nota: cada capa se puede cambiar sin tocar la de abajo, y la de abajo funciona sola.">
+<defs>
+<marker id="f01d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+
+<rect x="20" y="16" width="660" height="100" rx="10" class="caja ln-d" style="stroke-dasharray:6 5"/>
+<text x="40" y="48" class="t t-b">JavaScript</text>
+<text x="40" y="68" class="t t-s t-m">el comportamiento:</text>
+<text x="40" y="84" class="t t-s t-m">qué pasa al tocar algo</text>
+<text x="40" y="104" class="t t-s k-warm t-b">este curso no lo usa</text>
+<rect x="250" y="30" width="240" height="72" rx="6" class="caja"/>
+<text x="266" y="58" class="t t-b">Rocío Andrade</text>
+<path d="M330 64l10 14" class="ln"/>
+<rect x="340" y="68" width="120" height="26" rx="13" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="400" y="86" class="t t-s" text-anchor="middle">¡Hola!</text>
+<text x="510" y="62" class="t t-s t-mono">addEventListener(</text>
+<text x="510" y="78" class="t t-s t-mono">  "click", …)</text>
+
+
+<rect x="20" y="132" width="660" height="100" rx="10" class="c-tra"/>
+<text x="40" y="164" class="t t-b k-tra">CSS</text>
+<text x="40" y="184" class="t t-s t-m">la presentación:</text>
+<text x="40" y="200" class="t t-s t-m">cómo se ve</text>
+<rect x="250" y="144" width="240" height="78" rx="6" class="caja"/>
+<text x="262" y="160" class="t t-xs t-b">INICIO   PROYECTOS   CONTACTO</text>
+<circle cx="282" cy="192" r="20" class="c-apl"/>
+<text x="312" y="190" class="t t-b k-warm" style="font-size:15px">Rocío Andrade</text>
+<text x="312" y="207" class="t t-s t-m">Ilustradora y diseñadora</text>
+<text x="510" y="166" class="t t-s t-mono">h1 {</text>
+<text x="510" y="182" class="t t-s t-mono">  color: #b4472f;</text>
+<text x="510" y="198" class="t t-s t-mono">  font-size: 2.5rem;</text>
+<text x="510" y="214" class="t t-s t-mono">}</text>
+
+
+<rect x="20" y="248" width="660" height="108" rx="10" class="c-apl"/>
+<text x="40" y="280" class="t t-b k-apl">HTML</text>
+<text x="40" y="300" class="t t-s t-m">el contenido:</text>
+<text x="40" y="316" class="t t-s t-m">qué es cada cosa</text>
+<rect x="250" y="258" width="240" height="88" rx="6" class="caja"/>
+<text x="262" y="278" class="t t-b" style="font-family:Georgia,serif">Rocío Andrade</text>
+<text x="262" y="295" class="t t-s" style="font-family:Georgia,serif">Ilustradora y diseñadora gráfica…</text>
+<text x="262" y="312" class="t t-s" style="font-family:Georgia,serif">• Ilustración digital</text>
+<text x="262" y="335" class="t t-s" style="font-family:Georgia,serif;fill:var(--accent);text-decoration:underline">Proyectos</text>
+<text x="510" y="282" class="t t-s t-mono">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</text>
+<text x="510" y="298" class="t t-s t-mono">&lt;p&gt;Ilustradora…&lt;/p&gt;</text>
+<text x="510" y="314" class="t t-s t-mono">&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</text>
+<text x="510" y="330" class="t t-s t-mono">&lt;a href="…"&gt;…&lt;/a&gt;</text>
+
+<path d="M712 340V40" class="ln" marker-end="url(#f01d3-a)"/>
+<text x="728" y="120" class="t t-s t-b">cada capa se apoya</text>
+<text x="728" y="136" class="t t-s t-b">en la de abajo</text>
+<text x="728" y="166" class="t t-s">se cambia una</text>
+<text x="728" y="182" class="t t-s">sin tocar las otras</text>
+<text x="728" y="212" class="t t-s">si falla el CSS o el</text>
+<text x="728" y="228" class="t t-s">JavaScript, el HTML</text>
+<text x="728" y="244" class="t t-s">sigue legible</text>
+</svg></div><figcaption><b>Contenido, presentación y comportamiento.</b> Tres capas apiladas sobre la misma página de Rocío. Abajo, HTML: la página sin estilo, con el título, el párrafo y la lista en letra negra sobre fondo blanco, y una etiqueta «qué es cada cosa». En el medio, CSS: la misma página con colores, la foto redonda y el menú en una fila, y la etiqueta «cómo se ve». Arriba, en línea punteada, JavaScript: «qué pasa cuando tocas algo», con la nota «este curso no lo usa». A la derecha, una flecha: cada capa se puede quitar o cambiar sin romper la de abajo.</figcaption></figure><div class="prose"><p>¿Por qué separarlos? Por la misma razón que en la casa. Si mañana Rocío quiere otro color, cambia una línea de CSS y no toca su texto. Si cambia de trabajo, edita el HTML y el diseño sigue igual. Y si algo falla en el CSS o en el JavaScript, el contenido sigue ahí, legible. Ese es el patrón de este capítulo, y lo vas a usar en todo el curso.</p></div></section>
+<section><h2>El navegador por dentro: el árbol del DOM, los estilos, la maquetación y el pintado</h2><div class="prose"><p>Ya llegó el HTML. Ahora empieza la segunda mitad del viaje, la que ocurre en tu equipo sin red de por medio. El navegador tiene que convertir un texto con marcas en una imagen hecha de <b>píxeles</b> (<i>pixels</i>), los puntitos de color que forman tu pantalla. Lo hace en varios pasos, siempre en el mismo orden.</p></div><div class="analogia"><b>Imagínalo así</b><p>Vuelve al mueble para armar. Primero lees el folleto y separas las piezas: tablas, tornillos, puertas, cada una con su lugar en el conjunto. Después decides los acabados: esta puerta va en blanco, esa manija en negro. Luego mides y marcas dónde va cada pieza en la pared. Y al final pintas. Si después cambias la medida de una tabla, tienes que volver a medir y a pintar lo que se movió.</p></div><div class="prose"><p><b>1. Leer el HTML y armar el árbol.</b> El navegador lee el texto de arriba abajo y lo <b>analiza</b> (<i>parse</i>): reconoce cada marca y arma con ellas una estructura en forma de árbol, en la que cada elemento está dentro de otro. Esa estructura se llama <b>DOM</b> (<i>Document Object Model</i>, modelo de objetos del documento). En la página de Rocío, el documento contiene el cuerpo; el cuerpo contiene el título, los párrafos y las listas; cada lista contiene sus elementos. El DOM es lo que el navegador entendió de tu HTML, y no siempre es idéntico a lo que escribiste: en el capítulo 2 vas a ver que, si cierras mal una marca, el navegador arregla el árbol a su manera.</p><p><b>2. Leer el CSS y calcular los estilos.</b> Mientras lee el HTML, el navegador encuentra los enlaces a las hojas de estilo y las pide. Con ellas arma otra estructura, el <b>CSSOM</b> (<i>CSS Object Model</i>, modelo de objetos de CSS), y decide para cada elemento del DOM cuáles reglas le tocan: este título es terracota, este párrafo tiene tal letra. Junta los dos árboles en uno solo con lo que se va a ver, el <b>árbol de renderizado</b> (<i>render tree</i>). Lo que está oculto no entra.</p><p><b>3. La maquetación.</b> Con cada elemento y su estilo, el navegador calcula la geometría: dónde empieza cada caja, qué ancho y qué alto tiene, dónde se corta cada línea de texto. Ese paso se llama <b>maquetación</b> (<i>layout</i>; en Firefox, <i>reflow</i>). Depende del ancho de la ventana: por eso, si giras el teléfono, el navegador vuelve a maquetar.</p><p><b>4. El pintado.</b> Con las posiciones listas, el navegador <b>pinta</b> (<i>paint</i>): rellena los fondos, dibuja los bordes, el texto y las imágenes. Lo hace en varias capas, como las hojas transparentes de un retroproyector.</p><p><b>5. La composición.</b> Al final, junta esas capas en el orden correcto y entrega la imagen terminada a la pantalla. Ese último paso se llama <b>composición</b> (<i>compositing</i>), y suele hacerlo la tarjeta gráfica.</p></div><figure class="fig fig-flujo" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="El navegador por dentro. Arriba a la izquierda, el archivo HTML pasa por analizar y se convierte en el árbol del DOM: documento, html, body, y dentro de body un h1, un p y un ul con sus li. Arriba a la derecha, el archivo CSS se convierte en el CSSOM, con reglas para body, h1 y p. Las dos ramas bajan y se juntan en el árbol de renderizado, solo con lo que se va a ver y su estilo. De ahí sale una fila de pasos: maquetación, cajas con medidas en píxeles; pintado, cajas con color y texto; composición, capas apiladas; y la pantalla con la página de Rocío. Debajo, una flecha de regreso: si cambia el ancho de la ventana, se repiten la maquetación, el pintado y la composición.">
+<defs>
+<marker id="f01d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+
+<rect x="20" y="62" width="96" height="52" rx="6" class="c-apl"/>
+<text x="68" y="85" class="t t-b k-apl" text-anchor="middle">HTML</text>
+<text x="68" y="102" class="t t-xs t-mono" text-anchor="middle">index.html</text>
+<path d="M118 88H166" class="ln" marker-end="url(#f01d4-a)"/>
+<text x="142" y="80" class="t t-xs t-m" text-anchor="middle">analizar</text>
+<rect x="170" y="16" width="300" height="160" rx="10" class="caja"/>
+<text x="184" y="36" class="t t-xs t-m">EL ÁRBOL DEL DOM</text>
+<rect x="282" y="44" width="76" height="22" rx="4" class="c-apl"/><text x="320" y="59" class="t t-s t-mono" text-anchor="middle">documento</text>
+<path d="M320 66V76" class="ln"/>
+<rect x="290" y="76" width="60" height="22" rx="4" class="c-apl"/><text x="320" y="91" class="t t-s t-mono" text-anchor="middle">html</text>
+<path d="M320 98V108" class="ln"/>
+<rect x="290" y="108" width="60" height="22" rx="4" class="c-apl"/><text x="320" y="123" class="t t-s t-mono" text-anchor="middle">body</text>
+<path d="M320 130V138M222 138H418M222 138V144M320 138V144M418 138V144" class="ln"/>
+<rect x="196" y="144" width="52" height="22" rx="4" class="c-apl"/><text x="222" y="159" class="t t-s t-mono" text-anchor="middle">h1</text>
+<rect x="294" y="144" width="52" height="22" rx="4" class="c-apl"/><text x="320" y="159" class="t t-s t-mono" text-anchor="middle">p</text>
+<rect x="392" y="144" width="52" height="22" rx="4" class="c-apl"/><text x="418" y="159" class="t t-s t-mono" text-anchor="middle">ul › li</text>
+
+
+<rect x="784" y="62" width="96" height="52" rx="6" class="c-tra"/>
+<text x="832" y="85" class="t t-b k-tra" text-anchor="middle">CSS</text>
+<text x="832" y="102" class="t t-xs t-mono" text-anchor="middle">estilos.css</text>
+<path d="M782 88H734" class="ln" marker-end="url(#f01d4-a)"/>
+<rect x="530" y="16" width="200" height="160" rx="10" class="caja"/>
+<text x="544" y="36" class="t t-xs t-m">EL CSSOM</text>
+<text x="544" y="64" class="t t-s t-mono">body { font: … }</text>
+<text x="544" y="90" class="t t-s t-mono">h1 { color: #b4472f }</text>
+<text x="544" y="116" class="t t-s t-mono">p { line-height: 1.6 }</text>
+<text x="544" y="150" class="t t-s t-m">cada regla, con su selector</text>
+
+
+<path d="M320 178V210" class="ln" marker-end="url(#f01d4-a)"/>
+<path d="M630 178V196H520V210" class="ln" marker-end="url(#f01d4-a)"/>
+<rect x="250" y="214" width="400" height="56" rx="10" class="c-enl"/>
+<text x="450" y="238" class="t t-b k-enl" text-anchor="middle">árbol de renderizado</text>
+<text x="450" y="257" class="t t-s t-m" text-anchor="middle">solo lo que se ve, cada elemento con su estilo calculado</text>
+<path d="M450 272V286H140V300" class="ln" marker-end="url(#f01d4-a)"/>
+
+
+<rect x="40" y="304" width="200" height="96" rx="10" class="caja"/>
+<text x="140" y="324" class="t t-b" text-anchor="middle">maquetación</text>
+<rect x="60" y="334" width="160" height="18" rx="2" class="ln ln-d"/>
+<text x="140" y="347" class="t t-xs t-mono t-m" text-anchor="middle">h1 · 0, 0 · 640 × 48</text>
+<rect x="60" y="358" width="160" height="30" rx="2" class="ln ln-d"/>
+<text x="140" y="377" class="t t-xs t-mono t-m" text-anchor="middle">p · 0, 56 · 640 × 30</text>
+<path d="M242 352H256" class="ln" marker-end="url(#f01d4-a)"/>
+<rect x="260" y="304" width="200" height="96" rx="10" class="caja"/>
+<text x="360" y="324" class="t t-b" text-anchor="middle">pintado</text>
+<rect x="280" y="334" width="160" height="18" rx="2" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="290" y="347" class="t t-s t-b k-warm">Rocío Andrade</text>
+<rect x="280" y="358" width="160" height="30" rx="2" class="c-tra"/>
+<text x="290" y="377" class="t t-s">Ilustradora y…</text>
+<path d="M462 352H476" class="ln" marker-end="url(#f01d4-a)"/>
+<rect x="480" y="304" width="200" height="96" rx="10" class="caja"/>
+<text x="580" y="324" class="t t-b" text-anchor="middle">composición</text>
+<rect x="520" y="342" width="110" height="40" rx="3" class="c-apl"/>
+<rect x="530" y="350" width="110" height="40" rx="3" class="c-tra"/>
+<rect x="540" y="358" width="110" height="34" rx="3" class="c-enl"/>
+<text x="595" y="380" class="t t-xs" text-anchor="middle">capas</text>
+<path d="M682 352H696" class="ln" marker-end="url(#f01d4-a)"/>
+<rect x="700" y="304" width="180" height="96" rx="10" class="d-casa"/>
+<text x="790" y="324" class="t t-b k-casa" text-anchor="middle">la pantalla</text>
+<circle cx="740" cy="360" r="18" class="c-apl"/>
+<text x="766" y="356" class="t t-s t-b k-warm">Rocío Andrade</text>
+<text x="766" y="372" class="t t-xs t-m">ilustradora</text>
+
+<path d="M790 402V430H140V404" class="ln ln-d" marker-end="url(#f01d4-a)"/>
+<text x="465" y="450" class="t t-s t-m" text-anchor="middle">si cambia el ancho de la ventana (o giras el teléfono): se repiten la maquetación, el pintado y la composición</text>
+</svg></div><figcaption><b>El navegador por dentro.</b> Dos entradas a la izquierda: el archivo HTML y el archivo CSS. El HTML pasa por «analizar» y se convierte en el árbol del DOM, dibujado con el documento, el cuerpo, el título, un párrafo y una lista. El CSS se convierte en el CSSOM. Las dos ramas se juntan en el árbol de renderizado. De ahí sale una fila de tres pasos: maquetación (cajas con medidas), pintado (cajas con color) y composición (capas apiladas), que termina en la pantalla con la página de Rocío. Debajo, una flecha de regreso: si cambia el ancho de la ventana, se repiten la maquetación, el pintado y la composición.</figcaption></figure><div class="prose"><p>Todo ese trabajo se repite cada vez que algo cambia. Si cambias el tamaño de la ventana, el navegador maqueta y pinta de nuevo. Si solo cambia un color, se salta la maquetación y pinta. Los navegadores hacen esto decenas de veces por segundo sin que lo notes. Cada familia de navegadores tiene su propio <b>motor de renderizado</b> (<i>rendering engine</i>) que hace estos pasos, con nombres que verás en las preguntas para investigar.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del URL al píxel, animado: escribe una dirección y sigue cada paso hasta que la página aparece</h3></div><p class="hint">Escribe una dirección (o deja la de Rocío) y toca «Ir» para ver el viaje completo, o «Paso a paso» para avanzar de a uno. A la izquierda, cada paso se enciende cuando ocurre; a la derecha, la página se va armando: primero texto sin estilo, después con colores, después con su lugar y al final pintada. Cambia la conexión o marca que ya visitaste el sitio y compara el tiempo total. Los tiempos son simulados, para comparar casos: no son una medición.</p><style>
+[id="01-lab-1"] .c01a-campo{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="01-lab-1"] .c01a-campo input{font:500 .9rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+[id="01-lab-1"] .c01a-cas{display:flex;gap:8px;align-items:center;font:600 .85rem var(--f-body)}
+[id="01-lab-1"] .c01a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+[id="01-lab-1"] .c01a-pasos{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:paso}
+[id="01-lab-1"] .c01a-pasos li{counter-increment:paso;display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;font:500 .84rem var(--f-body);background:var(--card);opacity:.55}
+[id="01-lab-1"] .c01a-pasos li::before{content:counter(paso);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--paper);font:700 .75rem var(--f-display)}
+[id="01-lab-1"] .c01a-pasos li.hecho{opacity:1}
+[id="01-lab-1"] .c01a-pasos li.ahora{opacity:1;border-color:var(--accent);background:var(--accent-soft)}
+[id="01-lab-1"] .c01a-pasos li.salta{opacity:.4;text-decoration:line-through}
+[id="01-lab-1"] .c01a-pasos li.red::before{background:var(--c-red-s);color:var(--c-red)}
+[id="01-lab-1"] .c01a-pasos li.equipo::before{background:var(--d-casa-s);color:var(--d-casa)}
+[id="01-lab-1"] .c01a-pasos small{font:600 .75rem var(--f-mono);color:var(--muted);white-space:nowrap}
+[id="01-lab-1"] .c01a-nav{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);min-width:0}
+[id="01-lab-1"] .c01a-barra{display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--paper);border-bottom:1px solid var(--line);font:500 .78rem var(--f-mono);overflow-wrap:anywhere}
+[id="01-lab-1"] .c01a-barra i{font-style:normal;color:var(--good);white-space:nowrap;flex:none}
+[id="01-lab-1"] .c01a-pag{min-height:250px;padding:12px;font-size:.88rem;position:relative}
+[id="01-lab-1"] .c01a-vacia{display:grid;place-items:center;min-height:226px;color:var(--muted);font:500 .85rem var(--f-body);text-align:center}
+[id="01-lab-1"] .c01a-doc{font-family:Georgia,"Times New Roman",serif;color:#000;background:#fff;padding:8px;line-height:1.35}
+[id="01-lab-1"] .c01a-doc h4{font-size:1.25rem;margin:.2em 0}
+[id="01-lab-1"] .c01a-doc p,[id="01-lab-1"] .c01a-doc ul{margin:.3em 0}
+[id="01-lab-1"] .c01a-doc a{color:#0000ee;text-decoration:underline}
+[id="01-lab-1"] .c01a-doc .c01a-foto{display:inline-block;width:64px;height:64px;border:1px dashed #777;font:italic .7rem Georgia,serif;color:#555;overflow:hidden;vertical-align:top}
+[id="01-lab-1"] .c01a-doc .c01a-foto.llego{border:0;background:radial-gradient(circle at 50% 38%,#c98f6b 0 22%,transparent 23%),radial-gradient(circle at 50% 30%,#3b2a22 0 30%,transparent 31%),linear-gradient(#f2c7a5,#d9805f);font-size:0}
+[id="01-lab-1"] .c01a-doc.estilo{font-family:var(--f-body);color:#3b2f2a;background:#fff}
+[id="01-lab-1"] .c01a-doc.estilo h4{color:#b4472f;font-family:var(--f-display)}
+[id="01-lab-1"] .c01a-doc.estilo a{color:#b4472f}
+[id="01-lab-1"] .c01a-doc.estilo .c01a-menu{list-style:none;padding:0;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+[id="01-lab-1"] .c01a-doc.estilo .c01a-foto{border-radius:50%}
+[id="01-lab-1"] .c01a-doc.maqueta .c01a-menu{display:flex;gap:12px}
+[id="01-lab-1"] .c01a-doc.maqueta .c01a-pres{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+[id="01-lab-1"] .c01a-doc.maqueta .c01a-menu,[id="01-lab-1"] .c01a-doc.maqueta .c01a-pres,[id="01-lab-1"] .c01a-doc.maqueta .c01a-lista{outline:1px dashed var(--accent);outline-offset:2px}
+[id="01-lab-1"] .c01a-doc.pinta{background:#fffaf5;border-radius:8px}
+[id="01-lab-1"] .c01a-doc.pinta .c01a-menu,[id="01-lab-1"] .c01a-doc.pinta .c01a-pres,[id="01-lab-1"] .c01a-doc.pinta .c01a-lista{outline:0}
+[id="01-lab-1"] .c01a-doc.pinta .c01a-lista li{background:#f6e7dc;border-radius:6px;padding:2px 8px;display:inline-block;margin:2px}
+[id="01-lab-1"] .c01a-doc.pinta .c01a-lista{padding:0;list-style:none}
+[id="01-lab-1"] .c01a-nota{position:absolute;right:8px;bottom:6px;font:600 .72rem var(--f-display);color:var(--muted)}
+[id="01-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="opciones">
+  <label class="c01a-campo">Dirección <input type="text" id="c01a-url" value="https://rocio-andrade-ejemplo.github.io/" spellcheck="false" autocomplete="off"></label>
+  <label>Tu conexión <select id="c01a-red"><option value="fibra">Fibra, servidor cercano</option><option value="movil">Móvil 4G</option><option value="lenta">Móvil con mala señal</option></select></label>
+</div>
+<label class="c01a-cas"><input type="checkbox" id="c01a-cache"> Ya visitaste el sitio hace un rato (el nombre y los archivos están guardados)</label>
+<div class="btns"><button type="button" id="c01a-ir">Ir</button><button type="button" id="c01a-paso">Paso a paso</button><button type="button" id="c01a-rei">Reiniciar</button></div>
+<div class="c01a-cols">
+  <ol class="c01a-pasos" id="c01a-pasos" aria-label="Pasos del viaje"></ol>
+  <div class="c01a-nav">
+    <div class="c01a-barra" id="c01a-barra"></div>
+    <div class="c01a-pag" id="c01a-pag"></div>
+  </div>
+</div>
+<div class="readout texto" id="c01a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Ubica la maquetación y el pintado en la pestaña Rendimiento</h3></div><p>Vas a grabar la carga de una página con la pestaña <b>Rendimiento</b> (<i>Performance</i>) de las herramientas del desarrollador de Chrome o Edge, que se abren con F12 (en macOS, Cmd+Option+I). Usa una página sencilla, como <code>https://example.com</code>, para que la grabación se lea fácil.</p><ol class="steps"><li><span>Abre la página, abre las herramientas con F12 y elige la pestaña <b>Rendimiento</b>. Si no la ves, búscala en el botón <code>»</code>.</span></li><li><span>Toca el botón de recargar y grabar (<i>Record and reload</i>), el de la flecha circular. Chrome recarga la página, graba unos segundos y se detiene solo.</span></li><li><span>En el resultado, busca la pista <b>Principal</b> (<i>Main</i>) y amplía con la rueda del ratón el tramo del principio.</span></li><li><span>Busca los bloques violetas, de maquetación (<i>Layout</i>), y los verdes, de pintado (<i>Paint</i>). Con el ratón encima, cada bloque dice su nombre y cuánto tardó.</span></li></ol><p><b>Qué observar:</b> en la pista Principal aparecen, en este orden, el análisis del HTML (<i>Parse HTML</i>), el cálculo de estilos (<i>Recalculate Style</i>), la maquetación y el pintado: los mismos pasos de esta sección. En una página tan chica son bloques angostos, que hay que ampliar para verlos: casi todo el tiempo de la grabación es espera de red. Según la versión, Chrome en español puede mostrar estos bloques con otros nombres (por ejemplo, «Diseño» para <i>Layout</i>); los colores son los mismos. Firefox tiene un perfilador equivalente en su pestaña Rendimiento.</p></div></section>
+<section><h2>Por qué una página tarda en cargar</h2><div class="prose"><p>Ahora que conoces el viaje entero, la pregunta «¿por qué tarda?» tiene varias respuestas, una por cada tramo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Pedir una página se parece a pedir el almuerzo a domicilio para toda la oficina. Tarda más si el restaurante queda lejos, si el pedido es grande, si hay que hacer varios viajes porque no cabe todo en la moto, y si alguien tiene que esperar a que llegue la bebida para empezar a comer. Cada una de esas esperas tiene su equivalente en la web.</p></div><div class="prose"><ul><li><b>La distancia y las idas y vueltas.</b> Cada pregunta al DNS, cada conexión y cada petición es un viaje de ida y vuelta por la red. Ese tiempo de ida y vuelta se llama <b>latencia</b> (<i>latency</i>). Si el servidor está lejos, o si la conexión es un móvil con mala señal, cada viaje cuesta más.</li><li><b>El peso.</b> Cada archivo tiene un tamaño, y en una conexión lenta un archivo grande tarda en bajar. Las imágenes suelen ser lo más pesado de una página.</li><li><b>La cantidad de archivos.</b> El HTML llega primero, y solo al leerlo el navegador descubre que necesita la hoja de estilos, las fuentes y las fotos. Son más idas y vueltas, aunque el navegador pide varias a la vez.</li><li><b>Lo que bloquea.</b> El navegador no pinta la página hasta tener el CSS, para no mostrarla sin estilos y redibujarla después. Por eso una hoja de estilos lenta retrasa todo, aunque el HTML ya haya llegado. Un archivo de JavaScript, según cómo se cargue, también puede frenar la lectura del HTML.</li><li><b>El servidor y tu equipo.</b> Un servidor que demora en preparar la respuesta, o un teléfono viejo que tarda en maquetar y pintar, suman su parte.</li></ul></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="La cascada de peticiones de una página, como la columna Cascada de la pestaña Red. Una fila por archivo y el tiempo hacia la derecha, en esquema y sin escala. Primera fila, index.html, con cuatro tramos: DNS, conexión, espera del servidor y descarga. Debajo, empezando solo cuando el HTML ya se leyó y en paralelo: estilos.css, rocio-400.jpg y cuentos-del-rio-600.jpg, cada una con su espera y su descarga, más largas las de las imágenes. Una línea vertical marca el primer pintado, justo después de que llega la hoja de estilos y antes de que terminen las imágenes. A la derecha, el peso medido de la página de inicio del capítulo 2: el HTML, 2,1 kB; el retrato, 12,6 kB; la imagen del proyecto, 13,3 kB; en total, unos 28 kB en tres archivos.">
+<text x="20" y="26" class="t t-xs t-m">ARCHIVO</text>
+<text x="190" y="26" class="t t-xs t-m">TIEMPO →  (esquema, sin escala)</text>
+<path d="M180 36V250" class="ln"/>
+
+<text x="20" y="62" class="t t-s t-mono">index.html</text>
+<rect x="186" y="48" width="40" height="20" class="c-red"/>
+<rect x="226" y="48" width="60" height="20" class="c-tra"/>
+<rect x="286" y="48" width="44" height="20" class="caja"/>
+<rect x="330" y="48" width="30" height="20" class="c-apl"/>
+<text x="206" y="88" class="t t-xs t-m" text-anchor="middle">DNS</text>
+<text x="256" y="88" class="t t-xs t-m" text-anchor="middle">conexión</text>
+<text x="308" y="88" class="t t-xs t-m" text-anchor="middle">espera</text>
+<text x="350" y="88" class="t t-xs t-m" text-anchor="middle">bajar</text>
+
+<path d="M360 58H372V118" class="ln ln-d"/>
+<text x="378" y="112" class="t t-xs t-m">al leer el HTML, descubre lo demás</text>
+
+<text x="20" y="142" class="t t-s t-mono">estilos.css</text>
+<rect x="372" y="128" width="40" height="20" class="caja"/>
+<rect x="412" y="128" width="26" height="20" class="c-apl"/>
+
+<text x="20" y="182" class="t t-s t-mono">rocio-400.jpg</text>
+<rect x="372" y="168" width="40" height="20" class="caja"/>
+<rect x="412" y="168" width="120" height="20" class="c-apl"/>
+
+<text x="20" y="222" class="t t-s t-mono">cuentos-del-rio-600.jpg</text>
+<rect x="372" y="208" width="44" height="20" class="caja"/>
+<rect x="416" y="208" width="126" height="20" class="c-apl"/>
+
+<path d="M444 120V256" class="ln s-warm" style="stroke-width:2"/>
+<text x="444" y="274" class="t t-s t-b k-warm" text-anchor="middle">primer pintado</text>
+<text x="444" y="290" class="t t-xs t-m" text-anchor="middle">espera al CSS, no a las fotos</text>
+
+<rect x="600" y="40" width="280" height="250" rx="10" class="caja"/>
+<text x="616" y="62" class="t t-xs t-m">PESO MEDIDO · INICIO DEL CAP. 2</text>
+<text x="616" y="92" class="t t-s t-mono">index.html</text>
+<rect x="770" y="80" width="5" height="16" class="c-apl"/>
+<text x="864" y="92" class="t t-s t-b" text-anchor="end">2,1 kB</text>
+<text x="616" y="124" class="t t-s t-mono">rocio-400.jpg</text>
+<rect x="740" y="112" width="31" height="16" class="c-apl"/>
+<text x="864" y="124" class="t t-s t-b" text-anchor="end">12,6 kB</text>
+<text x="616" y="156" class="t t-s t-mono">cuentos-del-rio…jpg</text>
+<rect x="740" y="144" width="33" height="16" class="c-apl"/>
+<text x="864" y="156" class="t t-s t-b" text-anchor="end">13,3 kB</text>
+<path d="M616 172H864" class="ln"/>
+<text x="616" y="194" class="t t-s t-b">total: unos 28 kB, 3 archivos</text>
+<text x="616" y="220" class="t t-s t-m">las fotos pesan 12 veces</text>
+<text x="616" y="236" class="t t-s t-m">más que el texto</text>
+<text x="616" y="266" class="t t-xs t-m">el capítulo 2 todavía no tiene CSS</text>
+<text x="616" y="280" class="t t-xs t-m">medido con la carpeta del proyecto</text>
+
+<rect x="20" y="300" width="12" height="12" class="c-red"/><text x="38" y="310" class="t t-xs">DNS</text>
+<rect x="80" y="300" width="12" height="12" class="c-tra"/><text x="98" y="310" class="t t-xs">conexión</text>
+<rect x="200" y="300" width="12" height="12" class="caja"/><text x="218" y="310" class="t t-xs">espera del servidor</text>
+<rect x="350" y="300" width="12" height="12" class="c-apl"/><text x="368" y="310" class="t t-xs">descarga</text>
+</svg></div><figcaption><b>La cascada de peticiones de una página.</b> Una línea de tiempo de izquierda a derecha, con una fila por archivo, como la columna «Cascada» de la pestaña Red. Primera fila: el HTML, con su tramo de DNS, conexión, espera y descarga. Debajo, empezando solo cuando el HTML ya se leyó: la hoja de estilos, el retrato y la imagen del proyecto destacado, en paralelo. Una línea vertical marca el primer pintado, que ocurre después de que llega la hoja de estilos, no antes. A la derecha, el peso de la página de inicio del capítulo 2, medido: el HTML, 2,1 kB; las dos imágenes, 25,9 kB.</figcaption></figure><div class="prose"><p>Para tener una referencia: la página de inicio de Rocío, tal como queda al terminar el capítulo 2, son tres archivos. El HTML pesa 2.098 bytes, unos 2,1 kB, y las dos imágenes juntas, 25.909 bytes, unos 25,9 kB, medidos en esta máquina en la carpeta del capítulo 2. Las fotos pesan doce veces más que todo el texto. Una página típica de internet es mucho más grande: según el Web Almanac 2024 de HTTP Archive, que analiza millones de sitios, la página mediana en un teléfono hace 66 peticiones y pesa unos 2.311 kB, unas ochenta veces más que la de Rocío. Por eso una página hecha a mano, con poco peso y pocos archivos, suele cargar rápido sin ningún truco.</p><p>Medir la velocidad de una aplicación grande, con las métricas que Google usa para evaluarla (las <i>Core Web Vitals</i>), es tema de <a href="https://aaramirez.github.io/frontend/10-rendimiento.html" target="_blank" rel="noopener">«Frontend», capítulo 10</a>. Aquí alcanza con saber mirar qué archivos se pidieron, cuánto pesó cada uno y cuál tardó más.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Las peticiones de una página en la pestaña Red</h3></div><p>Vas a recargar una página con la pestaña <b>Red</b> (<i>Network</i>) abierta y a encontrar el documento HTML, las hojas de estilo y las imágenes. Usa dos páginas: <code>https://example.com</code>, que es mínima, y la portada de un sitio de noticias que leas.</p><ol class="steps"><li><span>Abre la portada del sitio de noticias, abre las herramientas con F12 (en macOS, Cmd+Option+I) y elige la pestaña <b>Red</b>.</span></li><li><span>Marca la casilla «Inhabilitar caché» (<i>Disable cache</i>), para que el navegador no use copias guardadas, y recarga la página con F5.</span></li><li><span>Mira la barra de abajo: dice cuántas peticiones hizo (<i>requests</i>) y cuántos datos se transfirieron (<i>transferred</i>).</span></li><li><span>Haz clic en el encabezado de la columna <b>Tiempo</b> (<i>Time</i>) para ordenar las peticiones de la más lenta a la más rápida. Mira el tipo de la primera.</span></li><li><span>Usa los filtros de arriba, <b>Doc</b>, <b>CSS</b> e <b>Img</b>, para ver solo el documento, solo las hojas de estilo y solo las imágenes.</span></li><li><span>Haz clic en la fila del documento y, en la pestaña <b>Encabezados</b> (<i>Headers</i>), busca el código de estado y el <code>content-type</code>.</span></li><li><span>Repite todo con <code>https://example.com</code>.</span></li></ol><p><b>Qué observar:</b> el sitio de noticias hace decenas o cientos de peticiones, y la más lenta casi nunca es el HTML: suele ser una imagen, un anuncio o un archivo de JavaScript de otro dominio. <code>example.com</code>, en cambio, hace una sola petición (dos, si el navegador pide también el ícono de la pestaña). En la columna <b>Cascada</b> (<i>Waterfall</i>) se ve que el documento llega primero y que el resto empieza cuando el navegador ya leyó el HTML. Los números cambian en cada recarga y en cada sitio. Con la caché activada, una segunda visita transfiere mucho menos: los archivos ya estaban guardados.</p></div><div class="ml"><b>En la práctica</b><p><b>«La página no carga»</b>. Es una de las quejas más comunes en cualquier empresa, la diga un cliente, un vendedor o alguien de finanzas. Con lo de este capítulo se puede ordenar la búsqueda antes de llamar a sistemas. Si el navegador dice que no encuentra el sitio, el problema está en el nombre: el DNS no lo resuelve o el dominio está mal escrito. Si la pestaña Red muestra el documento con un <code>404</code>, la ruta no existe; con un <code>500</code> o un <code>503</code>, el servidor tiene un problema. Si el documento llega con <code>200</code> pero la página se ve sin estilos o sin fotos, faltó algún archivo y la pestaña Red lo muestra en rojo. Y si todo llega pero tarda, la columna Cascada dice qué archivo fue el lento. Los equipos de soporte web hacen esta misma secuencia, en este orden, y la captura de la pestaña Red es lo primero que piden.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Separar contenido, presentación y comportamiento.</b> Una página web no viaja como imagen: viajan archivos de texto y de imagen, y tu navegador los arma. El URL dice cómo llegar: el esquema, el dominio, la ruta, los parámetros y el fragmento, que se queda en el navegador. El DNS traduce el nombre a un número, el navegador abre una conexión, pide el archivo con HTTP y recibe un código de estado, unos encabezados (entre ellos, <code>content-type</code>) y el archivo. Después, ya sin red, el navegador analiza el HTML y arma el árbol del DOM, calcula los estilos con el CSS, maqueta cada caja y pinta los píxeles. La página tarda por la latencia, el peso, la cantidad de archivos y lo que bloquea el pintado, y todo eso se ve en la pestaña Red. HTML dice qué es cada cosa, CSS cómo se ve y JavaScript qué hace; mantenerlos separados permite cambiar uno sin romper los otros. En el capítulo siguiente escribes tu primera página.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué viaja por la red cuando abres una página: una imagen de la página o otra cosa?</summary><p>Viajan archivos: el HTML (texto con marcas), las hojas de estilo y las imágenes, cada uno en su propia petición. El navegador los junta y dibuja la página en tu equipo.</p></details><details><summary>La dirección de los proyectos de Rocío termina en <code>#cuentos-del-rio</code>. ¿Esa parte se envía al servidor? ¿Para qué sirve?</summary><p>No. Es el fragmento, y lo usa solo el navegador para saltar a esa parte de la página.</p></details><details><summary>¿Qué significa que un servidor responda <code>404</code> y qué te dice el encabezado <code>content-type</code>?</summary><p><code>404</code> significa que el archivo pedido no existe en ese servidor. <code>content-type</code> dice qué clase de archivo llega (por ejemplo, <code>text/html</code> o <code>image/jpeg</code>), para que el navegador sepa cómo mostrarlo.</p></details><details><summary>¿Qué es el DOM y por qué no es lo mismo que el archivo HTML?</summary><p>Es el árbol de elementos que el navegador arma al leer el HTML. Es lo que el navegador entendió: si el HTML tiene errores, el navegador los corrige al armar el árbol, así que puede no coincidir con lo que escribiste.</p></details><details><summary>Giras el teléfono y la página se reacomoda. ¿Qué pasos repite el navegador?</summary><p>La maquetación (calcula de nuevo dónde va cada caja con el nuevo ancho), el pintado y la composición. El HTML y el CSS no se vuelven a pedir.</p></details><details><summary>¿Por qué una hoja de estilos lenta puede retrasar toda la página, aunque el HTML ya haya llegado?</summary><p>Porque el navegador no pinta la página hasta tener el CSS, para no mostrarla sin estilos y tener que redibujarla.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una red de entrega de contenidos (CDN) y por qué <code>example.com</code> responde con <code>Server: cloudflare</code>?<small>Pista: busca «qué es un CDN» y «edge server».</small></li><li>¿Qué son Blink, Gecko y WebKit, y qué navegador usa cada uno?<small>Pista: busca «motor de renderizado navegadores».</small></li><li>¿Qué cambió entre HTTP/1.1, HTTP/2 y HTTP/3, y por qué la respuesta de <code>curl -I</code> dice <code>HTTP/1.1</code>?<small>Pista: busca «HTTP/2 multiplexación» y «curl --http2».</small></li><li>¿Qué es la tarjeta gráfica (GPU) y por qué el navegador le encarga la composición?<small>Pista: busca «GPU compositing browser».</small></li><li>¿Quién administra las terminaciones de los dominios, como <code>.io</code>, <code>.com</code> o <code>.co</code>, y por qué <code>.example</code> está reservado?<small>Pista: busca «ICANN dominios de nivel superior» y «<a href="https://www.rfc-editor.org/rfc/rfc2606" target="_blank" rel="noopener">RFC 2606</a>».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL" target="_blank" rel="noopener">¿Qué es una URL? <small>la guía de MDN sobre las partes de una dirección, en español</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work" target="_blank" rel="noopener">How browsers work <small>MDN recorre el viaje completo, del DNS al pintado, en inglés</small></a><a class="vid" href="https://developer.chrome.com/blog/inside-browser-part3" target="_blank" rel="noopener">Inside look at modern web browser (part 3) <small>cómo Chrome analiza, maqueta, pinta y compone una página, con dibujos, en inglés</small></a><a class="vid" href="https://developer.chrome.com/docs/devtools/network" target="_blank" rel="noopener">Inspect network activity <small>el tutorial oficial de la pestaña Red de Chrome, en inglés</small></a><a class="vid" href="https://almanac.httparchive.org/en/2024/page-weight" target="_blank" rel="noopener">Page Weight, Web Almanac 2024 <small>cuánto pesan y cuántas peticiones hacen las páginas de internet, medido por HTTP Archive, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const COLOR={esq:'--c-fis',dom:'--c-red',pue:'--muted',rut:'--c-apl',par:'--c-tra',fra:'--c-enl'};
+  function desdeListas(){
+    const esq=$('#c01b-esq').value;
+    let txt;
+    if(esq==='file:'){
+      txt='file:///C:/Users/tu-nombre/pagina-personal/cap02_tu_primera_pagina'+($('#c01b-rut').value==='/'?'/index.html':$('#c01b-rut').value)+$('#c01b-fra').value;
+    } else {
+      txt=esq+'//'+$('#c01b-dom').value+$('#c01b-rut').value+$('#c01b-par').value+$('#c01b-fra').value;
+    }
+    $('#c01b-txt').value=txt;
+    analizar();
+  }
+  function span(cls,texto){const s=document.createElement('span');s.className=cls;s.textContent=texto;return s;}
+  function fila(cls,parte,valor,hace){
+    const tr=document.createElement('tr');
+    const a=document.createElement('td');const i=document.createElement('i');i.style.borderColor='var('+COLOR[cls]+')';a.append(i,document.createTextNode(parte));
+    const b=document.createElement('td');b.textContent=valor;
+    const c=document.createElement('td');c.innerHTML=hace;
+    tr.append(a,b,c);return tr;
+  }
+  function analizar(){
+    const caja=$('#c01b-url'), tb=$('#c01b-tabla tbody'), out=$('#c01b-out');
+    caja.textContent='';tb.textContent='';
+    const txt=$('#c01b-txt').value.trim();
+    let u;
+    try{u=new URL(txt);}catch(e){
+      caja.textContent=txt||'—';
+      out.innerHTML='<span class="warn">El navegador no puede leer esto como URL.</span> Una dirección completa empieza con su esquema, por ejemplo <code>https://</code>. Sin él, el navegador no sabe en qué idioma hablarle al servidor.';
+      return;
+    }
+    const archivo=u.protocol==='file:';
+    const web=u.protocol==='https:'||u.protocol==='http:';
+    const porOmision=u.protocol==='https:'?'443':u.protocol==='http:'?'80':'';
+    caja.append(span('esq',u.protocol+'//'));
+    if(u.hostname)caja.append(span('dom',u.hostname));
+    if(u.port)caja.append(span('pue',':'+u.port));
+    caja.append(span('rut',u.pathname));
+    if(u.search)caja.append(span('par',u.search));
+    if(u.hash)caja.append(span('fra',u.hash));
+    tb.append(fila('esq','Esquema',u.protocol.replace(':',''),
+      u.protocol==='https:'?'Habla HTTP cifrado con TLS: lo que viaja no se puede leer en el camino. Muestra el candado.':
+      u.protocol==='http:'?'Habla HTTP sin cifrar. Los navegadores lo marcan como «No es seguro».':
+      archivo?'Un archivo de este computador. No hay red ni servidor: es lo que ves al abrir tu página con doble clic.':'Un esquema que no es de páginas web.'));
+    if(u.hostname)tb.append(fila('dom','Dominio',u.hostname,
+      u.hostname==='localhost'?'Tu propio computador. Lo usarás si levantas un servidor local.':
+      /\.example$/.test(u.hostname)?'Un dominio propio. La terminación <code>.example</code> está reservada para ejemplos, así que no existe de verdad.':
+      'El servidor al que se le pide el archivo. El DNS lo traduce a un número.'));
+    if(web)tb.append(fila('pue','Puerto',u.port||porOmision,u.port?'La puerta del servidor, escrita a mano: no es la de siempre.':'No está escrito: se usa el de siempre para '+u.protocol.replace(':','')+', el '+porOmision+'.'));
+    tb.append(fila('rut','Ruta',u.pathname,
+      u.pathname==='/'?'La raíz: el servidor entrega su página principal, casi siempre <code>index.html</code>.':
+      /\.(jpe?g|png|webp|avif|gif|svg)$/i.test(u.pathname)?'Un archivo de imagen. El servidor lo manda con un <code>content-type</code> de imagen.':
+      'El archivo que se pide dentro del servidor (o del disco).'));
+    if(u.search){
+      const pares=[];u.searchParams.forEach((v,k)=>pares.push(k+' = '+v));
+      tb.append(fila('par','Parámetros',u.search,'Datos extra para el servidor, en pares: '+pares.map(p=>'<code>'+p.replace(/</g,'&lt;')+'</code>').join(', ')+'.'));
+    }
+    if(u.hash)tb.append(fila('fra','Fragmento',u.hash,'No viaja al servidor. El navegador salta a la parte de la página que se llama <code>'+u.hash.slice(1).replace(/</g,'&lt;')+'</code>.'));
+    let t;
+    if(archivo){t='Esta dirección abre el archivo <code>'+decodeURIComponent(u.pathname).replace(/</g,'&lt;')+'</code> de tu disco. No hay petición por la red.';}
+    else if(web){t='Esta dirección le pide <code>'+u.pathname.replace(/</g,'&lt;')+(u.search?u.search.replace(/</g,'&lt;'):'')+'</code> al servidor <code>'+u.hostname+'</code> por el puerto '+(u.port||porOmision)+'.'+(u.hash?' El fragmento se queda en tu navegador.':'');}
+    else t='El esquema <code>'+u.protocol+'</code> no es de páginas web, pero el navegador igual lo reconoce como dirección.';
+    if(/%[0-9A-F]{2}/i.test(u.search+u.pathname))t+=' <span class="warn">Fíjate en los códigos con %:</span> las letras con tilde y los espacios no viajan tal cual; <code>ó</code> se vuelve <code>%C3%B3</code>.';
+    if(txt!==u.href)t+=' El navegador la reescribió así: <code>'+u.href.replace(/</g,'&lt;')+'</code>.';
+    out.innerHTML=t;
+  }
+  ['#c01b-esq','#c01b-dom','#c01b-rut','#c01b-par','#c01b-fra'].forEach(s=>$(s).addEventListener('change',desdeListas));
+  $('#c01b-txt').addEventListener('input',analizar);
+  desdeListas();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  // Tiempos simulados (ms), solo para comparar casos: ida y vuelta (rtt) y descarga de las fotos (img).
+  const RED={fibra:{rtt:20,img:5,nombre:'fibra'},movil:{rtt:60,img:25,nombre:'4G'},lenta:{rtt:300,img:200,nombre:'mala señal'}};
+  const PASOS=[
+    {t:'Leer el URL',tipo:'equipo'},
+    {t:'Preguntar al DNS la dirección IP',tipo:'red'},
+    {t:'Abrir la conexión',tipo:'red'},
+    {t:'Pedir el documento (GET)',tipo:'red'},
+    {t:'Recibir la respuesta: 200 y el HTML',tipo:'red'},
+    {t:'Armar el árbol del DOM',tipo:'equipo'},
+    {t:'Pedir lo que falta: CSS y fotos',tipo:'red'},
+    {t:'Calcular los estilos',tipo:'equipo'},
+    {t:'Maquetar: dónde va cada caja',tipo:'equipo'},
+    {t:'Pintar los píxeles',tipo:'equipo'}
+  ];
+  let fase=0, plan=null, reloj=null;
+  function armarPlan(){
+    let u;
+    try{u=new URL($('#c01a-url').value.trim());}catch(e){return {error:true};}
+    const archivo=u.protocol==='file:';
+    if(!archivo&&u.protocol!=='https:'&&u.protocol!=='http:')return {error:true,otro:u.protocol};
+    const r=RED[$('#c01a-red').value], cache=$('#c01a-cache').checked, seguro=u.protocol==='https:';
+    const host=u.hostname||'este computador';
+    const ip=/github\.io$/.test(host)?'185.199.108.153':'203.0.113.10';
+    const costos=archivo?[0,null,null,null,null,2,null,1,2,3]:[0,cache?0:r.rtt,(seguro?2:1)*r.rtt,r.rtt/2,r.rtt/2+1,2,cache?0:r.rtt+r.img,1,2,3];
+    const notas=[
+      'El navegador separa el esquema '+u.protocol.replace(':','')+', '+(archivo?'la ruta del archivo en tu disco':'el dominio '+host+' y la ruta '+u.pathname)+'.',
+      cache?'No pregunta: recordaba la dirección de '+host+' de la visita anterior.':'Pregunta qué número tiene '+host+'. El DNS responde '+ip+(ip==='203.0.113.10'?' (una dirección de ejemplo)':', una de las de GitHub Pages')+'.',
+      seguro?'Abre la conexión con '+ip+' y la cifra con TLS: dos idas y vueltas. Por eso aparece el candado.':'Abre la conexión con '+ip+', sin cifrar: una ida y vuelta. Sin https no hay candado y cualquiera en el camino podría leer lo que viaja.',
+      'Le dice al servidor: GET '+u.pathname+(u.search||'')+'. El fragmento '+(u.hash||'(no hay)')+' no viaja.',
+      'El servidor responde 200 OK, con content-type: text/html, y manda el archivo.',
+      'Lee el HTML de arriba abajo y arma el árbol: el título, los párrafos, la lista, el enlace. Ya hay texto, sin estilo. La foto todavía no llegó: solo se ve su texto alternativo.',
+      cache?'No pide nada: la hoja de estilos y la foto estaban guardadas en la caché del navegador.':'Al leer el HTML descubrió la hoja de estilos y la foto, y las pide a la vez. Otra ida y vuelta, más el tiempo de bajar la foto.',
+      'Aplica las reglas del CSS a cada elemento: colores, letras, la foto redonda. Todavía no decidió dónde va cada cosa.',
+      'Calcula el lugar y el tamaño de cada caja (las líneas punteadas): el menú en una fila, la foto al lado del título.',
+      'Rellena fondos, dibuja el texto y la foto y entrega la imagen a la pantalla. La página aparece.'
+    ];
+    if(archivo){
+      notas[0]='El esquema es file: no hay servidor ni red. El navegador lee el archivo directo de tu disco, como cuando abres tu página con doble clic.';
+      notas[5]='Lee el HTML de tu disco y arma el árbol. La foto también está en tu disco, así que llega casi al instante.';
+    }
+    return {u,archivo,costos,notas,host,rocio:/rocio/.test(host)||archivo,r,cache};
+  }
+  function pintarPasos(){
+    const ol=$('#c01a-pasos');
+    ol.innerHTML='';
+    PASOS.forEach((p,i)=>{
+      const li=document.createElement('li');
+      const salta=plan&&!plan.error&&plan.costos[i]===null;
+      li.className=p.tipo+(salta?' salta':i<fase-1?' hecho':i===fase-1?' ahora':'');
+      const s=document.createElement('span');s.textContent=p.t;
+      const m=document.createElement('small');
+      if(plan&&!plan.error&&i<fase)m.textContent=salta?'sin red':(plan.costos[i]+' ms');
+      li.append(s,m);ol.appendChild(li);
+    });
+  }
+  function pagina(){
+    const pag=$('#c01a-pag'), barra=$('#c01a-barra');
+    barra.textContent='';
+    if(!plan||plan.error){barra.textContent='—';pag.innerHTML='<div class="c01a-vacia">Escribe una dirección que empiece con https://, http:// o file:///</div>';return;}
+    const ic=document.createElement('i');ic.textContent=plan.u.protocol==='https:'?'[seguro]':plan.archivo?'[archivo]':'[no es seguro]';if(plan.u.protocol==='http:')ic.style.color='var(--warm)';
+    barra.append(ic,document.createTextNode(' '+plan.u.href));
+    if(fase<6){pag.innerHTML='<div class="c01a-vacia">'+(fase===0?'Toca «Ir» o «Paso a paso».':'Pantalla en blanco: todavía no llegó nada que dibujar.')+'</div>';return;}
+    const cls=['c01a-doc'];
+    if(fase>=8)cls.push('estilo');
+    if(fase>=9)cls.push('maqueta');
+    if(fase>=10)cls.push('pinta');
+    const titulo=plan.rocio?'Rocío Andrade':'Inicio de '+plan.host;
+    const foto=fase>=7?'c01a-foto llego':'c01a-foto';
+    pag.innerHTML='<div class="'+cls.join(' ')+'"><ul class="c01a-menu"><li><a>Inicio</a></li><li><a>Proyectos</a></li><li><a>Contacto</a></li></ul>'+
+      '<div class="c01a-pres"><span class="'+foto+'">Retrato de Rocío Andrade</span><div><h4></h4><p>Ilustradora y diseñadora gráfica en Medellín</p></div></div>'+
+      '<ul class="c01a-lista"><li>Ilustración digital</li><li>Acuarela</li><li>Tipografía</li></ul></div><span class="c01a-nota"></span>';
+    pag.querySelector('h4').textContent=titulo;
+    pag.querySelector('.c01a-nota').textContent=['','','','','','','solo el DOM','llegó la foto','con estilos','maquetada','pintada'][fase];
+  }
+  function lectura(){
+    const out=$('#c01a-out');
+    if(!plan||plan.error){out.innerHTML=plan&&plan.otro?'<span class="warn">El esquema '+plan.otro+' no es de páginas web.</span> Prueba con https:, http: o file:.':'<span class="warn">El navegador no puede leer eso como URL.</span> Le falta el esquema, por ejemplo https://';return;}
+    if(fase===0){out.textContent='Listo para empezar. Tiempos simulados para comparar casos, no medidos.';return;}
+    const hechos=plan.costos.slice(0,fase);
+    let redMs=0,eqMs=0;
+    hechos.forEach((c,i)=>{if(c===null)return;if(PASOS[i].tipo==='red')redMs+=c;else eqMs+=c;});
+    const total=redMs+eqMs;
+    let t='<b>Paso '+fase+' de 10 · '+PASOS[fase-1].t+'.</b> '+plan.notas[fase-1]+'<br>Tiempo simulado hasta aquí: <span class="big">'+Math.round(total)+' ms</span>';
+    if(fase===10){
+      const pct=total?Math.floor(redMs*100/total):0;
+      t+='. De eso, '+Math.round(redMs)+' ms fueron de red y '+eqMs+' ms de tu equipo ('+pct+' % esperando a la red).';
+      if(plan.archivo)t+=' Sin red, la página aparece casi al instante.';
+      else if(plan.cache)t+=' Con el nombre y los archivos guardados, la segunda visita se ahorra dos idas y vueltas.';
+      else if(plan.r.nombre==='mala señal')t+=' Con mala señal cada ida y vuelta cuesta mucho: la red se come casi todo el tiempo.';
+    } else t+='.';
+    out.innerHTML=t;
+  }
+  function dibujar(){pintarPasos();pagina();lectura();}
+  function parar(){if(reloj){clearInterval(reloj);reloj=null;}}
+  function reiniciar(){parar();plan=armarPlan();fase=0;dibujar();}
+  function avanzar(){
+    if(!plan)plan=armarPlan();
+    if(plan.error){dibujar();parar();return false;}
+    if(fase>=10){parar();return false;}
+    fase++;
+    while(fase<10&&plan.costos[fase-1]===null)fase++;
+    dibujar();
+    if(fase>=10)parar();
+    return true;
+  }
+  $('#c01a-ir').addEventListener('click',()=>{
+    parar();plan=armarPlan();fase=0;
+    const lento=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!avanzar())return;
+    reloj=setInterval(avanzar,lento?250:750);
+  });
+  $('#c01a-paso').addEventListener('click',()=>{parar();if(fase>=10){plan=armarPlan();fase=0;}avanzar();});
+  $('#c01a-rei').addEventListener('click',reiniciar);
+  $('#c01a-url').addEventListener('input',reiniciar);
+  $('#c01a-red').addEventListener('change',reiniciar);
+  $('#c01a-cache').addEventListener('change',reiniciar);
+  reiniciar();
+})();
+</script>
+</body>
+</html>

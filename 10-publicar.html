@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Publicar · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="publicar">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 11</span><h1>Publicar gratis un sitio estático</h1><p class="lede">La página de Rocío Andrade ya está completa, pero vive en una carpeta de su computador: nadie más la puede ver. Este capítulo la saca a internet sin pagar nada. Primero, qué hace un servidor con una página estática como esta. Después, lo mínimo de Git para subirla a GitHub, GitHub Pages paso a paso y la alternativa de arrastrar la carpeta a Netlify. Al final, un dominio propio con HTTPS y una revisión antes de publicar: enlaces rotos, peso de las imágenes y accesibilidad.</p></header>
+<section><div class="prose"><p>Durante nueve capítulos, la página de Rocío creció en una carpeta: tres páginas HTML, una hoja de estilos y unas imágenes. Se abre con doble clic y se ve bien. Pero la dirección que muestra el navegador empieza con <code>file:///C:/Users/…</code>: es un archivo de tu disco, y solo existe para ti. Si le mandas ese enlace a alguien, en su computador no hay nada.</p><p>Publicar es copiar esa carpeta a un computador que está siempre encendido, conectado a internet, y que entrega los archivos a quien los pida. Para una página como la de Rocío, eso se consigue gratis, en una tarde, y sin saber administrar servidores.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina dos negocios de la misma calle. Uno es un restaurante: cada cliente pide algo distinto y la cocina prepara cada plato en el momento. El otro es un exhibidor de folletos en la entrada de un museo: los folletos ya están impresos, todos iguales, y quien llega toma uno. El restaurante necesita cocineros; el exhibidor solo necesita que alguien lo llene de vez en cuando. Una página estática es el exhibidor de folletos.</p></div><div class="prose"><p>La carpeta de este capítulo es <code>cap10_publicar/</code>. Respecto de <code>cap09_formularios/</code>, agrega una página <code>404.html</code>, un <code>README.md</code> con los pasos para publicar y un archivo opcional, <code>revisar.py</code>, para revisar el sitio antes de subirlo.</p></div></section>
+<section><h2>Qué es un sitio estático y qué es un servidor de archivos</h2><div class="prose"><p>Un <b>sitio estático</b> (<i>static site</i>) es un sitio cuyos archivos ya están listos antes de que alguien los pida: el servidor los entrega tal como están, iguales para todas las personas. La página de Rocío es estática: <code>index.html</code> dice lo mismo para ti, para mí y para su próximo cliente. Un <b>sitio dinámico</b> (<i>dynamic site</i>), en cambio, arma cada página en el momento, con un programa que corre en el servidor: una tienda que muestra tu carrito, un banco que muestra tu saldo.</p><p>El computador que entrega los archivos de un sitio estático se llama <b>servidor de archivos</b> (<i>file server</i>) o, más en general, <b>servidor web</b> (<i>web server</i>). Su trabajo es casi mecánico. Recibe una petición por una dirección, busca el archivo que corresponde y lo devuelve. La regla para encontrarlo es la misma que usaste con las rutas relativas desde el <a href="02-tu-primera-pagina.html">capítulo 2</a>: la ruta del URL es la ruta dentro de la carpeta.</p><div class="tbl"><table><thead><tr><th>Lo que pide el navegador</th><th>Lo que entrega el servidor</th></tr></thead><tbody><tr><td><code>https://rocio-andrade-ejemplo.github.io/</code></td><td><code>index.html</code> de la raíz</td></tr><tr><td><code>…github.io/proyectos.html</code></td><td><code>proyectos.html</code></td></tr><tr><td><code>…github.io/css/estilos.css</code></td><td><code>estilos.css</code> de la carpeta <code>css</code></td></tr><tr><td><code>…github.io/no-existe.html</code></td><td><code>404.html</code>, con el código 404</td></tr></tbody></table></div><p>Dos detalles de esa tabla. Cuando la ruta termina en <code>/</code>, el servidor entrega el <code>index.html</code> de esa carpeta: por eso la página de inicio se llama así. (Esa regla es del servidor: en tu disco, con doble clic, una ruta que termina en <code>/</code> muestra el listado de la carpeta. Por eso los enlaces de Rocío a Inicio dicen <code>index.html</code> y funcionan en los dos lados.) Y cuando no encuentra el archivo, responde con el código <b>404</b> (<i>Not Found</i>, no encontrado) y, si existe, con una página <code>404.html</code>. La de Rocío dice «Esta página no existe» y ofrece un enlace al inicio, en lugar de dejar a la persona frente a un mensaje en inglés.</p><p>Mira las rutas de <code>404.html</code>: empiezan con <code>/</code>, como <code>/css/estilos.css</code>. Las demás páginas de Rocío usan rutas relativas (<code>css/estilos.css</code>), pero esta no puede, porque el servidor la entrega en <b>cualquier</b> dirección que no existe. Si alguien pide <code>…github.io/proyectos/2023/viejo.html</code>, una ruta relativa buscaría los estilos en <code>proyectos/2023/css/</code>, que no existe. La barra inicial dice «desde la raíz del sitio», y funciona desde cualquier lugar. El precio: si abres <code>404.html</code> con doble clic, se ve sin estilo, porque en tu disco la raíz es <code>C:\</code> o <code>/</code>. Publicada, se ve bien.</p><p>¿Por qué esto importa para publicar gratis? Porque entregar archivos es barato. No hay programa que correr ni base de datos que cuidar, y el mismo archivo se puede copiar a servidores de todo el mundo para que llegue rápido. Por eso varias empresas lo regalan para sitios pequeños: GitHub Pages, Netlify, Cloudflare Pages y otros. La contracara la viste en el capítulo anterior: un sitio estático no puede recibir un formulario por sí mismo, y por eso el de Rocío envía a un servicio externo. (Cómo encuentra el navegador al servidor, con DNS e IP, está en <a href="https://aaramirez.github.io/telco/09-la-web-y-las-apis.html" target="_blank" rel="noopener">«Cómo funciona un telco»</a>.)</p></div><figure class="fig fig-arquitectura" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 420" style="min-width:740px" role="img" aria-label="El exhibidor y la cocina. Arriba, el sitio estático de Rocío: tres personas piden https://rocio-andrade-ejemplo.github.io/ y el servidor de archivos les entrega a las tres el mismo index.html, sacado de una carpeta con index.html, proyectos.html, contacto.html, 404.html, css e img. Cuesta solo copiar archivos: gratis para sitios pequeños. Abajo, un sitio dinámico: tres personas piden mi carrito, y un programa en el servidor consulta una base de datos y arma una página distinta para cada una. Cuesta un programa siempre encendido y una base de datos.">
+<defs>
+<marker id="f10d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<symbol id="i10-pers" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 22c0-4.5 3.6-8 8-8s8 3.5 8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i10-doc" viewBox="0 0 20 24"><path d="M2 1h11l5 5v17H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 1v5h5M5 11h10M5 15h10M5 19h7" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+</defs>
+<rect x="10" y="10" width="840" height="190" rx="10" class="d-casa"/>
+<text x="24" y="34" class="t t-b k-casa">Sitio estático (la página de Rocío)</text>
+<g class="ico"><use href="#i10-pers" x="30" y="56" width="26" height="26"/><use href="#i10-pers" x="30" y="100" width="26" height="26"/><use href="#i10-pers" x="30" y="144" width="26" height="26"/></g>
+<path d="M62 69H246M62 113H246M62 157H246" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="74" y="62" class="t t-xs t-mono">GET /</text>
+<text x="74" y="106" class="t t-xs t-mono">GET /</text>
+<text x="74" y="150" class="t t-xs t-mono">GET /</text>
+<rect x="252" y="50" width="176" height="124" rx="8" class="caja"/>
+<text x="340" y="72" class="t t-s t-b" text-anchor="middle">servidor de archivos</text>
+<text x="264" y="94" class="t t-xs t-mono">index.html</text>
+<text x="264" y="109" class="t t-xs t-mono">proyectos.html</text>
+<text x="264" y="124" class="t t-xs t-mono">contacto.html</text>
+<text x="264" y="139" class="t t-xs t-mono">404.html</text>
+<text x="264" y="154" class="t t-xs t-mono">css/   img/</text>
+<path d="M432 112H520" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="476" y="104" class="t t-xs t-m" text-anchor="middle">LO MISMO</text>
+<g class="ico"><use href="#i10-doc" x="528" y="60" width="20" height="24"/><use href="#i10-doc" x="528" y="100" width="20" height="24"/><use href="#i10-doc" x="528" y="140" width="20" height="24"/></g>
+<text x="556" y="77" class="t t-s t-mono">index.html</text>
+<text x="556" y="117" class="t t-s t-mono">index.html</text>
+<text x="556" y="157" class="t t-s t-mono">index.html</text>
+<text x="830" y="104" class="t t-s t-b k-casa" text-anchor="end">copiar archivos:</text>
+<text x="830" y="122" class="t t-s k-casa" text-anchor="end">gratis para sitios pequeños</text>
+<rect x="10" y="218" width="840" height="190" rx="10" class="d-sis"/>
+<text x="24" y="242" class="t t-b k-sis">Sitio dinámico (una tienda)</text>
+<g class="ico"><use href="#i10-pers" x="30" y="264" width="26" height="26"/><use href="#i10-pers" x="30" y="308" width="26" height="26"/><use href="#i10-pers" x="30" y="352" width="26" height="26"/></g>
+<path d="M62 277H246M62 321H246M62 365H246" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="74" y="270" class="t t-xs t-mono">GET /carrito</text>
+<text x="74" y="314" class="t t-xs t-mono">GET /carrito</text>
+<text x="74" y="358" class="t t-xs t-mono">GET /carrito</text>
+<rect x="252" y="258" width="176" height="124" rx="8" class="caja"/>
+<text x="340" y="282" class="t t-s t-b" text-anchor="middle">programa en el servidor</text>
+<text x="340" y="302" class="t t-s t-m" text-anchor="middle">arma cada página</text>
+<rect x="290" y="318" width="100" height="46" rx="6" class="c-red"/>
+<text x="340" y="346" class="t t-s k-red" text-anchor="middle">base de datos</text>
+<path d="M432 320H520" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="476" y="312" class="t t-xs t-m" text-anchor="middle">DISTINTO</text>
+<text x="528" y="285" class="t t-s">carrito con 2 libros</text>
+<text x="528" y="325" class="t t-s">carrito vacío</text>
+<text x="528" y="365" class="t t-s">carrito con 1 cartel</text>
+<text x="830" y="312" class="t t-s t-b k-sis" text-anchor="end">un programa siempre</text>
+<text x="830" y="330" class="t t-s k-sis" text-anchor="end">encendido y una base de datos</text>
+</svg></div><figcaption><b>El exhibidor y la cocina.</b> Dos franjas. Arriba, el sitio estático de Rocío: tres personas piden <code>https://rocio-andrade-ejemplo.github.io/</code>, y el servidor de archivos les entrega a las tres el mismo <code>index.html</code>, sacado de una carpeta con <code>index.html</code>, <code>proyectos.html</code>, <code>contacto.html</code>, <code>404.html</code>, <code>css/</code> e <code>img/</code>. Abajo, un sitio dinámico: tres personas piden «mi carrito», y un programa en el servidor consulta una base de datos y arma una página distinta para cada una. A la derecha, lo que cuesta cada uno: arriba «copiar archivos: gratis para sitios pequeños»; abajo «un programa siempre encendido y una base de datos».</figcaption></figure></section>
+<section><h2>Lo mínimo de Git para publicar, con los comandos de cada sistema operativo (Git a fondo está en DevOps)</h2><div class="prose"><p>Para que GitHub publique tu página, primero tus archivos tienen que estar en GitHub. Hay dos caminos: subirlos con el navegador (lo verás al final de esta sección) o con Git. Vale la pena conocer Git, porque es lo que usan casi todos los sitios del mundo para guardar su código, y porque después cada cambio se publica con tres comandos.</p><p><b>Git</b> es un programa de <b>control de versiones</b> (<i>version control</i>): guarda fotos sucesivas de una carpeta, cada una con una nota que dice qué cambió. Si un día rompes algo, vuelves a la foto anterior. La carpeta que Git vigila se llama <b>repositorio</b> (<i>repository</i>, o <i>repo</i>), y cada foto, un <b>commit</b> (confirmación). <b>GitHub</b> es otra cosa: un sitio web que guarda copias de repositorios en internet, y que además puede publicarlos como página web. Git es el programa; GitHub, el lugar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un álbum de fotos de una obra en construcción. Antes de cada foto, eliges qué entra en el cuadro (preparar); después tomas la foto y le escribes una nota al reverso (confirmar). El álbum vive en tu casa. Cuando quieres que otros lo vean, llevas una copia a una galería (enviar). Git es la cámara y el álbum; GitHub, la galería.</p></div><div class="prose"><p>Para publicar te bastan cinco comandos:</p><ul><li><code>git init</code> convierte la carpeta en un repositorio (crea una carpeta oculta <code>.git</code> donde guarda las fotos).</li><li><code>git add</code> elige qué archivos entran en la próxima foto. Con un punto, <code>git add .</code>, entran todos los de la carpeta.</li><li><code>git commit</code> toma la foto, con una nota entre comillas.</li><li><code>git remote add</code> le dice a Git la dirección del repositorio en GitHub, con un apodo, que por costumbre es <code>origin</code>.</li><li><code>git push</code> envía las fotos nuevas a GitHub.</li></ul><p>Hay mucho más (ramas, fusiones, volver atrás, trabajar en equipo), y está en el curso <a href="https://aaramirez.github.io/devops/temario.html" target="_blank" rel="noopener">«DevOps»</a>. Para tu página, esto alcanza.</p></div><figure class="fig fig-flujo" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 860 330" style="min-width:740px" role="img" aria-label="Tres lugares y tres comandos. Cuatro columnas: tu carpeta, con los archivos que editas; el área de preparación; el historial local en la carpeta punto git; y el repositorio en GitHub. git add punto lleva los archivos de la carpeta al área de preparación; git commit guiones m Primera versión de mi página los guarda como una foto en el historial; git push copia las fotos nuevas a GitHub. Las tres primeras columnas están en tu computador; la cuarta, en internet. Una sola vez al principio: git init y git remote add origin.">
+<defs>
+<marker id="f10d2-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<rect x="10" y="12" width="604" height="300" rx="10" class="d-casa"/>
+<text x="24" y="34" class="t t-xs k-casa">EN TU COMPUTADOR</text>
+<rect x="630" y="12" width="220" height="300" rx="10" class="d-inet"/>
+<text x="644" y="34" class="t t-xs k-inet">EN INTERNET</text>
+<rect x="24" y="48" width="576" height="34" rx="6" class="caja"/>
+<text x="36" y="70" class="t t-s">Una sola vez:</text>
+<text x="128" y="70" class="t t-s t-mono t-b">git init -b main</text>
+<text x="270" y="70" class="t t-s">y, antes del primer envío,</text>
+<text x="428" y="70" class="t t-s t-mono t-b">git remote add origin …</text>
+<rect x="24" y="110" width="160" height="150" rx="8" class="caja"/>
+<text x="104" y="132" class="t t-s t-b" text-anchor="middle">tu carpeta</text>
+<text x="104" y="148" class="t t-xs t-m" text-anchor="middle">LO QUE EDITAS</text>
+<text x="40" y="174" class="t t-xs t-mono">index.html</text>
+<text x="40" y="190" class="t t-xs t-mono">proyectos.html</text>
+<text x="40" y="206" class="t t-xs t-mono">contacto.html</text>
+<text x="40" y="222" class="t t-xs t-mono">404.html</text>
+<text x="40" y="238" class="t t-xs t-mono">css/  img/</text>
+<rect x="232" y="110" width="160" height="150" rx="8" class="caja"/>
+<text x="312" y="132" class="t t-s t-b" text-anchor="middle">preparados</text>
+<text x="312" y="148" class="t t-xs t-m" text-anchor="middle">LO QUE ENTRA EN LA FOTO</text>
+<text x="312" y="196" class="t t-s t-m" text-anchor="middle">«área de</text>
+<text x="312" y="212" class="t t-s t-m" text-anchor="middle">preparación»</text>
+<rect x="440" y="110" width="160" height="150" rx="8" class="caja"/>
+<text x="520" y="132" class="t t-s t-b" text-anchor="middle">historial local</text>
+<text x="520" y="148" class="t t-xs t-m" text-anchor="middle">LA CARPETA .GIT</text>
+<rect x="458" y="166" width="124" height="34" rx="5" class="c-apl"/>
+<text x="470" y="181" class="t t-xs t-mono k-apl">27a740b</text>
+<text x="470" y="194" class="t t-xs">Primera versión…</text>
+<rect x="458" y="208" width="124" height="34" rx="5" class="caja" style="stroke-dasharray:3 3"/>
+<text x="470" y="229" class="t t-xs t-m">la próxima foto</text>
+<rect x="650" y="110" width="184" height="150" rx="8" class="caja"/>
+<text x="742" y="132" class="t t-s t-b" text-anchor="middle">repositorio en GitHub</text>
+<text x="742" y="148" class="t t-xs t-m" text-anchor="middle">ORIGIN · RAMA MAIN</text>
+<rect x="680" y="166" width="124" height="34" rx="5" class="c-apl"/>
+<text x="692" y="181" class="t t-xs t-mono k-apl">27a740b</text>
+<text x="692" y="194" class="t t-xs">Primera versión…</text>
+<text x="742" y="228" class="t t-xs t-m" text-anchor="middle">LO PUBLICA GITHUB PAGES</text>
+<path d="M188 185H226" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#f10d2-c)"/>
+<path d="M396 185H434" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#f10d2-c)"/>
+<path d="M604 185H644" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#f10d2-c)"/>
+<text x="200" y="286" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">① git add .</text>
+<text x="430" y="286" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">② git commit -m "Primera versión de mi página"</text>
+<text x="742" y="286" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">③ git push</text>
+</svg></div><figcaption><b>Tres lugares y tres comandos.</b> Cuatro columnas de izquierda a derecha: tu carpeta (los archivos que editas), el área de preparación, el historial local (la carpeta <code>.git</code>) y el repositorio en GitHub. Flechas entre ellas: <code>git add .</code> lleva los archivos de la carpeta al área de preparación; <code>git commit -m "Primera versión de mi página"</code> los guarda como una foto en el historial; <code>git push</code> copia las fotos nuevas a GitHub. Las tres primeras columnas están en una franja «en tu computador»; la cuarta, en una franja «en internet». Encima, una sola vez al principio: <code>git init</code> y <code>git remote add origin</code>.</figcaption></figure><div class="prose"><p><b>Antes de empezar</b>, necesitas tres cosas:</p><ol class="steps"><li><span><b>Git instalado.</b> En Windows, descarga el instalador de Git para Windows desde git-scm.com (trae Git Bash y el administrador de credenciales). En macOS, el comando <code>xcode-select --install</code> instala las herramientas de Apple, que incluyen Git. En Linux, viene en el gestor de paquetes. Para comprobarlo, <code>git --version</code> debe responder con un número de versión; para <code>git init -b main</code> necesitas la 2.28 o más nueva.</span></li><li><span><b>Una cuenta gratuita en GitHub</b>, en github.com. Elige bien el usuario: va a ser parte de tu dirección.</span></li><li><span><b>Tu carpeta</b>, en un lugar fijo. Copia <code>cap10_publicar</code> a tus Documentos con el nombre <code>mi-pagina</code> y cambia los datos de Rocío por los tuyos.</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>winget install --id Git.Git -e --source winget</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>xcode-select --install</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><p class="cmd-nota">Linux (Debian y Ubuntu)</p><p class="cmd-nota">Linux (Fedora)</p><div class="cmd-l"><code>sudo apt install git</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>sudo dnf install git</code><button type="button" class="copiar">Copiar</button></div></div></div><p>(En Windows, si no tienes <code>winget</code>, usa el instalador de git-scm.com.) Después, solo la primera vez en ese computador, dile a Git quién eres. El nombre y el correo quedan escritos en cada commit, y GitHub los muestra en tu repositorio público:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>git config --global user.name "Tu Nombre"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git config --global user.email "tu-correo@ejemplo.com"</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Ahora sí, los cinco comandos. Abre la terminal (en Windows, PowerShell o Git Bash; en macOS y Linux, Terminal), entra en tu carpeta y ejecútalos uno a uno. Cambia <code>TU-USUARIO</code> por tu usuario de GitHub; para Rocío sería <code>rocio-andrade-ejemplo</code>. El último lo dejas para después de crear el repositorio en GitHub, en la sección siguiente.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd "$HOME\Documents\mi-pagina"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git init -b main</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git add .</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git commit -m "Primera versión de mi página"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git remote add origin https://github.com/TU-USUARIO/TU-USUARIO.github.io.git</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git push -u origin main</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/Documents/mi-pagina</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git init -b main</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git add .</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git commit -m "Primera versión de mi página"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git remote add origin https://github.com/TU-USUARIO/TU-USUARIO.github.io.git</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>git push -u origin main</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El <code>-b main</code> de <code>git init</code> le pone a la rama principal el nombre <code>main</code>, el mismo que espera GitHub. El <code>-u</code> de <code>git push</code> deja recordado adónde enviar: la próxima vez basta <code>git push</code>.</p><p>Así respondió Git en esta máquina, con Git 2.53 en Windows, sobre una copia de <code>cap10_publicar</code> en una carpeta de prueba. Para no publicar nada, el <code>push</code> fue a un repositorio de prueba en el mismo disco (<code>../remoto-de-prueba.git</code>) en lugar de GitHub. Con GitHub, la línea <code>To</code> muestra la dirección de tu repositorio y antes aparecen unas líneas que cuentan el avance del envío:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">[main (root-commit) 27a740b] Primera versión de mi página</span>
+<span class="ln"> 18 files changed, 740 insertions(+)</span>
+<span class="ln"> create mode 100644 404.html</span>
+<span class="ln"> create mode 100644 README.md</span>
+<span class="ln"> create mode 100644 contacto.html</span>
+<span class="ln"> create mode 100644 css/estilos.css</span>
+<span class="ln"> …</span>
+<span class="ln"> create mode 100644 proyectos.html</span>
+<span class="ln"> create mode 100644 revisar.py</span>
+<span class="ln">To ../remoto-de-prueba.git</span>
+<span class="ln"> * [new branch]      main -&gt; main</span>
+<span class="ln">branch 'main' set up to track 'origin/main'.</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En Windows, <code>git add</code> puede avisar <code>LF will be replaced by CRLF</code> por cada archivo. Es un aviso sobre la forma de marcar el fin de línea en Windows y en los demás sistemas; no es un error, y la página funciona igual. El número <code>27a740b</code> es el identificador de la foto: el tuyo será otro.</p><p>La primera vez que hagas <code>git push</code> a GitHub, Git te pedirá entrar a tu cuenta. GitHub ya no acepta tu contraseña en la terminal. En Windows, Git para Windows trae el administrador de credenciales (<i>Git Credential Manager</i>), que abre una ventana del navegador para que entres. En macOS y Linux, lo más sencillo es GitHub CLI: instalas el programa <code>gh</code> y corres <code>gh auth login</code>, que también abre el navegador. Es un paso de una sola vez.</p><p>Desde ahí, cada cambio se publica con tres comandos: <code>git add .</code>, <code>git commit -m "Qué cambiaste"</code> y <code>git push</code>. En la prueba, después de cambiar una frase de <code>index.html</code>, Git respondió <code>1 file changed, 1 insertion(+), 1 deletion(-)</code>: solo viaja lo que cambió.</p><p><b>Sin Git.</b> Si prefieres no usar la terminal, GitHub deja subir archivos con el navegador: en la página del repositorio, el botón «Add file» tiene la opción «Upload files», donde arrastras los archivos (también carpetas) y confirmas con una nota. GitHub hace el commit por ti. Admite hasta 100 archivos a la vez y 25 MiB por archivo, de sobra para una página personal. Cada cambio posterior es volver a subir el archivo que cambiaste.</p></div></section>
+<section><h2>GitHub Pages paso a paso (un sitio con plantillas y muchas páginas está en Jekyll y GitHub Pages)</h2><div class="prose"><p><b>GitHub Pages</b> es el servicio de GitHub que publica como sitio web los archivos de un repositorio. Es gratuito y entrega todo por HTTPS. Hay dos clases de sitio: el <b>sitio de usuario</b> (<i>user site</i>), uno por cuenta, que vive en <code>https://TU-USUARIO.github.io/</code>, y los <b>sitios de proyecto</b> (<i>project sites</i>), uno por repositorio, que viven en una subcarpeta: <code>https://TU-USUARIO.github.io/nombre-del-repositorio/</code>. Para tu página personal, el de usuario: la dirección es más corta y la <code>404.html</code>, con sus rutas desde la raíz, funciona tal cual.</p><p>Estos son los pasos, según la documentación actual de GitHub:</p><ol class="steps"><li><span><b>Crea el repositorio.</b> En github.com, con tu sesión abierta, el botón «New» (o el «+» de arriba a la derecha y «New repository»). El nombre tiene que ser exactamente <code>TU-USUARIO.github.io</code>, todo en minúsculas aunque tu usuario tenga mayúsculas: el de Rocío sería <code>rocio-andrade-ejemplo.github.io</code>. Elige <b>Public</b>: con una cuenta gratuita, GitHub Pages solo publica repositorios públicos. Deja sin marcar las opciones de agregar README, <code>.gitignore</code> o licencia, para que el repositorio nazca vacío. «Create repository».</span></li><li><span><b>Sube los archivos.</b> Con los comandos de la sección anterior (ahora sí, el <code>git remote add</code> y el <code>git push</code>) o con «Upload files». <code>index.html</code> tiene que quedar en la raíz del repositorio, no dentro de otra carpeta.</span></li><li><span><b>Activa Pages.</b> En el repositorio: «Settings», y en la barra lateral, dentro de «Code, planning, and automation», «Pages». En «Build and deployment», elige en «Source» la opción «Deploy from a branch». En la lista de ramas, elige <code>main</code>, deja la carpeta en <code>/ (root)</code> y pulsa «Save».</span></li><li><span><b>Espera.</b> GitHub dice que un cambio puede tardar hasta 10 minutos en publicarse. En la misma página de Pages aparece la dirección cuando está lista; también la pestaña «Actions» del repositorio muestra el avance.</span></li><li><span><b>Abre tu dirección</b>: <code>https://TU-USUARIO.github.io/</code>. Prueba también una dirección que no existe, para ver tu <code>404.html</code>.</span></li></ol></div><figure class="fig fig-flujo" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 450" style="min-width:780px" role="img" aria-label="De la carpeta a la dirección pública. Cinco participantes: tu computador, el repositorio rocio-andrade-ejemplo.github.io en GitHub, GitHub Pages, los servidores que entregan el sitio y el navegador de una persona cualquiera. Uno: git push o Upload files; los archivos llegan al repositorio, en la rama main. Dos: GitHub Pages ve el cambio y copia la rama a sus servidores, en hasta 10 minutos. Tres: la persona escribe https://rocio-andrade-ejemplo.github.io/. Cuatro: los servidores responden por HTTPS con index.html y después con el CSS y las imágenes. Cinco: una petición a una dirección que no existe recibe 404.html con el código 404.">
+<defs>
+<marker id="f10d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f10d3-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f10d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<rect x="10" y="14" width="130" height="44" rx="8" class="d-casa"/>
+<text x="75" y="35" class="t t-s t-b k-casa" text-anchor="middle">tu computador</text>
+<text x="75" y="50" class="t t-xs t-m" text-anchor="middle">MI-PAGINA/</text>
+<path d="M75 58V430" class="vida"/>
+<rect x="170" y="14" width="160" height="44" rx="8" class="c-apl"/>
+<text x="250" y="33" class="t t-s t-b k-apl" text-anchor="middle">repositorio</text>
+<text x="250" y="49" class="t t-xs t-mono" text-anchor="middle">…ejemplo.github.io</text>
+<path d="M250 58V430" class="vida"/>
+<rect x="360" y="14" width="140" height="44" rx="8" class="c-tra"/>
+<text x="430" y="41" class="t t-s t-b k-tra" text-anchor="middle">GitHub Pages</text>
+<path d="M430 58V430" class="vida"/>
+<rect x="530" y="14" width="150" height="44" rx="8" class="c-red"/>
+<text x="605" y="33" class="t t-s t-b k-red" text-anchor="middle">servidores</text>
+<text x="605" y="49" class="t t-xs t-m" text-anchor="middle">ENTREGAN EL SITIO</text>
+<path d="M605 58V430" class="vida"/>
+<rect x="710" y="14" width="150" height="44" rx="8" class="caja"/>
+<text x="785" y="33" class="t t-s t-b" text-anchor="middle">un navegador</text>
+<text x="785" y="49" class="t t-xs t-m" text-anchor="middle">CUALQUIER PERSONA</text>
+<path d="M785 58V430" class="vida"/>
+<path d="M75 96H246" class="ln" style="stroke:var(--accent)" marker-end="url(#f10d3-c)"/>
+<text x="84" y="88" class="t t-s t-b">① git push</text>
+<text x="84" y="114" class="t t-s t-m">rama main</text>
+<path d="M250 146H426" class="ln" marker-end="url(#f10d3-a)"/>
+<text x="260" y="138" class="t t-s">② ve el cambio</text>
+<path d="M430 176H601" class="ln" marker-end="url(#f10d3-a)"/>
+<text x="440" y="168" class="t t-s">copia los archivos</text>
+<rect x="872" y="80" width="18" height="110" rx="4" class="c-tra"/>
+<text x="866" y="140" class="t t-xs k-tra" text-anchor="end">HASTA</text>
+<text x="866" y="153" class="t t-xs k-tra" text-anchor="end">10 MIN</text>
+<path d="M785 238H609" class="ln" marker-end="url(#f10d3-a)"/>
+<text x="620" y="230" class="t t-s t-mono">③ GET https://…github.io/</text>
+<path d="M605 278H781" class="ln" style="stroke:var(--accent)" marker-end="url(#f10d3-c)"/>
+<text x="616" y="270" class="t t-s t-b">④ 200 · index.html</text>
+<text x="616" y="296" class="t t-s t-m">después css/ e img/</text>
+<path d="M785 346H609" class="ln" marker-end="url(#f10d3-a)"/>
+<text x="620" y="338" class="t t-s t-mono">GET /no-existe.html</text>
+<path d="M605 386H781" class="ln" style="stroke:var(--warm)" marker-end="url(#f10d3-w)"/>
+<text x="616" y="378" class="t t-s t-b" style="fill:var(--warm)">⑤ 404 · 404.html</text>
+<text x="616" y="404" class="t t-s t-m">«Esta página no existe»</text>
+<rect x="60" y="240" width="380" height="80" rx="8" class="caja" style="stroke-dasharray:4 4"/>
+<text x="74" y="264" class="t t-s t-b">Todo por HTTPS</text>
+<text x="74" y="284" class="t t-s t-m">github.io trae su certificado: no configuras nada.</text>
+<text x="74" y="302" class="t t-s t-m">«Enforce HTTPS» manda de http:// a https://.</text>
+</svg></div><figcaption><b>De la carpeta a la dirección pública.</b> Cinco participantes con sus líneas de vida: tu computador, el repositorio <code>rocio-andrade-ejemplo.github.io</code> en GitHub, GitHub Pages, los servidores que entregan el sitio y el navegador de una persona cualquiera. ① <code>git push</code> (o «Upload files»): los archivos llegan al repositorio, en la rama <code>main</code>. ② GitHub Pages ve el cambio y copia la rama a sus servidores; una barra a la derecha dice «hasta 10 minutos». ③ La persona escribe <code>https://rocio-andrade-ejemplo.github.io/</code>. ④ Los servidores responden por HTTPS con <code>index.html</code> y después con el CSS y las imágenes. ⑤ Una petición a una dirección que no existe recibe <code>404.html</code> con el código 404.</figcaption></figure><div class="prose"><p>Algunas cosas que conviene saber de GitHub Pages:</p><ul><li><b>Jekyll pasa primero.</b> Cuando publicas desde una rama, GitHub procesa los archivos con Jekyll, un generador de sitios. Con HTML puro como el de Rocío no cambia nada: los copia tal cual. (Si un día quieres plantillas para muchas páginas, Jekyll es el tema del curso <a href="https://aaramirez.github.io/jekyll/temario.html" target="_blank" rel="noopener">«Sitios con Jekyll y GitHub Pages»</a>.)</li><li><b>Tiene límites, generosos para una página personal.</b> El sitio publicado no puede pasar de 1 GB, y GitHub fija un límite flexible de 100 GB de transferencia al mes. Los archivos de la página de Rocío suman unos 95 KB (medido en <code>cap10_publicar/</code>, sin el README ni <code>revisar.py</code>).</li><li><b>No es para todo.</b> Las condiciones de GitHub Pages dicen que no es un alojamiento gratuito para una tienda en línea ni para un negocio que cobre por internet, y que no se debe usar para enviar contraseñas o números de tarjeta. Una página personal, un portafolio o la página de un proyecto son justo su uso.</li><li><b>Todo es público.</b> El repositorio también: cualquiera puede leer tus archivos. Nunca subas nada privado a la carpeta del sitio.</li></ul></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El viaje de un archivo: de tu carpeta a la dirección pública</h3></div><p class="hint">Elige cómo publicas (Git, subir en el navegador o Netlify Drop) y avanza paso a paso: en cada etapa ves dónde están los archivos de la página de Rocío y qué comando o botón los movió. Al final, un navegador simulado muestra lo que recibe la persona que escribe la dirección. Elige después un error común (la carpeta de afuera, <code>Index.html</code> con mayúscula, otro nombre de repositorio, un repositorio privado, un sitio sin reclamar) y mira en qué paso aparece y qué ve la persona.</p><style>
+[id="10-lab-1"] .c10a-ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 16px}
+[id="10-lab-1"] .c10a-ctls label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .c10a-cadena{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="10-lab-1"] .c10a-et{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 9px;display:grid;gap:5px;align-content:start;min-width:0;opacity:.45}
+[id="10-lab-1"] .c10a-et.c10a-hecha{opacity:.85}
+[id="10-lab-1"] .c10a-et.c10a-actual{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+[id="10-lab-1"] .c10a-et.c10a-mal{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm-soft)}
+[id="10-lab-1"] .c10a-num{font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="10-lab-1"] .c10a-tit{font:700 .86rem var(--f-display);color:var(--ink)}
+[id="10-lab-1"] .c10a-cmd{font:500 .72rem var(--f-mono);color:var(--accent);overflow-wrap:anywhere}
+[id="10-lab-1"] .c10a-arch{display:flex;flex-wrap:wrap;gap:3px}
+[id="10-lab-1"] .c10a-arch span{font:500 .66rem var(--f-mono);padding:1px 5px;border-radius:4px;background:var(--paper);border:1px solid var(--line);overflow-wrap:anywhere}
+[id="10-lab-1"] .c10a-arch span.c10a-x{border-color:var(--warm);color:var(--warm)}
+[id="10-lab-1"] .c10a-nav{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+[id="10-lab-1"] .c10a-barra{display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--paper);border-bottom:1px solid var(--line);font:500 .78rem var(--f-mono);overflow-wrap:anywhere}
+[id="10-lab-1"] .c10a-barra i{font-style:normal;color:var(--good)}
+[id="10-lab-1"] .c10a-vista{padding:12px 14px;min-height:70px;font:500 .9rem var(--f-body)}
+[id="10-lab-1"] .c10a-vista h4{margin:0 0 4px;font:700 1.05rem Georgia,serif}
+[id="10-lab-1"] .c10a-vista .c10a-sin{font-family:"Times New Roman",serif}
+[id="10-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">Simulado: los nombres, los pasos y los tiempos salen de la documentación de GitHub Pages y de Netlify; tu red y el momento del día cambian lo que tarda de verdad.</p>
+<div class="c10a-ctls">
+  <label>Cómo publicas
+    <select id="c10a-ruta">
+      <option value="git">GitHub Pages, con Git en la terminal</option>
+      <option value="web">GitHub Pages, subiendo los archivos en el navegador</option>
+      <option value="drop">Netlify Drop, arrastrando la carpeta</option>
+    </select>
+  </label>
+  <label>Un error común (para ver qué pasa)
+    <select id="c10a-error">
+      <option value="no">Ninguno</option>
+      <option value="sub">Subí la carpeta de afuera: index.html quedó en una subcarpeta</option>
+      <option value="may">El archivo se llama Index.html, con mayúscula</option>
+      <option value="repo">El repositorio se llama mi-pagina (no rocio-andrade-ejemplo.github.io)</option>
+      <option value="priv">El repositorio es privado (con una cuenta gratuita)</option>
+      <option value="reclamo">No reclamé el sitio de Netlify</option>
+    </select>
+  </label>
+</div>
+<div class="btns">
+  <button type="button" id="c10a-ant">← Paso anterior</button>
+  <button type="button" id="c10a-sig" class="primary">Paso siguiente →</button>
+  <button type="button" id="c10a-todo">Hasta el final</button>
+  <button type="button" id="c10a-reini">Volver a empezar</button>
+</div>
+<div class="c10a-cadena" id="c10a-cadena"></div>
+<div class="c10a-nav" aria-hidden="true">
+  <div class="c10a-barra" id="c10a-barra"></div>
+  <div class="c10a-vista" id="c10a-vista"></div>
+</div>
+<div class="readout texto" id="c10a-out" aria-live="polite"></div></div></section>
+<section><h2>Netlify: arrastrar y soltar una carpeta</h2><div class="prose"><p><b>Netlify</b> es otro servicio que publica sitios estáticos, con un plan gratuito. Su forma más directa se llama <b>Netlify Drop</b>: abres <code>https://app.netlify.com/drop</code> y arrastras la carpeta del sitio a la zona marcada. En unos segundos tienes una dirección que termina en <code>.netlify.app</code>, con un nombre elegido al azar (después lo puedes cambiar), y servida por HTTPS.</p><p>¿Hace falta una cuenta? Aquí la documentación de Netlify es precisa, y conviene leerla con cuidado:</p><ul><li><b>Para soltar la carpeta, no.</b> La propia documentación dice que Drop funciona «sin cuenta».</li><li><b>Pero sin cuenta, el sitio no es público.</b> Si sueltas la carpeta sin haber entrado, la dirección queda protegida con una clave temporal hasta que <b>reclamas</b> el sitio, entrando a tu cuenta o creando una gratuita.</li><li><b>Y sin reclamarlo, caduca.</b> Un sitio que nadie reclama expira solo. La documentación no da un plazo fijo; el blog de Netlify cuenta que en enero de 2022 la ventana para reclamar pasó de 24 horas a una hora, y que desde 2025 los sitios sin reclamar se suspenden y se borran una semana después.</li></ul><p>En resumen: Netlify Drop es la forma más rápida de <b>ver</b> tu sitio en internet, y para <b>dejarlo</b> publicado necesitas, igual que en GitHub, una cuenta gratuita. Con la sesión abierta, sueltas la carpeta y el sitio queda en tu cuenta, sin clave temporal. (Las cuentas nuevas pueden tener activada la opción de proyectos privados por defecto; en ese caso, lo haces público desde la configuración del sitio.)</p><p>Tres detalles prácticos. Suelta la carpeta cuyo nivel superior tiene <code>index.html</code>, no la carpeta que la contiene: si no, el sitio responde «Page not found» en la raíz. Netlify también usa tu <code>404.html</code> sin configurar nada: su documentación dice que si el sitio tiene una página <code>404.html</code>, la muestra sola para cualquier dirección que no exista. Y para publicar un cambio, desde el panel del sitio vuelves a soltar la carpeta actualizada: reemplaza a la anterior, en la misma dirección.</p></div><figure class="fig fig-comparacion" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 430" style="min-width:740px" role="img" aria-label="GitHub Pages o Netlify Drop. Cuenta: GitHub, cuenta gratuita desde el principio; Netlify, se puede soltar sin cuenta, pero queda con clave y caduca si no se reclama con una cuenta gratuita. Cómo se suben los archivos: Git o Upload files; arrastrar la carpeta. Dirección: TU-USUARIO.github.io; un nombre al azar punto netlify.app, que se puede cambiar. Cuánto tarda: hasta 10 minutos; segundos. Cómo se publica un cambio: git push; volver a soltar la carpeta. Página 404: 404.html en la raíz, en los dos. HTTPS: automático en los dos. Los dos sirven los mismos archivos; tu carpeta no cambia.">
+<rect x="210" y="14" width="310" height="40" rx="8" class="c-apl"/>
+<text x="365" y="39" class="t t-b k-apl" text-anchor="middle">GitHub Pages</text>
+<rect x="536" y="14" width="310" height="40" rx="8" class="c-tra"/>
+<text x="691" y="39" class="t t-b k-tra" text-anchor="middle">Netlify Drop</text>
+<g class="t t-s">
+<text x="20" y="86" class="t-b">Cuenta</text>
+<text x="222" y="80">gratuita, desde el principio</text>
+<text x="222" y="96" class="t-m">el repositorio debe ser público</text>
+<text x="548" y="80">sin cuenta se puede soltar…</text>
+<text x="548" y="96" style="fill:var(--warm)">…pero queda con clave y caduca;</text>
+<text x="548" y="112" style="fill:var(--warm)">para dejarlo, reclámalo (cuenta gratis)</text>
+<path d="M14 126H846" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="152" class="t-b">Cómo se sube</text>
+<text x="222" y="152">git push, o «Upload files» en la web</text>
+<text x="548" y="152">arrastrar la carpeta entera</text>
+<path d="M14 170H846" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="196" class="t-b">Dirección</text>
+<text x="222" y="196" class="t-mono">TU-USUARIO.github.io</text>
+<text x="548" y="196">un nombre al azar </text>
+<text x="660" y="196" class="t-mono">….netlify.app</text>
+<text x="548" y="212" class="t-m">(se puede cambiar)</text>
+<path d="M14 226H846" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="252" class="t-b">Cuánto tarda</text>
+<text x="222" y="252">hasta 10 minutos</text>
+<text x="548" y="252">segundos</text>
+<path d="M14 270H846" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="296" class="t-b">Un cambio</text>
+<text x="222" y="296" class="t-mono">git add . · git commit · git push</text>
+<text x="548" y="296">volver a soltar la carpeta</text>
+<path d="M14 314H846" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="340" class="t-b">Página 404</text>
+<text x="222" y="340"><tspan class="t-mono">404.html</tspan> en la raíz</text>
+<text x="548" y="340"><tspan class="t-mono">404.html</tspan> en la raíz</text>
+<path d="M14 358H846" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="384" class="t-b">HTTPS</text>
+<text x="222" y="384" style="fill:var(--good)">automático y gratis</text>
+<text x="548" y="384" style="fill:var(--good)">automático y gratis</text>
+</g>
+<text x="430" y="418" class="t t-s t-m" text-anchor="middle">Los dos sirven los mismos archivos: tu carpeta no cambia.</text>
+</svg></div><figcaption><b>GitHub Pages o Netlify Drop.</b> Una tabla de siete filas y dos columnas. Filas: cuenta (GitHub: cuenta gratuita desde el principio; Netlify: se puede soltar sin cuenta, pero queda con clave y caduca si no se reclama con una cuenta gratuita), cómo se suben los archivos (Git o «Upload files» / arrastrar la carpeta), la dirección (<code>TU-USUARIO.github.io</code> / un nombre al azar <code>.netlify.app</code>, que se puede cambiar), cuánto tarda (hasta 10 minutos / segundos), cómo se publica un cambio (<code>git push</code> / volver a soltar la carpeta), página 404 (<code>404.html</code> en la raíz, en los dos) y HTTPS (automático en los dos). Al pie: «los dos sirven los mismos archivos; tu carpeta no cambia».</figcaption></figure></section>
+<section><h2>Un dominio propio y HTTPS</h2><div class="prose"><p><code>rocio-andrade-ejemplo.github.io</code> funciona, pero es largo y lleva el nombre de GitHub. Muchas personas prefieren una dirección propia, como <code>rocioandrade.example</code> (en el curso usamos <code>.example</code>, una terminación reservada para ejemplos que no se puede comprar). Un <b>dominio</b> (<i>domain</i>) se alquila por año a un <b>registrador</b> (<i>registrar</i>), una empresa autorizada para venderlos; esa es la única parte de este capítulo que cuesta dinero. GitHub Pages y Netlify no cobran por usar tu dominio con ellos.</p><p>Conectar el dominio son dos pasos: decirle al servicio cuál es tu dominio, y decirle al mundo, en el <b>DNS</b> (<i>Domain Name System</i>, sistema de nombres de dominio), que ese dominio apunta al servicio. El DNS es la guía telefónica de internet; cómo funciona por dentro está en <a href="https://aaramirez.github.io/telco/09-la-web-y-las-apis.html" target="_blank" rel="noopener">«Cómo funciona un telco»</a>. Aquí solo hace falta saber que en el panel de tu registrador se agregan <b>registros</b> (<i>records</i>), cada uno con un tipo y un valor. Con GitHub Pages, según su documentación:</p><div class="tbl"><table><thead><tr><th>Para</th><th>Tipo de registro</th><th>Valor</th></tr></thead><tbody><tr><td><code>rocioandrade.example</code> (el dominio «desnudo», o <i>apex</i>)</td><td><code>A</code></td><td>cuatro registros: <code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code> y <code>185.199.111.153</code></td></tr><tr><td><code>www.rocioandrade.example</code></td><td><code>CNAME</code></td><td><code>rocio-andrade-ejemplo.github.io</code></td></tr></tbody></table></div><p>Un registro <code>A</code> dice «este nombre está en esta dirección IP»; un <code>CNAME</code> dice «este nombre es un alias de este otro nombre». GitHub publica también cuatro direcciones IPv6 para registros <code>AAAA</code>, opcionales. Después, en «Settings → Pages», escribes tu dominio en «Custom domain» y pulsas «Save». Cuando publicas desde una rama, GitHub agrega a la raíz del repositorio un archivo llamado <code>CNAME</code>, sin extensión, con tu dominio adentro: es la nota con la que GitHub recuerda qué dominio sirve ese repositorio. Como ese archivo lo agrega GitHub, la próxima vez que vayas a publicar desde tu computador, trae primero ese cambio con <code>git pull</code>; si no, <code>git push</code> lo rechaza.</p><p>Dos advertencias de la documentación. Los cambios del DNS pueden tardar hasta 24 horas en verse en todo el mundo, así que no te asustes si al principio no funciona. Y GitHub recomienda <b>verificar</b> el dominio en la configuración de tu cuenta antes de conectarlo, para que nadie más pueda usarlo con su propio repositorio.</p><p>¿Y el candado? <b>HTTPS</b> (<i>HTTP Secure</i>, HTTP seguro) cifra lo que viaja entre el navegador y el servidor: nadie en el camino puede leer ni cambiar la página, ni los datos de un formulario. Para eso, el servidor necesita un <b>certificado</b> (<i>TLS certificate</i>) que pruebe que es dueño del dominio. Los dos servicios lo resuelven solos y gratis:</p><ul><li>En GitHub Pages, los sitios en <code>github.io</code> van por HTTPS automáticamente. Con un dominio propio bien configurado, GitHub pide el certificado a Let's Encrypt, una autoridad de certificación gratuita, y lo renueva sin que hagas nada. Marca la casilla «Enforce HTTPS» para que quien escriba <code>http://</code> sea enviado a <code>https://</code>.</li><li>En Netlify, la dirección <code>.netlify.app</code> tiene HTTPS desde el primer momento, y con un dominio propio Netlify pide y renueva un certificado de Let's Encrypt automáticamente.</li></ul></div><figure class="fig fig-arquitectura" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 460" style="min-width:780px" role="img" aria-label="Un dominio propio, pieza por pieza. A la izquierda, tu registrador: el panel del DNS de rocioandrade.example con cuatro registros A hacia 185.199.108.153 a 185.199.111.153 y un CNAME de www hacia rocio-andrade-ejemplo.github.io. Al centro, GitHub: el repositorio con su archivo CNAME, de una línea, rocioandrade.example, y la configuración de Pages con Custom domain y Enforce HTTPS marcada. A la derecha, Let's Encrypt, que entrega el certificado a GitHub. Abajo, el navegador escribe rocioandrade.example: uno, pregunta al DNS; dos, recibe una de las cuatro IP; tres, pide la página a GitHub por HTTPS con el certificado; cuatro, recibe index.html. El DNS puede tardar hasta 24 horas.">
+<defs>
+<marker id="f10d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f10d5-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<rect x="10" y="10" width="330" height="250" rx="10" class="d-inet"/>
+<text x="24" y="32" class="t t-xs k-inet">TU REGISTRADOR · DNS</text>
+<text x="24" y="54" class="t t-b t-mono">rocioandrade.example</text>
+<rect x="24" y="66" width="302" height="180" rx="6" class="caja"/>
+<text x="36" y="86" class="t t-xs t-m">NOMBRE</text><text x="110" y="86" class="t t-xs t-m">TIPO</text><text x="170" y="86" class="t t-xs t-m">VALOR</text>
+<g class="t t-s t-mono">
+<text x="36" y="108">@</text><text x="110" y="108">A</text><text x="170" y="108">185.199.108.153</text>
+<text x="36" y="128">@</text><text x="110" y="128">A</text><text x="170" y="128">185.199.109.153</text>
+<text x="36" y="148">@</text><text x="110" y="148">A</text><text x="170" y="148">185.199.110.153</text>
+<text x="36" y="168">@</text><text x="110" y="168">A</text><text x="170" y="168">185.199.111.153</text>
+<text x="36" y="196">www</text><text x="110" y="196">CNAME</text><text x="170" y="196">rocio-andrade-</text>
+<text x="170" y="212">ejemplo.github.io</text>
+</g>
+<text x="36" y="236" class="t t-xs t-m">@ = EL DOMINIO DESNUDO (APEX)</text>
+<rect x="360" y="10" width="300" height="250" rx="10" class="c-apl"/>
+<text x="374" y="32" class="t t-xs k-apl">GITHUB</text>
+<rect x="374" y="44" width="272" height="72" rx="6" class="caja"/>
+<text x="386" y="64" class="t t-s t-b">repositorio: archivo CNAME</text>
+<rect x="386" y="74" width="248" height="28" rx="4" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="396" y="93" class="t t-s t-mono">rocioandrade.example</text>
+<rect x="374" y="128" width="272" height="118" rx="6" class="caja"/>
+<text x="386" y="148" class="t t-s t-b">Settings → Pages</text>
+<text x="386" y="170" class="t t-s">Custom domain:</text>
+<text x="386" y="188" class="t t-s t-mono">rocioandrade.example</text>
+<rect x="386" y="206" width="14" height="14" rx="3" style="fill:var(--accent)"/>
+<path d="M389 213l3 3 5-6" fill="none" style="stroke:var(--card)" stroke-width="2"/>
+<text x="408" y="218" class="t t-s">Enforce HTTPS</text>
+<text x="386" y="238" class="t t-xs t-m">LO ESCRIBES TÚ; GITHUB CREA EL ARCHIVO</text>
+<rect x="680" y="10" width="210" height="110" rx="10" class="c-tra"/>
+<text x="694" y="32" class="t t-xs k-tra">LET'S ENCRYPT</text>
+<text x="694" y="56" class="t t-s">autoridad de certificación</text>
+<text x="694" y="74" class="t t-s">gratuita: firma el certificado</text>
+<text x="694" y="92" class="t t-s">y GitHub lo renueva solo</text>
+<path d="M680 90C668 104 664 120 662 140" class="ln" style="stroke:var(--accent)" marker-end="url(#f10d5-c)"/>
+<text x="684" y="142" class="t t-s t-b">← el certificado</text>
+<rect x="680" y="200" width="210" height="60" rx="10" class="caja"/>
+<text x="694" y="224" class="t t-s t-b" style="fill:var(--warm)">El DNS puede tardar</text>
+<text x="694" y="242" class="t t-s" style="fill:var(--warm)">hasta 24 horas en verse</text>
+<rect x="10" y="290" width="880" height="160" rx="10" class="d-casa"/>
+<text x="876" y="312" class="t t-xs k-casa" text-anchor="end">EL NAVEGADOR DE CUALQUIER PERSONA</text>
+<rect x="24" y="330" width="210" height="44" rx="8" class="caja"/>
+<text x="129" y="357" class="t t-s t-mono" text-anchor="middle">rocioandrade.example</text>
+<path d="M150 326C160 290 175 270 175 264" class="ln" marker-end="url(#f10d5-a)"/>
+<text x="62" y="282" class="t t-s">① ¿dónde está?</text>
+<path d="M230 264C250 290 250 312 238 330" class="ln" marker-end="url(#f10d5-a)"/>
+<text x="246" y="282" class="t t-s">② 185.199.110.153</text>
+<path d="M236 352H500V264" class="ln" style="stroke:var(--accent)" marker-end="url(#f10d5-c)"/>
+<text x="256" y="344" class="t t-s t-b">③ GET / por HTTPS, con el certificado</text>
+<path d="M520 264V400H240" class="ln" marker-end="url(#f10d5-a)"/>
+<text x="256" y="394" class="t t-s">④ 200 · index.html, con el candado en la barra</text>
+</svg></div><figcaption><b>Un dominio propio, pieza por pieza.</b> Tres franjas. A la izquierda, «tu registrador»: el panel del DNS de <code>rocioandrade.example</code> con cuatro registros <code>A</code> hacia <code>185.199.108.153</code> a <code>185.199.111.153</code> y un <code>CNAME</code> de <code>www</code> hacia <code>rocio-andrade-ejemplo.github.io</code>. Al centro, «GitHub»: el repositorio con su archivo <code>CNAME</code> (una línea: <code>rocioandrade.example</code>) y la configuración de Pages con «Custom domain» y «Enforce HTTPS» marcada. A la derecha, «Let's Encrypt», que entrega el certificado a GitHub. Abajo, el navegador escribe <code>rocioandrade.example</code>: pregunta al DNS (①), recibe una de las cuatro IP (②), pide la página a GitHub por HTTPS con el certificado (③) y recibe <code>index.html</code> (④). Una nota: «el DNS puede tardar hasta 24 horas».</figcaption></figure></section>
+<section><h2>Revisar antes de publicar: enlaces rotos, peso y accesibilidad</h2><div class="prose"><p>Publicar es fácil; publicar algo roto, también. Antes de cada <code>git push</code> conviene una revisión de cinco minutos:</p><ol class="steps"><li><span><b>Enlaces e imágenes.</b> Abre cada página con doble clic y haz clic en cada enlace. En la Consola, un archivo que no carga aparece en rojo (<code>net::ERR_FILE_NOT_FOUND</code>), como en el <a href="02-tu-primera-pagina.html">capítulo 2</a>. Revisa también las mayúsculas: en tu computador <code>Foto.jpg</code> y <code>foto.jpg</code> pueden ser el mismo archivo, en el servidor no.</span></li><li><span><b>Peso.</b> En la pestaña Red, con la casilla «Inhabilitar caché» (<i>Disable cache</i>) marcada, recarga y mira el total transferido abajo. Una imagen de varios megabytes es la causa más común de una página lenta; el <a href="05-texto-color-e-imagenes.html">capítulo 5</a> explica cómo achicarla.</span></li><li><span><b>HTML válido.</b> El validador del W3C, en <code>validator.w3.org</code>, revisa el HTML gratis y sin registro. En «Validate by File Upload» subes un archivo; en «Validate by URI», la dirección ya publicada.</span></li><li><span><b>Accesibilidad.</b> Lighthouse, en las herramientas del navegador, con la categoría Accesibilidad, como en el <a href="08-accesibilidad-del-marcado.html">capítulo 8</a>. Y la prueba que ninguna herramienta reemplaza: recorrer la página con el teclado.</span></li><li><span><b>Lo personal.</b> ¿Cambiaste todos los datos de Rocío por los tuyos? ¿Hay algo en la carpeta que no quieres que sea público?</span></li></ol><p>Si tienes Python instalado, la carpeta trae un ayudante <b>opcional</b>, <code>revisar.py</code>, que hace los pasos 1 y 2 de una vez en todas las páginas. Usa solo lo que trae Python (no instala nada) y no cambia ningún archivo: avisa de enlaces e imágenes que apuntan a un archivo que no existe, de imágenes sin <code>alt</code> y de imágenes de más de 200 KB. Si no tienes Python, sáltalo sin culpa: la lista de arriba revisa lo mismo con el navegador.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python revisar.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 revisar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Así respondió en esta máquina sobre <code>cap10_publicar/</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">index.html</span>
+<span class="ln">  peso de la página con todo lo que carga: 78,3 KB (cuenta cada formato de imagen, aunque el navegador baje uno solo)</span>
+<span class="ln">…</span>
+<span class="ln">4 páginas revisadas: 0 errores, 0 avisos.</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y así, sobre una copia con dos errores puestos a propósito (una ruta mal escrita y una imagen sin <code>alt</code>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">index.html</span>
+<span class="ln">  ERROR  enlace roto: &lt;img src="img/rocio400.jpg"&gt;</span>
+<span class="ln">  ERROR  imagen sin alt (línea 95): img/cuentos-del-rio-600.jpg</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cuando termina con errores, <code>revisar.py</code> sale con un código distinto de cero, la forma estándar en que un programa avisa «algo falló». Eso permite usarlo más adelante en una revisión automática, algo que se ve en «DevOps».</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lighthouse completo sobre el sitio publicado</h3></div><p>Vas a auditar tu sitio ya publicado con Lighthouse, en sus cuatro categorías. Si todavía no lo publicaste, usa cualquier página de este curso, que también es un sitio estático en GitHub Pages.</p><ol class="steps"><li><span>Abre tu dirección pública (por ejemplo <code>https://TU-USUARIO.github.io/</code>) en Chrome, en una ventana de incógnito, para que las extensiones no cambien el resultado.</span></li><li><span>Abre las herramientas (F12) y ve a la pestaña Lighthouse. Deja marcadas las cuatro categorías: Rendimiento (<i>Performance</i>), Accesibilidad (<i>Accessibility</i>), Prácticas recomendadas (<i>Best practices</i>) y SEO. Elige el dispositivo «Móvil» y pulsa «Analizar la carga de la página».</span></li><li><span>Anota las cuatro notas. Abre los hallazgos de cada categoría y lee los dos primeros.</span></li><li><span>Repite con «Computadora» y compara la nota de Rendimiento.</span></li></ol><p><b>Qué observar:</b> una página estática pequeña, con imágenes livianas y sin JavaScript, suele sacar notas altas en Rendimiento, porque no hay nada que esperar; las imágenes con <code>width</code> y <code>height</code> evitan que la página salte mientras carga. Si Accesibilidad perdió puntos, el hallazgo te dice qué elemento lo causó. En SEO, es probable que Lighthouse avise que falta la <code>meta description</code>: es lo primero que agrega el capítulo siguiente. La nota de Rendimiento cambia de una corrida a otra y entre «Móvil» y «Computadora», porque Lighthouse simula una conexión y un procesador más lentos para el móvil; qué mide exactamente (las Core Web Vitals) está en el capítulo de <a href="https://aaramirez.github.io/frontend/10-rendimiento.html" target="_blank" rel="noopener">rendimiento de «Frontend»</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los encabezados de la respuesta en la dirección pública</h3></div><p>Vas a pedir solo los encabezados de una página publicada en GitHub Pages, primero con <code>https</code> y después con <code>http</code>, y a compararlos con lo que muestra la pestaña Red. Usa tu dirección; si todavía no publicaste, usa la de este curso, como en el ejemplo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -I https://aaramirez.github.io/paginas-web/</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -I http://aaramirez.github.io/paginas-web/</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -I https://aaramirez.github.io/paginas-web/no-existe.html</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -I https://aaramirez.github.io/paginas-web/</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -I http://aaramirez.github.io/paginas-web/</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -I https://aaramirez.github.io/paginas-web/no-existe.html</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera respuesta, busca el código de estado (la primera línea), <code>Server</code>, <code>Content-Type</code>, <code>Cache-Control</code> y <code>Last-Modified</code>.</span></li><li><span>En la segunda, busca el código y <code>Location</code>.</span></li><li><span>En la tercera, solo el código.</span></li><li><span>Ahora abre la misma dirección en Chrome con la pestaña Red abierta, haz clic en el documento y compara sus encabezados de respuesta con los de <code>curl</code>. Mira también la columna «Protocolo» (<i>Protocol</i>): si no la ves, haz clic derecho en los títulos de las columnas y actívala.</span></li></ol><p><b>Qué observar:</b> en esta máquina, la primera respuesta empezó con <code>HTTP/1.1 200 OK</code> y trajo <code>Server: GitHub.com</code>, <code>Content-Type: text/html; charset=utf-8</code> y <code>Cache-Control: max-age=600</code>: el navegador puede guardar la página 600 segundos (10 minutos) sin volver a pedirla, una razón más por la que un cambio tarda un poco en verse. La segunda respondió <code>HTTP/1.1 301 Moved Permanently</code> con <code>Location: https://aaramirez.github.io/paginas-web/</code>: GitHub manda a HTTPS a quien llega por <code>http://</code>. La tercera, <code>HTTP/1.1 404 Not Found</code>. En Chrome, el protocolo suele decir <code>h2</code> o <code>h3</code> (versiones más nuevas de HTTP que <code>curl</code> no siempre usa) y aparecen encabezados que <code>curl -I</code> no muestra igual. Las fechas, los identificadores y los nombres de los servidores intermedios cambian en cada consulta. Qué significa cada encabezado, a fondo, está en <a href="https://aaramirez.github.io/backend/02-http-a-fondo.html" target="_blank" rel="noopener">HTTP a fondo</a>.</p></div></section>
+<section><h2>Dar de alta el sitio en los buscadores: lo ve el capítulo siguiente</h2><div class="prose"><p>Tu página ya tiene dirección, pero eso no significa que Google la conozca. Los buscadores descubren páginas siguiendo enlaces desde otras páginas que ya conocen, y una página recién publicada, que nadie enlaza, puede tardar en aparecer. Hay una forma de avisarles directamente, con Google Search Console, y unas etiquetas en el <code>head</code> que deciden cómo se ve tu página en un resultado de búsqueda y cuando alguien la comparte en un chat. Todo eso es el <a href="11-buscadores-y-redes.html">capítulo 11</a>, y por eso lo dejamos para después de publicar: casi todas sus herramientas necesitan una dirección pública para probar.</p></div><div class="ml"><b>En la práctica</b><p>El curso que estás leyendo es un sitio estático publicado en GitHub Pages, con el mismo mecanismo de este capítulo. Un programa arma los archivos HTML de cada capítulo en una carpeta, la carpeta es un repositorio de Git, y cada publicación es un <code>git push</code> a un repositorio con GitHub Pages activado. Lo comprobaste en la práctica: <code>Server: GitHub.com</code>. Los equipos que publican documentación, blogs técnicos o la página de un proyecto de código abierto trabajan así a diario, con GitHub Pages, Netlify, Cloudflare Pages u otros servicios parecidos. Cuando el sitio crece, lo que cambia es cómo se generan los archivos (con plantillas, como Jekyll), no cómo se publican.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Publicar pronto y seguido: un sitio estático no necesita servidor propio.</b> Una página estática son archivos listos que un servidor de archivos entrega tal cual: la ruta del URL es la ruta en la carpeta, <code>index.html</code> es la página de cada carpeta y <code>404.html</code> responde cuando algo no existe, con rutas desde la raíz. Con Git, cinco comandos suben la carpeta a GitHub la primera vez (<code>git init</code>, <code>git add</code>, <code>git commit</code>, <code>git remote add</code>, <code>git push</code>) y tres publican cada cambio. GitHub Pages publica gratis un repositorio público llamado <code>TU-USUARIO.github.io</code> desde la rama <code>main</code>, en hasta 10 minutos y con HTTPS. Netlify Drop publica en segundos arrastrando la carpeta; sin cuenta el sitio queda con clave y caduca, así que para dejarlo hace falta reclamarlo con una cuenta gratuita. Un dominio propio es lo único que cuesta: se conecta con registros <code>A</code> y <code>CNAME</code> en el DNS, y el certificado de HTTPS llega solo. Y antes de cada publicación, cinco minutos de revisión: enlaces, peso, HTML válido, accesibilidad y datos personales. En el capítulo siguiente, que Google encuentre tu página y que se vea bien cuando alguien la comparte.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué una página como la de Rocío se puede publicar gratis y una tienda en línea no?</summary><p>Porque es estática: el servidor solo entrega archivos que ya existen, iguales para todos, y eso es barato. Una tienda necesita un programa que corra en el servidor y una base de datos, y las condiciones de GitHub Pages además excluyen las tiendas y los negocios que cobran en línea.</p></details><details><summary>¿Qué archivo entrega el servidor cuando alguien escribe <code>https://rocio-andrade-ejemplo.github.io/</code> sin nada más?</summary><p>El <code>index.html</code> de la raíz del repositorio. Si no existe, responde con un 404.</p></details><details><summary>¿Por qué <code>404.html</code> usa <code>/css/estilos.css</code> y no <code>css/estilos.css</code>, y qué pasa si la abres con doble clic?</summary><p>Porque el servidor la entrega en cualquier dirección que no existe, también dentro de carpetas, y una ruta relativa buscaría los estilos en el lugar equivocado; la barra inicial la hace partir de la raíz del sitio. Con doble clic, la raíz es la del disco, así que se ve sin estilo.</p></details><details><summary>¿Qué hace cada uno de estos comandos: <code>git add .</code>, <code>git commit -m "…"</code> y <code>git push</code>?</summary><p><code>git add .</code> prepara todos los archivos de la carpeta para la próxima foto; <code>git commit</code> guarda la foto con su nota en el historial de tu computador; <code>git push</code> envía las fotos nuevas al repositorio en GitHub.</p></details><details><summary>Creaste un repositorio llamado <code>mi-pagina</code> y activaste Pages. ¿En qué dirección queda el sitio?</summary><p>En <code>https://TU-USUARIO.github.io/mi-pagina/</code>, porque es un sitio de proyecto. Para la dirección corta, el repositorio tiene que llamarse <code>TU-USUARIO.github.io</code>.</p></details><details><summary>Soltaste tu carpeta en Netlify Drop sin entrar a ninguna cuenta. ¿Tu sitio ya es público y para siempre?</summary><p>No. Queda protegido con una clave temporal hasta que lo reclamas con una cuenta (puede ser gratuita), y si nadie lo reclama, caduca.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre los registros DNS <code>A</code>, <code>AAAA</code>, <code>CNAME</code> y <code>ALIAS</code>, y por qué muchos registradores no dejan poner un <code>CNAME</code> en el dominio desnudo?<small>Pista: busca «CNAME at apex».</small></li><li>¿Qué es una CDN (<i>Content Delivery Network</i>) y por qué los servicios de sitios estáticos copian los archivos a servidores de varios países?<small>Pista: busca «qué es una CDN».</small></li><li>¿Qué es Let's Encrypt, quién lo creó y por qué sus certificados duran solo unos meses?<small>Pista: busca la sección «How It Works» del sitio de Let's Encrypt.</small></li><li>¿Qué es una toma de control de subdominio (<i>subdomain takeover</i>) y por qué GitHub recomienda verificar el dominio antes de conectarlo?<small>Pista: busca «verifying your custom domain GitHub Pages».</small></li><li>¿Qué es el archivo <code>.nojekyll</code> y en qué casos un sitio de HTML puro lo necesita en GitHub Pages?<small>Pista: busca qué hace Jekyll con las carpetas que empiezan con guion bajo.</small></li><li>¿Qué es un generador de sitios estáticos (Jekyll, Hugo, Eleventy, Astro) y qué problema resuelve cuando un sitio tiene cientos de páginas?</li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.github.com/es/pages/quickstart" target="_blank" rel="noopener">Inicio rápido para GitHub Pages <small>la guía oficial para publicar tu primer sitio, en español</small></a><a class="vid" href="https://docs.github.com/es/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener">Administrar un dominio personalizado para tu sitio de GitHub Pages <small>los registros DNS, el archivo <code>CNAME</code> y la verificación, en español</small></a><a class="vid" href="https://docs.github.com/es/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https" target="_blank" rel="noopener">Proteger tu sitio de GitHub Pages con HTTPS <small>cuándo es automático y qué hace «Enforce HTTPS», en español</small></a><a class="vid" href="https://docs.netlify.com/start/get-started-with-drop/" target="_blank" rel="noopener">Get started with Drop <small>la documentación de Netlify Drop: sin cuenta, la clave temporal y cómo reclamar el sitio, en inglés</small></a><a class="vid" href="https://www.netlify.com/blog/thirteen-years-of-netlify-drop/" target="_blank" rel="noopener">Thirteen years of Netlify Drop <small>la historia de Drop y de cómo cambió la ventana para reclamar un sitio, en inglés</small></a><a class="vid" href="https://git-scm.com/downloads" target="_blank" rel="noopener">Instalar Git <small>los instaladores oficiales para Windows, macOS y Linux</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const USUARIO='rocio-andrade-ejemplo';
+  const BASE=['index.html','proyectos.html','contacto.html','404.html','css/estilos.css','img/ (11)','README.md','revisar.py'];
+  const RUTAS={
+    git:[
+      {t:'Tu carpeta',c:'mi-pagina/',d:'Los archivos de cap10_publicar, copiados a una carpeta tuya. Todavía no hay historial: es una carpeta normal.'},
+      {t:'Preparados',c:'git add .',d:'Git anota qué archivos van en la próxima foto. Es el «área de preparación».'},
+      {t:'Historial local',c:'git commit -m "…"',d:'Git guarda la foto con su nota en la carpeta oculta .git. Sigue todo en tu computador.'},
+      {t:'Repositorio en GitHub',c:'git push',d:'La foto viaja a tu repositorio en GitHub, que es público: cualquiera puede ver los archivos.'},
+      {t:'GitHub Pages publica',c:'hasta 10 min',d:'GitHub copia los archivos de la rama main a sus servidores. La documentación dice que un cambio puede tardar hasta 10 minutos.'},
+      {t:'El navegador pide la página',c:'https://',d:'Cualquiera escribe la dirección y recibe los archivos por HTTPS.'}
+    ],
+    web:[
+      {t:'Tu carpeta',c:'mi-pagina/',d:'Los archivos de cap10_publicar, en una carpeta tuya. No hace falta Git.'},
+      {t:'Subir en github.com',c:'Add file → Upload files',d:'Arrastras los archivos a la página del repositorio y confirmas. La web hace el commit por ti (hasta 100 archivos a la vez y 25 MiB cada uno).'},
+      {t:'GitHub Pages publica',c:'hasta 10 min',d:'Igual que con Git: GitHub copia la rama main a sus servidores.'},
+      {t:'El navegador pide la página',c:'https://',d:'Cualquiera escribe la dirección y recibe los archivos por HTTPS.'}
+    ],
+    drop:[
+      {t:'Tu carpeta',c:'mi-pagina/',d:'Los archivos de cap10_publicar, en una carpeta tuya.'},
+      {t:'Arrastrar a Drop',c:'app.netlify.com/drop',d:'Sueltas la carpeta entera en la zona de Drop. Sin cuenta se puede, pero el sitio queda protegido con una clave temporal.'},
+      {t:'Netlify publica',c:'segundos',d:'Netlify le pone un nombre al azar que termina en netlify.app y lo sirve por HTTPS.'},
+      {t:'Reclamar el sitio',c:'cuenta gratuita',d:'Entras o creas una cuenta gratuita y reclamas el sitio: así se queda en línea. Sin reclamarlo, caduca solo.'},
+      {t:'El navegador pide la página',c:'https://',d:'Cualquiera escribe la dirección y recibe los archivos.'}
+    ]
+  };
+  let paso=0;
+  const ruta=()=>$('#c10a-ruta').value, error=()=>$('#c10a-error').value;
+  const aplica=(r,e)=>e==='no'||e==='sub'||e==='may'||((e==='repo'||e==='priv')&&r!=='drop')||(e==='reclamo'&&r==='drop');
+  function archivos(r,e,i){
+    let a=BASE.slice();
+    if(aplica(r,e)&&e==='sub')a=a.map(x=>'cap10_publicar/'+x);
+    if(aplica(r,e)&&e==='may')a[0]='Index.html';
+    return a;
+  }
+  function direccion(r,e){
+    if(r==='drop')return 'https://brillante-pastel-1a2b3c.netlify.app/';
+    if(e==='repo')return 'https://'+USUARIO+'.github.io/mi-pagina/';
+    return 'https://'+USUARIO+'.github.io/';
+  }
+  function final(r,e){
+    const ap=aplica(r,e);
+    const ok={estado:'200',titulo:'Rocío Andrade',estilo:true,texto:'La página de inicio, con sus estilos y sus imágenes.',nota:'Todo llegó. Desde aquí, cada cambio es repetir el viaje.'};
+    if(!ap)return Object.assign({},ok,{nota:'Ese error no aplica a esta ruta, así que todo salió bien. '+ok.nota});
+    if(e==='no')return ok;
+    if(e==='sub')return {estado:'404',titulo:'404',estilo:false,texto:r==='drop'?'Page not found':'404: File not found',nota:'El servidor busca index.html en la raíz y no está: está dentro de cap10_publicar/. La página existe en '+direccion(r,e)+'cap10_publicar/, pero esa no es la dirección que querías. Sube el contenido de la carpeta, no la carpeta.'};
+    if(e==='may')return {estado:'404',titulo:'404',estilo:false,texto:r==='drop'?'Page not found':'404: File not found',nota:'En Windows y en macOS, Index.html e index.html son el mismo archivo; en el servidor, no. El servidor busca index.html, en minúsculas. Cambia el nombre y vuelve a publicar.'};
+    if(e==='repo')return {estado:'200',titulo:'Rocío Andrade',estilo:true,texto:'La página de inicio, bien, pero en otra dirección.',nota:'Un repositorio con otro nombre se publica como «sitio de proyecto», en una subcarpeta: '+direccion(r,e)+'. Las páginas funcionan porque usan rutas relativas, pero 404.html usa rutas que empiezan con / y buscará los estilos en la raíz: se verá sin estilo. Para la dirección corta, el repositorio debe llamarse '+USUARIO+'.github.io.'};
+    if(e==='priv')return {estado:'—',titulo:'',estilo:false,texto:'No hay sitio.',nota:'Con una cuenta gratuita, GitHub Pages solo publica repositorios públicos. En Settings → Pages no se puede activar. Hazlo público (los archivos de una página personal no tienen nada secreto) o usa Netlify.',sinSitio:true};
+    if(e==='reclamo')return {estado:'—',titulo:'Clave',estilo:false,texto:'Una página que pide una clave para entrar.',nota:'Sin reclamarlo, el sitio queda protegido con una clave temporal y no es público; después caduca solo. Reclámalo con una cuenta gratuita para que se quede en línea.'};
+  }
+  function pintar(){
+    const r=ruta(),e=error(),etapas=RUTAS[r];
+    if(paso>etapas.length-1)paso=etapas.length-1;
+    if(paso<0)paso=0;
+    const ap=aplica(r,e);
+    const fin=final(r,e);
+    // en qué etapa se ve el problema
+    let mala=-1;
+    if(ap&&e==='priv')mala=r==='git'?4:2;
+    if(ap&&e==='reclamo')mala=3;
+    if(ap&&(e==='sub'||e==='may'||e==='repo'))mala=etapas.length-1;
+    $('#c10a-cadena').innerHTML=etapas.map((s,i)=>{
+      const cls=['c10a-et'];if(i<paso)cls.push('c10a-hecha');if(i===paso)cls.push('c10a-actual');if(i===mala&&i<=paso)cls.push('c10a-mal');
+      const ver=i<=paso&&!(fin.sinSitio&&i>=mala&&mala>=0);
+      const lista=ver?archivos(r,e,i).map(x=>'<span'+((x.startsWith('cap10_')||x==='Index.html')?' class="c10a-x"':'')+'>'+esc(x)+'</span>').join(''):'';
+      return '<div class="'+cls.join(' ')+'"><span class="c10a-num">Paso '+(i+1)+' de '+etapas.length+'</span><span class="c10a-tit">'+esc(s.t)+'</span><span class="c10a-cmd">'+esc(s.c)+'</span><div class="c10a-arch">'+lista+'</div></div>';
+    }).join('');
+    const ultimo=paso===etapas.length-1;
+    const s=etapas[paso];
+    if(ultimo){
+      $('#c10a-barra').innerHTML=fin.sinSitio?'(sin dirección)':'<i>https</i> · '+esc(direccion(r,e));
+      $('#c10a-vista').innerHTML=fin.estilo?'<h4>'+esc(fin.titulo)+'</h4><span>'+esc(fin.texto)+'</span>':'<span class="c10a-sin">'+esc(fin.texto)+'</span>';
+    }else{
+      $('#c10a-barra').textContent='(todavía no hay nada publicado)';
+      $('#c10a-vista').textContent='…';
+    }
+    let msg='<b>Paso '+(paso+1)+': '+esc(s.t)+'.</b> '+esc(s.d);
+    if(!ap&&e!=='no'&&paso===0)msg+=' <i>(El error elegido no aplica a esta ruta.)</i>';
+    if(mala>=0&&paso>=mala)msg+='<br><span class="warn">Problema:</span> '+esc(fin.nota);
+    else if(ultimo)msg+='<br><span class="ok">Respuesta '+esc(fin.estado)+'.</span> '+esc(fin.nota);
+    $('#c10a-out').innerHTML=msg;
+    $('#c10a-ant').disabled=paso===0;
+    $('#c10a-sig').disabled=ultimo;
+  }
+  $('#c10a-sig').addEventListener('click',()=>{paso++;pintar();});
+  $('#c10a-ant').addEventListener('click',()=>{paso--;pintar();});
+  $('#c10a-todo').addEventListener('click',()=>{paso=99;pintar();});
+  $('#c10a-reini').addEventListener('click',()=>{paso=0;pintar();});
+  $('#c10a-ruta').addEventListener('change',()=>{paso=0;pintar();});
+  $('#c10a-error').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

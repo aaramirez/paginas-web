@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buscadores y redes · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="buscadores-y-redes">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 11</span><h1>Que Google te encuentre y se vea bien al compartir</h1><p class="lede">Tu página ya está publicada, pero nadie la busca por su dirección: la gente escribe «ilustradora en Medellín» en Google o recibe el enlace en un chat. Este capítulo explica cómo un buscador encuentra, guarda y ordena las páginas, y qué etiquetas del head deciden cómo se ve la tuya en el resultado de búsqueda y en la tarjeta que aparece al compartirla. Todo se ve en la página de Rocío, que en este capítulo queda terminada. Sin trucos: lo que más pesa sigue siendo escribir algo útil para las personas.</p></header>
+<section><h2>Cómo funciona un buscador: rastrear, indexar y ordenar</h2><div class="prose"><p>En el capítulo anterior publicaste tu página. Ya tiene una dirección, como <code>https://rocio-andrade-ejemplo.github.io/</code>, pero casi nadie escribe una dirección completa. Quien busca una ilustradora escribe «ilustradora libros infantiles Medellín» en un <b>buscador</b> (<i>search engine</i>), y quien recibe tu enlace en un chat ve primero una tarjeta con una imagen y un título. Este capítulo trata de esos dos momentos. Trabajas sobre <code>cap11_buscadores_y_redes/</code>, el sitio terminado: compárala con <code>cap10_publicar/</code> y verás que casi todo lo nuevo está en el <code>head</code>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un buscador funciona como una biblioteca enorme con un bibliotecario incansable. Primero sale a recorrer la ciudad y trae una copia de cada folleto que encuentra (rastrear). Después lee cada folleto, anota de qué trata y lo guarda en un fichero (indexar). Cuando alguien llega con una pregunta, busca en el fichero y le entrega primero los folletos que mejor la responden (ordenar). El bibliotecario no lee tu folleto mientras la persona espera: lo leyó antes.</p></div><div class="prose"><p>Google describe su buscador en tres etapas, y no todas las páginas pasan por las tres:</p><ol class="steps"><li><span><b>Rastrear</b> (<i>crawling</i>). Un programa llamado <b>rastreador</b> (<i>crawler</i>), que en Google se llama <b>Googlebot</b>, descarga páginas. Descubre direcciones nuevas siguiendo enlaces desde páginas que ya conoce y leyendo los mapas del sitio. Googlebot también ejecuta el JavaScript de la página con una versión reciente de Chrome, para ver lo que aparece después de cargar.</span></li><li><span><b>Indexar</b> (<i>indexing</i>). Google analiza el texto, las imágenes y algunas etiquetas, y guarda lo que entendió en su <b>índice</b> (<i>index</i>), la gran base de datos de páginas. Si encuentra varias páginas casi iguales, elige una como la principal. Indexar no está garantizado: Google procesa muchas páginas que no guarda.</span></li><li><span><b>Mostrar resultados</b> (<i>serving</i>). Cuando alguien busca, Google toma del índice las páginas que responden y las <b>ordena</b> (<i>ranking</i>) por relevancia y calidad, teniendo en cuenta cosas como el idioma, el lugar y el dispositivo de quien busca.</span></li></ol><p>Google aclara que no cobra por rastrear más seguido ni por subir a nadie en los resultados; los anuncios van aparte y marcados. Lo que sí puedes hacer es ayudarle en cada etapa: que llegue a tus páginas, que entienda de qué tratan y que tenga razones para mostrarlas. A ese trabajo se le llama <b>SEO</b> (<i>Search Engine Optimization</i>, optimización para buscadores). Bing funciona con las mismas etapas; aquí se usa Google porque publica más documentación.</p></div><figure class="fig fig-flujo" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 980 460" style="min-width:780px" role="img" aria-label="Rastrear, indexar y ordenar. Cuatro participantes de izquierda a derecha: el sitio de Rocío, Googlebot, el índice de Google y la persona que busca; el tiempo corre hacia abajo. Uno: Googlebot pide robots.txt y el sitio responde que puede pasar y dónde está el mapa. Dos: pide sitemap.xml y recibe tres direcciones. Tres: descarga index.html y encuentra enlaces a proyectos y contacto. Cuatro: pasa al índice el título, el texto, el idioma y la dirección canónica. Más tarde, cinco: la persona busca ilustradora libros infantiles Medellín, y seis: el índice le devuelve una lista ordenada de resultados. A la derecha, las fases: rastrear, indexar y mostrar resultados. Nota: no todas las páginas pasan las tres fases.">
+<defs>
+<marker id="f11d1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker>
+<marker id="f11d1-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker>
+<marker id="f11d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker>
+<marker id="f11d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="20" y="16" width="160" height="46" rx="8" class="d-casa"/>
+<text x="100" y="36" class="t t-b k-casa" text-anchor="middle">Sitio de Rocío</text>
+<text x="100" y="53" class="t t-s t-m" text-anchor="middle">github.io</text>
+<rect x="220" y="16" width="160" height="46" rx="8" class="d-sis"/>
+<text x="300" y="36" class="t t-b k-sis" text-anchor="middle">Googlebot</text>
+<text x="300" y="53" class="t t-s t-m" text-anchor="middle">el rastreador</text>
+<rect x="420" y="16" width="160" height="46" rx="8" class="c-enl"/>
+<text x="500" y="36" class="t t-b k-enl" text-anchor="middle">Índice de Google</text>
+<text x="500" y="53" class="t t-s t-m" text-anchor="middle">la base de páginas</text>
+<rect x="620" y="16" width="160" height="46" rx="8" class="c-apl"/>
+<text x="700" y="36" class="t t-b k-apl" text-anchor="middle">Persona que busca</text>
+<text x="700" y="53" class="t t-s t-m" text-anchor="middle">en su navegador</text>
+<path d="M100 62V440M300 62V440M500 62V440M700 62V440" class="vida"/>
+<path d="M298 100H104" class="ln s-red" marker-end="url(#f11d1-r)"/>
+<text x="200" y="94" class="t t-s" text-anchor="middle">① pide robots.txt</text>
+<path d="M102 124H296" class="ln ln-d s-red" marker-end="url(#f11d1-r)"/>
+<text x="200" y="118" class="t t-s t-m" text-anchor="middle">«pasa; el mapa está aquí»</text>
+<path d="M298 164H104" class="ln s-red" marker-end="url(#f11d1-r)"/>
+<text x="200" y="158" class="t t-s" text-anchor="middle">② pide sitemap.xml</text>
+<path d="M102 188H296" class="ln ln-d s-red" marker-end="url(#f11d1-r)"/>
+<text x="200" y="182" class="t t-s t-m" text-anchor="middle">tres direcciones</text>
+<path d="M298 228H104" class="ln s-red" marker-end="url(#f11d1-r)"/>
+<text x="200" y="222" class="t t-s" text-anchor="middle">③ pide index.html</text>
+<path d="M102 252H296" class="ln ln-d s-red" marker-end="url(#f11d1-r)"/>
+<text x="200" y="246" class="t t-s t-m" text-anchor="middle">HTML con dos enlaces más</text>
+<path d="M302 296H496" class="ln s-enl" marker-end="url(#f11d1-e)"/>
+<text x="400" y="282" class="t t-s" text-anchor="middle">④ título, texto, idioma</text>
+<text x="400" y="312" class="t t-s t-m" text-anchor="middle">y dirección canónica</text>
+<path d="M20 334H800" class="ln ln-d"/>
+<text x="410" y="348" class="t t-xs t-m" text-anchor="middle">MÁS TARDE</text>
+<path d="M698 380H504" class="ln s-apl" marker-end="url(#f11d1-a)"/>
+<text x="600" y="374" class="t t-s" text-anchor="middle">⑤ «ilustradora libros</text>
+<text x="600" y="394" class="t t-s" text-anchor="middle">infantiles Medellín»</text>
+<path d="M502 420H696" class="ln ln-d s-apl" marker-end="url(#f11d1-a)"/>
+<text x="600" y="414" class="t t-s t-m" text-anchor="middle">⑥ resultados ordenados</text>
+<rect x="830" y="84" width="140" height="180" rx="6" class="c-red"/>
+<text x="900" y="168" class="t t-b k-red" text-anchor="middle">Rastrear</text>
+<text x="900" y="186" class="t t-s t-m" text-anchor="middle">crawling</text>
+<rect x="830" y="272" width="140" height="50" rx="6" class="c-enl"/>
+<text x="900" y="293" class="t t-b k-enl" text-anchor="middle">Indexar</text>
+<text x="900" y="311" class="t t-s t-m" text-anchor="middle">indexing</text>
+<rect x="830" y="362" width="140" height="72" rx="6" class="c-apl"/>
+<text x="900" y="390" class="t t-b k-apl" text-anchor="middle">Mostrar</text>
+<text x="900" y="406" class="t t-b k-apl" text-anchor="middle">resultados</text>
+<text x="900" y="423" class="t t-s t-m" text-anchor="middle">serving y ranking</text>
+<text x="20" y="455" class="t t-s t-m">No todas las páginas pasan las tres fases: indexar no está garantizado.</text>
+</svg></div><figcaption><b>Rastrear, indexar y ordenar.</b> Cuatro participantes de izquierda a derecha: el sitio de Rocío, Googlebot, el índice de Google y la persona que busca. El tiempo corre hacia abajo. ① Googlebot pide <code>robots.txt</code> y lee qué puede visitar y dónde está el mapa. ② Pide <code>sitemap.xml</code> y anota tres direcciones. ③ Descarga <code>index.html</code> y sigue sus enlaces a <code>proyectos.html</code> y <code>contacto.html</code>. ④ Pasa lo que entendió al índice: el título, el texto, el idioma y la dirección canónica. Más tarde, en otra fase, ⑤ la persona busca «ilustradora libros infantiles Medellín» y ⑥ recibe una lista ordenada. A la derecha, las tres fases con su nombre; abajo, una nota: «no todas las páginas pasan las tres».</figcaption></figure><div class="prose"><p>Para la red que hay por debajo (cómo viaja la petición de Googlebot hasta el servidor), mira <a href="https://aaramirez.github.io/telco/09-la-web-y-las-apis.html" target="_blank" rel="noopener">«Cómo funciona un telco»</a>.</p></div></section>
+<section><h2>Lo que más pesa: contenido útil, un <code>h1</code> claro, encabezados en orden y textos de enlace que dicen adónde llevan</h2><div class="prose"><p>Antes de cualquier etiqueta, lo que más pesa es el contenido. Google repite en su documentación que sus sistemas buscan mostrar contenido útil, confiable y escrito para personas, no para los buscadores. Para tu página personal, eso quiere decir algo muy concreto: que diga con palabras claras quién eres, qué haces, dónde trabajas y qué has hecho. Si Rocío escribe solo «Hola, bienvenidos», no hay nada que buscar. Si escribe «Ilustradora y diseñadora gráfica en Medellín» y describe sus libros infantiles y carteles, ya responde a lo que alguien podría preguntar.</p><p>Lo que aprendiste en el <a href="03-html-semantico.html">capítulo 3</a> también sirve aquí. Los buscadores leen la estructura igual que un lector de pantalla:</p><ul><li><b>Un <code>h1</code> claro</b> por página, que diga de qué trata: «Rocío Andrade» en el inicio, «Proyectos» y «Contacto» en las otras dos.</li><li><b>Encabezados en orden</b>, <code>h2</code> y <code>h3</code> sin saltos, para que se vean las partes: Experiencia, Habilidades, Formación, Un proyecto destacado.</li><li><b>Textos de enlace que dicen adónde llevan</b> (<i>anchor text</i>, el texto visible del enlace). «Ver todos los proyectos» le cuenta al buscador y a la persona qué hay al otro lado. «Haz clic aquí» no cuenta nada. Google usa el texto de los enlaces para entender la página de destino.</li></ul><p>Nada de esto es un truco: es lo que hace la página más fácil de leer, y por eso la estructura del capítulo 3 y la accesibilidad del <a href="08-accesibilidad-del-marcado.html">capítulo 8</a> ya son la mitad del trabajo.</p></div></section>
+<section><h2>El <code>title</code> y la <code>meta description</code>: lo que aparece en el resultado de búsqueda</h2><div class="prose"><p>Un resultado de Google tiene tres partes. Arriba, una línea con el ícono, el nombre del sitio y la dirección. En medio, el título en azul, que Google llama <b>enlace de título</b> (<i>title link</i>). Abajo, dos o tres líneas de texto: el <b>fragmento</b> (<i>snippet</i>). Dos etiquetas del <code>head</code> alimentan esas partes.</p></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 370" style="min-width:760px" role="img" aria-label="De dónde sale cada parte del resultado. A la izquierda, el head de index.html con tres partes resaltadas: el title, Rocío Andrade, Ilustradora y diseñadora gráfica en Medellín; la meta description, Ilustro libros infantiles, carteles e identidades de marca; y el JSON-LD de WebSite con el nombre Rocío Andrade. A la derecha, un resultado de búsqueda simulado: arriba el ícono, el nombre del sitio Rocío Andrade y la dirección rocio-andrade-ejemplo.github.io; en medio, el título; abajo, el fragmento de dos líneas, cortado al final. Flechas unen el JSON-LD con el nombre del sitio, el title con el título y la description con el fragmento. Notas: Google elige el texto del fragmento, a veces la descripción y a veces un trozo de la página; el título se corta para que quepa en el ancho de la pantalla, medido en píxeles.">
+<defs>
+<marker id="f11d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="10" y="22" class="t t-xs t-m">EL HEAD DE INDEX.HTML</text>
+<rect x="10" y="32" width="420" height="250" rx="8" class="caja"/>
+<text x="24" y="56" class="t t-s t-mono t-m">&lt;head&gt;</text>
+<rect x="18" y="66" width="404" height="46" rx="5" class="c-apl"/>
+<text x="26" y="84" class="t t-s t-mono">&lt;title&gt;Rocío Andrade · Ilustradora y</text>
+<text x="26" y="102" class="t t-s t-mono">  diseñadora gráfica en Medellín&lt;/title&gt;</text>
+<rect x="18" y="120" width="404" height="64" rx="5" class="c-red"/>
+<text x="26" y="138" class="t t-s t-mono">&lt;meta name="description"</text>
+<text x="26" y="156" class="t t-s t-mono">  content="Ilustro libros infantiles,</text>
+<text x="26" y="174" class="t t-s t-mono">  carteles e identidades de marca…"&gt;</text>
+<rect x="18" y="192" width="404" height="64" rx="5" class="c-enl"/>
+<text x="26" y="210" class="t t-s t-mono">&lt;script type="application/ld+json"&gt;</text>
+<text x="26" y="228" class="t t-s t-mono">  { "@type": "WebSite",</text>
+<text x="26" y="246" class="t t-s t-mono">    "name": "Rocío Andrade", … }</text>
+<text x="24" y="274" class="t t-s t-mono t-m">&lt;/head&gt;</text>
+<text x="490" y="22" class="t t-xs t-m">EL RESULTADO (SIMULADO)</text>
+<rect x="490" y="32" width="400" height="200" rx="8" class="caja"/>
+<circle cx="516" cy="62" r="12" class="c-apl"/>
+<text x="516" y="66" class="t t-s t-b k-apl" text-anchor="middle">R</text>
+<text x="538" y="58" class="t t-s t-b">Rocío Andrade</text>
+<text x="538" y="74" class="t t-s t-m">https://rocio-andrade-ejemplo.github.io</text>
+<text x="506" y="110" class="t k-red" style="font-size:16px">Rocío Andrade · Ilustradora y diseñadora</text>
+<text x="506" y="130" class="t k-red" style="font-size:16px">gráfica en Medellín</text>
+<text x="506" y="162" class="t t-s">Ilustro libros infantiles, carteles e identidades de</text>
+<text x="506" y="180" class="t t-s">marca. Mira mi experiencia, mis proyectos y escríbeme…</text>
+<path d="M422 224C455 224 458 66 486 66" class="ln" marker-end="url(#f11d2-m)"/>
+<path d="M422 89C455 89 470 110 500 112" class="ln" marker-end="url(#f11d2-m)"/>
+<path d="M422 152C455 152 470 168 500 168" class="ln" marker-end="url(#f11d2-m)"/>
+<rect x="490" y="246" width="400" height="116" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="504" y="268" class="t t-s t-b" style="fill:var(--warm)">Título:</text>
+<text x="552" y="268" class="t t-s">casi siempre el title; se corta para que quepa</text>
+<text x="504" y="286" class="t t-s">en el ancho de la pantalla, medido en píxeles.</text>
+<text x="504" y="312" class="t t-s t-b" style="fill:var(--warm)">Fragmento:</text>
+<text x="576" y="312" class="t t-s">Google elige el texto: a veces la</text>
+<text x="504" y="330" class="t t-s">descripción, a veces un trozo de la página.</text>
+<text x="504" y="352" class="t t-s t-m">Nombre del sitio: sale sobre todo del WebSite.</text>
+<text x="10" y="306" class="t t-s t-m">Google no publica cuántos píxeles caben: cambia</text>
+<text x="10" y="324" class="t t-s t-m">entre teléfono y computador. Lo importante, al principio.</text>
+</svg></div><figcaption><b>De dónde sale cada parte del resultado.</b> A la izquierda, el <code>head</code> de <code>index.html</code> con tres líneas resaltadas: el <code>title</code>, la <code>meta name="description"</code> y el JSON-LD de <code>WebSite</code>. A la derecha, un resultado de búsqueda simulado: arriba, el ícono, «Rocío Andrade» y <code>rocio-andrade-ejemplo.github.io</code>; en medio, el título en azul; abajo, el fragmento. Flechas unen cada línea del código con su parte. Junto al fragmento, una nota: «Google elige el texto: a veces la descripción, a veces un trozo de la página». Junto al título, otra: «se corta para que quepa en el ancho de la pantalla».</figcaption></figure><div class="prose"><p>El <b><code>title</code></b> es el nombre de la página. Ya lo tenías desde el capítulo 2, pero decía solo «Rocío Andrade». En este capítulo pasa a decir algo más útil:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;title&gt;Rocío Andrade · Ilustradora y diseñadora gráfica en Medellín&lt;/title&gt;</span>
+<span class="ln">&lt;meta name="description" content="Ilustro libros infantiles, carteles e identidades de marca. Mira mi experiencia, mis proyectos y escríbeme para tu próximo encargo."&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Un buen <code>title</code> es único en cada página, describe lo que hay en ella y es corto. Las otras dos páginas dicen «Proyectos · Rocío Andrade» y «Contacto · Rocío Andrade». Google lo usa casi siempre como enlace de título, pero no siempre: si el <code>title</code> falta, se repite en todas las páginas o no se parece al contenido, puede armar otro a partir del <code>h1</code>, del <code>og:title</code>, de los textos de los enlaces que llegan a la página o de otro texto destacado.</p><p>La <b><code>meta description</code></b> es un resumen de la página escrito para quien lee el resultado. Google aclara que el fragmento sale sobre todo del contenido de la página, y que usa la descripción cuando le parece que resume mejor lo que la persona buscó. Por eso conviene que sea una frase de verdad, distinta en cada página, y no una lista de palabras.</p><p>¿Cuánto mide cada uno? Google dice que no hay un límite de largo, ni para el <code>title</code> ni para la descripción, y que corta lo que no cabe <b>según el ancho de la pantalla</b>. Mide en píxeles, no en letras, y no publica la cifra: una «m» ocupa más que una «i», y el corte cambia entre un teléfono y un computador. Las cifras que circulan («60 caracteres», «155 caracteres») son estimaciones de terceros. La regla práctica es otra: pon lo importante al principio, para que se lea aunque se corte el final.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simulador del resultado de búsqueda: cambia el título y la descripción y mira qué se corta</h3></div><p class="hint">El resultado de la página de Rocío, dibujado como lo mostraría un buscador en un computador y en un teléfono. Cambia el <code>title</code> y la <code>meta description</code>, o elige uno de los ejemplos (el título del capítulo 10, uno demasiado largo, uno lleno de palabras repetidas). La lectura dice cuántos píxeles mide cada texto y si se corta. Simulado: el ancho del corte es una suposición del laboratorio, porque Google no lo publica.</p><style>
+[id="11-lab-1"] .p11a-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+[id="11-lab-1"] .p11a-campos{display:grid;gap:10px;min-width:0}
+[id="11-lab-1"] .p11a-campos label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="11-lab-1"] .p11a-campos input,[id="11-lab-1"] .p11a-campos textarea{font:500 .9rem var(--f-body);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="11-lab-1"] .p11a-campos textarea{min-height:76px;resize:vertical}
+[id="11-lab-1"] .p11a-marco{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:14px 16px;min-width:0;overflow:hidden}
+[id="11-lab-1"] .p11a-marco.p11a-movil{max-width:360px}
+[id="11-lab-1"] .p11a-rot{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 8px}
+[id="11-lab-1"] .p11a-sitio{display:flex;align-items:center;gap:10px;margin-bottom:6px;min-width:0}
+[id="11-lab-1"] .p11a-ico{flex:none;width:26px;height:26px;border-radius:50%;background:var(--warm-soft);color:var(--warm);display:grid;place-items:center;font:700 .8rem Arial,sans-serif}
+[id="11-lab-1"] .p11a-sitio b{display:block;font:500 14px/1.3 Arial,sans-serif;color:var(--ink)}
+[id="11-lab-1"] .p11a-sitio small{display:block;font:400 12px/1.3 Arial,sans-serif;color:var(--muted);overflow-wrap:anywhere}
+[id="11-lab-1"] .p11a-titulo{font:400 20px/1.3 Arial,sans-serif;color:var(--accent);margin:0 0 4px;overflow-wrap:anywhere}
+[id="11-lab-1"] .p11a-movil .p11a-titulo{font-size:18px}
+[id="11-lab-1"] .p11a-frag{font:400 14px/1.58 Arial,sans-serif;color:var(--ink);margin:0;overflow-wrap:anywhere}
+[id="11-lab-1"] .p11a-nota{font:500 .78rem var(--f-display);color:var(--warm);margin:8px 0 0}
+[id="11-lab-1"] .p11a-medidas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+[id="11-lab-1"] .p11a-medidas div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card)}
+[id="11-lab-1"] .p11a-medidas b{display:block;font:700 1.1rem var(--f-display)}
+[id="11-lab-1"] .p11a-medidas span{font:500 .74rem var(--f-body);color:var(--muted)}
+[id="11-lab-1"] .p11a-medidas .p11a-corta b{color:var(--warm)}
+[id="11-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">Simulado. El resultado imita el aspecto de un buscador, con la letra Arial a 20 px para el título en computador (18 px en teléfono) y a 14 px para el fragmento. Google no publica dónde corta: este laboratorio supone 600 px de ancho para el título en computador, dos líneas de 600 px para el fragmento en computador y, en teléfono, dos líneas de 330 px para el título y tres para el fragmento. Las cifras son del laboratorio, no de Google.</p>
+<div class="btns" id="p11a-ej" role="group" aria-label="Ejemplos">
+  <button type="button" data-v="cap11" aria-pressed="true">Rocío, capítulo 11</button>
+  <button type="button" data-v="cap10" aria-pressed="false">Rocío, capítulo 10</button>
+  <button type="button" data-v="largo" aria-pressed="false">Demasiado largo</button>
+  <button type="button" data-v="relleno" aria-pressed="false">Palabras repetidas</button>
+  <button type="button" data-v="vacio" aria-pressed="false">Sin title ni descripción</button>
+</div>
+<div class="p11a-grid" style="margin-top:12px">
+  <div class="p11a-campos">
+    <label for="p11a-t"><span>El <code>title</code></span><input id="p11a-t" type="text" autocomplete="off"></label>
+    <label for="p11a-d"><span>La <code>meta description</code></span><textarea id="p11a-d"></textarea></label>
+    <div class="btns" id="p11a-disp" role="group" aria-label="Dispositivo">
+      <button type="button" data-v="pc" aria-pressed="true">Computador</button>
+      <button type="button" data-v="movil" aria-pressed="false">Teléfono</button>
+    </div>
+  </div>
+  <div>
+    <div class="p11a-marco" id="p11a-marco">
+      <span class="p11a-rot">Resultado de búsqueda (simulado)</span>
+      <div class="p11a-sitio"><span class="p11a-ico" aria-hidden="true">R</span><span><b>Rocío Andrade</b><small>https://rocio-andrade-ejemplo.github.io</small></span></div>
+      <p class="p11a-titulo" id="p11a-vt"></p>
+      <p class="p11a-frag" id="p11a-vd"></p>
+      <p class="p11a-nota" id="p11a-nota"></p>
+    </div>
+    <div class="p11a-medidas" id="p11a-med"></div>
+  </div>
+</div>
+<div class="readout texto" id="p11a-out" aria-live="polite"></div></div></section>
+<section><h2><code>lang</code>, <code>alt</code> en las imágenes, direcciones legibles y la etiqueta <code>canonical</code></h2><div class="prose"><p>Cuatro detalles más del marcado ayudan, sin hacer milagros.</p><p><b><code>lang="es"</code></b> en la etiqueta <code>html</code> dice en qué idioma está la página. Lo usan los lectores de pantalla para elegir la voz y el navegador para ofrecer traducción. Google, en cambio, dice que no usa el atributo <code>lang</code> para saber el idioma: lo deduce del texto visible. Igual se pone, porque las personas sí lo necesitan.</p><p><b>El <code>alt</code> de las imágenes</b>, que en el capítulo 8 reescribiste para describir lo que importa, es también lo que un buscador lee de una imagen. Google lo usa, junto con el texto que la rodea, para entender qué muestra y para Google Imágenes. Un <code>alt</code> como «Portada de «Cuentos del río»: formas azules y verdes que sugieren agua y piedras» sirve a las dos cosas.</p><p><b>Direcciones legibles.</b> <code>proyectos.html</code> dice lo que es. <code>pagina2.html</code> o <code>p?id=7</code> no dicen nada. Google recomienda direcciones con palabras que tengan sentido para las personas, separadas con guiones.</p><p><b>La etiqueta <code>canonical</code>.</b> A veces una misma página se puede abrir por varias direcciones. La de Rocío, por ejemplo, responde en <code>https://rocio-andrade-ejemplo.github.io/</code> y en <code>https://rocio-andrade-ejemplo.github.io/index.html</code>. Para el buscador son dos páginas idénticas, y tiene que elegir una. La <b>URL canónica</b> (<i>canonical URL</i>) es la que tú le sugieres:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;link rel="canonical" href="https://rocio-andrade-ejemplo.github.io/"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Va con la dirección completa, con <code>https://</code> y el dominio: Google acepta rutas relativas, pero recomienda las absolutas. Y es una <b>sugerencia fuerte</b>, no una orden: Google la tiene muy en cuenta, pero puede elegir otra si las señales dicen lo contrario. Cada página de Rocío lleva la suya, apuntando a sí misma.</p></div></section>
+<section><h2><code>robots.txt</code>, <code>meta robots</code> y el mapa del sitio (<code>sitemap.xml</code>)</h2><div class="prose"><p>Tres piezas le hablan directamente al rastreador, y se confunden mucho.</p></div><figure class="fig fig-comparacion" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 350" style="min-width:760px" role="img" aria-label="Tres mensajes para el rastreador. Primera columna, robots.txt, en la raíz del sitio: dice por dónde puede pasar el rastreador; controla el rastreo, no el índice, y es público. Segunda columna, la meta robots con noindex, dentro de una página: dice no guardes esta página; Googlebot tiene que poder leerla para obedecerla; Rocío la usa en 404.html. Tercera columna, sitemap.xml: dice estas son mis páginas, una lista de direcciones completas con su fecha; Google ignora priority y changefreq; hasta 50.000 direcciones o 50 MB. Abajo, en naranja, el error común: bloquear una página en robots.txt para sacarla de Google; puede seguir apareciendo sin descripción, porque Google nunca leyó su noindex.">
+<rect x="10" y="10" width="280" height="236" rx="8" class="c-red"/>
+<text x="26" y="36" class="t t-b k-red">robots.txt</text>
+<text x="26" y="54" class="t t-s t-m">en la raíz: /robots.txt</text>
+<text x="26" y="84" class="t" style="font-style:italic">«Por dónde puedes pasar»</text>
+<rect x="26" y="98" width="248" height="62" rx="5" class="caja"/>
+<text x="36" y="118" class="t t-s t-mono">User-agent: *</text>
+<text x="36" y="134" class="t t-s t-mono">Allow: /</text>
+<text x="36" y="150" class="t t-s t-mono">Sitemap: https://…/sitemap.xml</text>
+<text x="26" y="186" class="t t-s">Controla el rastreo, no el índice.</text>
+<text x="26" y="204" class="t t-s">Es público: cualquiera lo lee.</text>
+<text x="26" y="228" class="t t-s t-m">Norma: RFC 9309 (2022)</text>
+<rect x="310" y="10" width="280" height="236" rx="8" class="c-tra"/>
+<text x="326" y="36" class="t t-b k-tra">meta robots</text>
+<text x="326" y="54" class="t t-s t-m">dentro de cada página</text>
+<text x="326" y="84" class="t" style="font-style:italic">«No guardes esta página»</text>
+<rect x="326" y="98" width="248" height="62" rx="5" class="caja"/>
+<text x="336" y="122" class="t t-s t-mono">&lt;meta name="robots"</text>
+<text x="336" y="140" class="t t-s t-mono">  content="noindex"&gt;</text>
+<text x="326" y="186" class="t t-s">Saca la página del índice.</text>
+<text x="326" y="204" class="t t-s">Googlebot tiene que poder leerla.</text>
+<text x="326" y="228" class="t t-s t-m">Rocío la usa en 404.html</text>
+<rect x="610" y="10" width="280" height="236" rx="8" class="c-enl"/>
+<text x="626" y="36" class="t t-b k-enl">sitemap.xml</text>
+<text x="626" y="54" class="t t-s t-m">la lista de tus páginas</text>
+<text x="626" y="84" class="t" style="font-style:italic">«Estas son mis páginas»</text>
+<rect x="626" y="98" width="248" height="62" rx="5" class="caja"/>
+<text x="636" y="118" class="t t-s t-mono">&lt;url&gt;&lt;loc&gt;https://…/&lt;/loc&gt;</text>
+<text x="636" y="134" class="t t-s t-mono">&lt;lastmod&gt;2026-12-01&lt;/lastmod&gt;</text>
+<text x="636" y="150" class="t t-s t-mono">&lt;/url&gt; … tres en total</text>
+<text x="626" y="186" class="t t-s">Direcciones completas y su fecha.</text>
+<text x="626" y="204" class="t t-s">Google ignora priority y changefreq.</text>
+<text x="626" y="228" class="t t-s t-m">Hasta 50.000 direcciones o 50 MB</text>
+<rect x="10" y="262" width="880" height="78" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="26" y="286" class="t t-s t-b" style="fill:var(--warm)">El error común: bloquear borrador.html en robots.txt para sacarla de Google.</text>
+<text x="26" y="306" class="t t-s">Si otras páginas la enlazan, puede aparecer igual, sin descripción. Y como Googlebot no entra,</text>
+<text x="26" y="324" class="t t-s">nunca lee su noindex. Para que no aparezca: dejarla rastrear y ponerle noindex.</text>
+</svg></div><figcaption><b>Tres mensajes para el rastreador.</b> Tres columnas. Primera, <code>robots.txt</code>, en la raíz del sitio: «por dónde puedes pasar»; controla el rastreo, no el índice. Segunda, <code>meta name="robots" content="noindex"</code>, dentro de una página: «no guardes esta página»; Googlebot tiene que poder leerla para obedecerla. Tercera, <code>sitemap.xml</code>: «estas son mis páginas», una lista de direcciones completas con su fecha. Abajo, en naranja, el error común: bloquear una página en <code>robots.txt</code> para sacarla de Google; puede seguir apareciendo sin descripción, porque Google nunca leyó su <code>noindex</code>.</figcaption></figure><div class="prose"><p><b><code>robots.txt</code></b> es un archivo de texto en la raíz del sitio que dice a los rastreadores qué direcciones pueden visitar. Sigue el <b>protocolo de exclusión de robots</b> (<i>Robots Exclusion Protocol</i>), que la IETF publicó como el <a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener">RFC 9309</a> en septiembre de 2022. El de Rocío deja pasar a todos y dice dónde está el mapa:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">User-agent: *</span>
+<span class="ln">Allow: /</span>
+<span class="ln"></span>
+<span class="ln">Sitemap: https://rocio-andrade-ejemplo.github.io/sitemap.xml</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Lo importante: <code>robots.txt</code> <b>sirve para manejar el rastreo, no para esconder una página</b>. Google lo dice así: no es un mecanismo para dejar una página fuera de Google. Una página bloqueada puede aparecer igual en los resultados, sin descripción, si otras páginas enlazan a ella. Y como es un archivo público, cualquiera puede leerlo: nunca pongas ahí la lista de lo que quieres ocultar.</p><p>Para que una página <b>no aparezca</b>, se usa la <b><code>meta robots</code></b> dentro de esa página:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;meta name="robots" content="noindex"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La de Rocío está en <code>404.html</code>: la página de error no tiene por qué salir en un buscador. Si no pones nada, el valor por omisión es <code>index, follow</code> (guarda la página y sigue sus enlaces). Ojo con la combinación: si bloqueas en <code>robots.txt</code> una página que tiene <code>noindex</code>, Googlebot no la lee y nunca ve la orden.</p><p>El <b>mapa del sitio</b> (<i>sitemap</i>) es una lista de las páginas que quieres que el buscador conozca, en un formato XML que define sitemaps.org:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;url&gt;&lt;loc&gt;https://rocio-andrade-ejemplo.github.io/proyectos.html&lt;/loc&gt;&lt;lastmod&gt;2026-12-01&lt;/lastmod&gt;&lt;/url&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cada dirección va completa. <code>lastmod</code> es la fecha del último cambio importante, y Google la usa solo si es exacta de forma constante. Otros dos campos que verás en tutoriales, <code>priority</code> y <code>changefreq</code>, Google los ignora. Un mapa admite hasta 50.000 direcciones o 50 MB. Para un sitio de tres páginas bien enlazadas no es imprescindible, porque Googlebot las encuentra siguiendo los enlaces, pero cuesta poco y ayuda cuando el sitio crece.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lighthouse, categoría SEO: rompe una etiqueta, audita y corrige</h3></div><p>Vas a auditar la página de Rocío con <b>Lighthouse</b>, que viene dentro de las herramientas del desarrollador de Chrome y Edge, con solo la categoría SEO. Lo mejor es hacerlo sobre tu sitio ya publicado del capítulo 10. Si todavía no lo publicaste, sirve la carpeta en tu computador, porque Lighthouse necesita una dirección <code>http://</code> para leer <code>robots.txt</code>. En una terminal, dentro de la carpeta <code>pagina-personal</code> que descargaste en el capítulo 2:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd cap11_buscadores_y_redes</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m http.server 8000</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd cap11_buscadores_y_redes</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m http.server 8000</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Abre tu dirección publicada, o <code>http://localhost:8000/</code>. Abre las herramientas con F12 (en macOS, Cmd+Option+I) y elige la pestaña <b>Lighthouse</b> (si no la ves, búscala en el botón <code>»</code>).</span></li><li><span>Deja marcada solo la categoría <b>SEO</b>, elige el modo de computador (<i>Desktop</i>) y pulsa el botón de analizar la carga de la página (<i>Analyze page load</i>).</span></li><li><span>Lee la lista de auditorías aprobadas y la sección de comprobaciones manuales.</span></li><li><span>En tu editor, borra la línea de la <code>meta name="description"</code> de <code>index.html</code>, guarda y vuelve a analizar.</span></li><li><span>Devuelve la línea, guarda y analiza una última vez. Al terminar, detén el servidor con Ctrl+C.</span></li></ol><p><b>Qué observar:</b> Lighthouse revisa diez cosas automáticas: que la página no esté bloqueada para indexar, que tenga <code>title</code> y <code>meta description</code>, que responda con un código HTTP válido, que los enlaces se puedan rastrear y tengan texto descriptivo, que <code>robots.txt</code> sea válido, que las imágenes tengan <code>alt</code> y que <code>hreflang</code> y <code>canonical</code> sean válidos. Sin la descripción aparece en rojo «El documento no tiene una metadescripción» y la nota baja; al devolverla, vuelve. Fíjate en lo que <b>no</b> mide: si la descripción es buena, si el contenido es útil o si alguien busca lo que escribiste. La auditoría de datos estructurados es manual y no suma puntos. Una nota de 100 en SEO dice que no hay errores de marcado, no que vayas a aparecer primero.</p></div></section>
+<section><h2>Datos estructurados con JSON-LD y schema.org: persona, artículo y preguntas frecuentes</h2><div class="prose"><p>Para una persona, «Rocío Andrade, ilustradora en Medellín» es claro. Para un programa es solo texto: ¿Rocío es una persona, una empresa o una calle? Los <b>datos estructurados</b> (<i>structured data</i>) lo dicen sin ambigüedad, con un bloque en el <code>head</code> que usa un vocabulario fijo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como la ficha de una biblioteca. El libro tiene su portada, con letras grandes y bonitas, pero el bibliotecario llena además una ficha con casillas fijas: título, autor, año, tema. Nadie la lee por gusto, pero gracias a ella el libro se encuentra.</p></div><div class="prose"><p>El vocabulario es <b>schema.org</b>, que fundaron Google, Microsoft, Yahoo y Yandex y que hoy mantiene una comunidad abierta. Define tipos (<code>Person</code>, <code>Article</code>, <code>Event</code>, <code>Product</code>…) y las propiedades de cada uno (<code>name</code>, <code>jobTitle</code>, <code>address</code>…). El formato que Google recomienda para escribirlo es <b>JSON-LD</b> (<i>JavaScript Object Notation for Linked Data</i>, notación de objetos de JavaScript para datos enlazados): un bloque <code>script</code> que el navegador no ejecuta ni muestra, porque su <code>type</code> no es JavaScript. No necesitas saber programar para escribirlo: son pares de «nombre de la casilla» y «valor», entre comillas y separados por comas.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;script type="application/ld+json"&gt;</span>
+<span class="ln">{</span>
+<span class="ln">  "@context": "https://schema.org",</span>
+<span class="ln">  "@type": "Person",</span>
+<span class="ln">  "name": "Rocío Andrade",</span>
+<span class="ln">  "jobTitle": "Ilustradora y diseñadora gráfica",</span>
+<span class="ln">  "url": "https://rocio-andrade-ejemplo.github.io/",</span>
+<span class="ln">  "address": { "@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO" }</span>
+<span class="ln">}</span>
+<span class="ln">&lt;/script&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La página de Rocío tiene dos bloques: este <code>Person</code> (con su retrato y sus temas) y un <code>WebSite</code> con el nombre del sitio. Google dice que el <code>WebSite</code> de la página de inicio es la fuente más importante para elegir el <b>nombre del sitio</b> que muestra arriba del título; también mira <code>og:site_name</code>, el <code>title</code> y los encabezados.</p></div><figure class="fig fig-esquema" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 390" style="min-width:780px" role="img" aria-label="De la ficha al resultado. A la izquierda, el bloque JSON-LD de Rocío con el contexto schema.org, el tipo Person, el nombre Rocío Andrade, el oficio, la dirección del sitio y la ciudad Medellín. En medio, la ficha que entiende el programa: un recuadro Persona con cuatro casillas llenas: nombre, oficio, sitio y ciudad. A la derecha, cuatro tipos de schema.org con lo que hace Google con cada uno en diciembre de 2026: Person le ayuda a entender quién es, sin resultado enriquecido propio; WebSite le da el nombre del sitio; Article sigue en la galería de resultados enriquecidos; FAQPage sigue en schema.org, pero Google dejó de mostrarlo el 7 de mayo de 2026. Abajo: los datos estructurados hacen posible un resultado enriquecido; no lo garantizan.">
+<defs>
+<marker id="f11d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="10" y="22" class="t t-xs t-m">1 · EL BLOQUE EN EL HEAD</text>
+<rect x="10" y="32" width="300" height="250" rx="8" class="caja"/>
+<text x="22" y="56" class="t t-s t-mono t-m">&lt;script type="application/ld+json"&gt;</text>
+<text x="22" y="78" class="t t-s t-mono">{</text>
+<text x="22" y="98" class="t t-s t-mono"> "@context": "https://schema.org",</text>
+<text x="22" y="118" class="t t-s t-mono k-enl"> "@type": "Person",</text>
+<text x="22" y="138" class="t t-s t-mono"> "name": "Rocío Andrade",</text>
+<text x="22" y="158" class="t t-s t-mono"> "jobTitle": "Ilustradora y</text>
+<text x="22" y="176" class="t t-s t-mono">   diseñadora gráfica",</text>
+<text x="22" y="196" class="t t-s t-mono"> "url": "https://rocio-andrade-</text>
+<text x="22" y="214" class="t t-s t-mono">   ejemplo.github.io/",</text>
+<text x="22" y="234" class="t t-s t-mono"> "address": { … "Medellín" … }</text>
+<text x="22" y="254" class="t t-s t-mono">}</text>
+<text x="22" y="272" class="t t-s t-mono t-m">&lt;/script&gt;</text>
+<path d="M312 157H340" class="ln" marker-end="url(#f11d4-m)"/>
+<text x="452" y="22" class="t t-xs t-m" text-anchor="middle">2 · LA FICHA QUE ENTIENDE</text>
+<rect x="344" y="32" width="216" height="250" rx="8" class="c-enl"/>
+<text x="360" y="58" class="t t-b k-enl">Persona</text>
+<text x="360" y="88" class="t t-s t-m">nombre</text>
+<text x="360" y="106" class="t t-s t-b">Rocío Andrade</text>
+<text x="360" y="136" class="t t-s t-m">oficio</text>
+<text x="360" y="154" class="t t-s t-b">Ilustradora y diseñadora</text>
+<text x="360" y="184" class="t t-s t-m">sitio</text>
+<text x="360" y="202" class="t t-s t-b">rocio-andrade-ejemplo.github.io</text>
+<text x="360" y="232" class="t t-s t-m">ciudad</text>
+<text x="360" y="250" class="t t-s t-b">Medellín, CO</text>
+<text x="742" y="22" class="t t-xs t-m" text-anchor="middle">3 · QUÉ HACE GOOGLE CON CADA TIPO (DIC. 2026)</text>
+<rect x="584" y="32" width="326" height="56" rx="8" class="caja"/>
+<text x="598" y="54" class="t t-s t-b t-mono">Person</text>
+<text x="598" y="74" class="t t-s">entiende quién es; sin resultado propio</text>
+<rect x="584" y="96" width="326" height="56" rx="8" class="caja"/>
+<text x="598" y="118" class="t t-s t-b t-mono">WebSite</text>
+<text x="598" y="138" class="t t-s">el nombre del sitio, arriba del título</text>
+<rect x="584" y="160" width="326" height="56" rx="8" class="c-enl"/>
+<text x="598" y="182" class="t t-s t-b t-mono k-enl">Article</text>
+<text x="598" y="202" class="t t-s">sigue en la galería de resultados</text>
+<rect x="584" y="224" width="326" height="58" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="598" y="246" class="t t-s t-b t-mono" style="fill:var(--warm)">FAQPage</text>
+<text x="598" y="266" class="t t-s">Google dejó de mostrarlo el 7-5-2026</text>
+<rect x="10" y="304" width="900" height="74" rx="8" class="caja"/>
+<text x="26" y="330" class="t t-s t-b">Los datos estructurados hacen posible un resultado enriquecido; no lo garantizan.</text>
+<text x="26" y="350" class="t t-s">Lo que dice el JSON-LD tiene que estar también en la página visible. La lista de tipos</text>
+<text x="26" y="368" class="t t-s">que Google usa cambia: la vigente está en su galería de datos estructurados.</text>
+</svg></div><figcaption><b>De la ficha al resultado.</b> A la izquierda, el bloque JSON-LD de Rocío con <code>@type</code>, <code>name</code>, <code>jobTitle</code>, <code>url</code> y <code>address</code>. En medio, la ficha que entiende el programa: un recuadro «Persona» con cuatro casillas llenas. A la derecha, cuatro tipos de schema.org con lo que hace Google con cada uno en diciembre de 2026: <code>Person</code> le ayuda a entender quién es, sin un resultado enriquecido propio; <code>WebSite</code> le da el nombre del sitio; <code>Article</code> sigue en la galería de resultados enriquecidos; <code>FAQPage</code> sigue en schema.org, pero Google dejó de mostrarlo el 7 de mayo de 2026. Abajo: «los datos estructurados hacen posible un resultado enriquecido; no lo garantizan».</figcaption></figure><div class="prose"><p>Con algunos tipos, Google puede mostrar un <b>resultado enriquecido</b> (<i>rich result</i>): estrellas de una reseña, el horario de un evento, la foto y el tiempo de una receta. La lista vigente está en la galería de datos estructurados de Google, y cambia. Vale la pena mirar los tres tipos que nombra el temario:</p><ul><li><b>Persona (<code>Person</code>).</b> No tiene un resultado enriquecido propio en la galería. Sirve para que Google entienda quién es la persona de la página. Google sí tiene uno para páginas de perfil (<code>ProfilePage</code>), pensado para perfiles en foros y redes, páginas de autor y páginas «acerca de mí» de un blog.</li><li><b>Artículo (<code>Article</code>, <code>NewsArticle</code> o <code>BlogPosting</code>).</b> Sigue en la galería. No tiene propiedades obligatorias; Google recomienda <code>headline</code>, <code>image</code>, <code>datePublished</code>, <code>dateModified</code> y <code>author</code>. Si Rocío escribiera en un blog cómo hizo «Cuentos del río», ese sería su tipo.</li><li><b>Preguntas frecuentes (<code>FAQPage</code>).</b> Es el mejor ejemplo de que las reglas cambian. En septiembre de 2023 Google empezó a mostrarlo solo para sitios de gobierno y de salud conocidos. Desde el 7 de mayo de 2026 dejó de mostrarlo para todos los sitios, y en junio quitó su informe de Search Console y su soporte en la prueba de resultados enriquecidos. Google dice que sigue leyendo el marcado para entender la página, y schema.org sigue definiendo el tipo, pero ya no cambia cómo se ve tu resultado.</li></ul><p>Dos reglas valen para todos: lo que dice el JSON-LD tiene que estar también en la página visible, y tener datos válidos no garantiza nada, porque Google decide si muestra un resultado enriquecido.</p></div><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Generador de JSON-LD: llena los datos de la página personal y mira el bloque que resulta</h3></div><p class="hint">Elige el tipo (persona, artículo o preguntas frecuentes) y llena las casillas, que empiezan con los datos de Rocío. El bloque JSON-LD se escribe solo, listo para pegar en el <code>head</code>, y la lectura dice si el JSON es válido, qué casillas faltan y qué hace Google con ese tipo hoy.</p><style>
+[id="11-lab-3"] .p11c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="11-lab-3"] .p11c-campos{display:grid;gap:8px;min-width:0}
+[id="11-lab-3"] .p11c-campos label{display:grid;gap:3px;font:600 .8rem var(--f-display);color:var(--muted)}
+[id="11-lab-3"] .p11c-campos label code{font-size:.75rem}
+[id="11-lab-3"] .p11c-campos input,[id="11-lab-3"] .p11c-campos textarea{font:500 .88rem var(--f-body);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="11-lab-3"] .p11c-campos textarea{min-height:48px;resize:vertical}
+[id="11-lab-3"] .p11c-casilla{display:flex;align-items:center;gap:8px;font:600 .85rem var(--f-display);color:var(--ink);margin-top:4px}
+[id="11-lab-3"] pre.p11c-cod{margin:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);overflow-x:auto;font:500 .74rem/1.5 var(--f-mono);white-space:pre;max-height:420px}
+[id="11-lab-3"] pre.p11c-cod.p11c-mal{border-color:var(--warm)}
+[id="11-lab-3"] .p11c-rot{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="11-lab-3"] .p11c-estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+[id="11-lab-3"] .p11c-estado div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card)}
+[id="11-lab-3"] .p11c-estado b{display:block;font:700 .95rem var(--f-display)}
+[id="11-lab-3"] .p11c-estado span{font:500 .76rem var(--f-body);color:var(--muted)}
+[id="11-lab-3"] .p11c-ok b{color:var(--good)}
+[id="11-lab-3"] .p11c-no b{color:var(--warm)}
+[id="11-lab-3"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">Las casillas empiezan con los datos de la página de Rocío. El artículo y las preguntas frecuentes son ejemplos: Rocío no tiene blog ni página de preguntas. Lo que dice el laboratorio sobre Google es lo que publica su documentación en diciembre de 2026.</p>
+<div class="btns" id="p11c-tipo" role="group" aria-label="Tipo de schema.org">
+  <button type="button" data-v="Person" aria-pressed="true">Persona (Person)</button>
+  <button type="button" data-v="Article" aria-pressed="false">Artículo (Article)</button>
+  <button type="button" data-v="FAQPage" aria-pressed="false">Preguntas frecuentes (FAQPage)</button>
+</div>
+<div class="p11c-grid" style="margin-top:12px">
+  <div>
+    <div class="p11c-campos" id="p11c-campos"></div>
+    <label class="p11c-casilla"><input type="checkbox" id="p11c-coma"> Simular un error: borrar una coma</label>
+  </div>
+  <div style="min-width:0">
+    <span class="p11c-rot">El bloque para pegar en el head</span>
+    <pre class="p11c-cod" id="p11c-cod" tabindex="0" aria-label="Bloque JSON-LD"></pre>
+    <div class="p11c-estado" id="p11c-estado"></div>
+  </div>
+</div>
+<div class="readout texto" id="p11c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Los datos estructurados de Rocío en la prueba de Google y en el validador de schema.org</h3></div><p>Vas a probar el JSON-LD de la página sin publicarla, pegando el código. Usarás dos herramientas gratuitas: la <b>prueba de resultados enriquecidos</b> de Google, que dice qué resultados enriquecidos de Google podría tener la página, y el <b>validador de schema.org</b>, que revisa cualquier tipo de schema.org.</p><ol class="steps"><li><span>Abre <code>cap11_buscadores_y_redes/index.html</code> en tu editor, selecciona todo el texto y cópialo.</span></li><li><span>Entra a <code>https://search.google.com/test/rich-results</code>, elige la pestaña <b>Código</b>, pega y pulsa <b>Probar código</b>.</span></li><li><span>Entra a <code>https://validator.schema.org/</code>, elige <b>Fragmento de código</b> (o cierra el cuadro y pega en el editor de la izquierda) y pulsa el botón de ejecutar.</span></li><li><span>En el editor, cambia <code>"@type": "Person"</code> por <code>"@type": "Persona"</code>, copia otra vez la página y repite el paso 3. Después, devuelve el cambio.</span></li></ol><p><b>Qué observar:</b> el validador de schema.org encuentra dos elementos, <code>Person</code> y <code>WebSite</code>, con 0 errores y 0 advertencias, y muestra cada casilla con su valor (al probarlo para este capítulo, sin cuenta ni registro). Con <code>Persona</code>, marca 1 error en esa línea, porque el tipo no existe en schema.org: el vocabulario es en inglés. La prueba de Google solo informa los tipos de su galería, y <code>Person</code> y <code>WebSite</code> no producen un resultado enriquecido, así que no esperes ver uno. Google documenta que la prueba acepta código pegado, pero al probarla para este capítulo, sin una sesión de Google iniciada, respondió «Se ha producido un error. Inicia sesión e inténtalo de nuevo». Si te pasa, inicia sesión con una cuenta de Google o quédate con el validador de schema.org, que no la pide.</p></div></section>
+<section><h2>Open Graph (<code>og:title</code>, <code>og:description</code>, <code>og:image</code>) y las tarjetas de X: la vista previa en redes y chats</h2><div class="prose"><p>Cuando pegas un enlace en WhatsApp, Facebook, LinkedIn o X, la aplicación muestra una <b>vista previa</b> (<i>link preview</i>): una tarjeta con una imagen, un título y a veces una frase. La aplicación descargó tu página, leyó unas etiquetas del <code>head</code> y armó la tarjeta con ellas.</p></div><figure class="fig fig-flujo" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 520" style="min-width:760px" role="img" aria-label="De dónde sale cada parte de la tarjeta al compartir. Arriba, una secuencia con tres participantes: la persona que pega el enlace en un chat, el servidor de la aplicación y el sitio de Rocío. Uno: la persona pega la dirección de Rocío. Dos: la aplicación pide la página y lee el head. Tres: pide la imagen compartir.jpg que dice og:image. Cuatro: dibuja la tarjeta, se la muestra a la persona y la guarda en su caché. Abajo, la tarjeta armada y, a la derecha, las etiquetas del head con flechas a cada parte: og:image a la imagen, og:title al título, og:description a la frase y og:url al dominio que aparece debajo. Nota en naranja: la aplicación guarda la tarjeta; si cambias las etiquetas, puede seguir mostrando la vieja.">
+<defs>
+<marker id="f11d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker>
+<marker id="f11d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="40" y="12" width="180" height="44" rx="8" class="c-apl"/>
+<text x="130" y="31" class="t t-b k-apl" text-anchor="middle">Persona en un chat</text>
+<text x="130" y="47" class="t t-s t-m" text-anchor="middle">pega el enlace</text>
+<rect x="360" y="12" width="180" height="44" rx="8" class="d-sis"/>
+<text x="450" y="31" class="t t-b k-sis" text-anchor="middle">Servidor de la app</text>
+<text x="450" y="47" class="t t-s t-m" text-anchor="middle">el lector de tarjetas</text>
+<rect x="680" y="12" width="180" height="44" rx="8" class="d-casa"/>
+<text x="770" y="31" class="t t-b k-casa" text-anchor="middle">Sitio de Rocío</text>
+<text x="770" y="47" class="t t-s t-m" text-anchor="middle">github.io</text>
+<path d="M130 56V236M450 56V236M770 56V236" class="vida"/>
+<path d="M132 88H446" class="ln s-apl" marker-end="url(#f11d5-a)"/>
+<text x="290" y="82" class="t t-s" text-anchor="middle">① https://rocio-andrade-ejemplo.github.io/</text>
+<path d="M452 120H766" class="ln s-apl" marker-end="url(#f11d5-a)"/>
+<text x="610" y="114" class="t t-s" text-anchor="middle">② pide la página y lee el head</text>
+<path d="M452 156H766" class="ln s-apl" marker-end="url(#f11d5-a)"/>
+<text x="610" y="150" class="t t-s" text-anchor="middle">③ pide la og:image (compartir.jpg)</text>
+<path d="M448 196H134" class="ln ln-d s-apl" marker-end="url(#f11d5-a)"/>
+<text x="290" y="190" class="t t-s" text-anchor="middle">④ la tarjeta armada</text>
+<rect x="400" y="206" width="100" height="24" rx="5" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="450" y="222" class="t t-s" text-anchor="middle" style="fill:var(--warm)">caché</text>
+<text x="40" y="262" class="t t-xs t-m">LA TARJETA (SIMULADA)</text>
+<rect x="40" y="272" width="380" height="236" rx="10" class="caja"/>
+<rect x="52" y="284" width="356" height="130" rx="6" class="c-apl"/>
+<circle cx="120" cy="349" r="44" class="caja"/>
+<text x="120" y="353" class="t t-s t-m" text-anchor="middle">retrato</text>
+<text x="180" y="342" class="t t-b">Rocío Andrade</text>
+<text x="180" y="360" class="t t-s">Ilustradora y diseñadora gráfica</text>
+<text x="388" y="404" class="t t-s t-m" text-anchor="end">1200 × 630</text>
+<text x="56" y="436" class="t t-s t-b">Rocío Andrade · Ilustradora y diseñadora gráfica</text>
+<text x="56" y="456" class="t t-s">Libros infantiles, carteles e identidades de marca.</text>
+<text x="56" y="476" class="t t-s">Mira mis proyectos.</text>
+<text x="56" y="497" class="t t-s t-m">rocio-andrade-ejemplo.github.io</text>
+<text x="500" y="262" class="t t-xs t-m">LAS ETIQUETAS DEL HEAD</text>
+<rect x="500" y="272" width="390" height="40" rx="6" class="caja"/>
+<text x="512" y="296" class="t t-s t-mono">og:image → …/img/compartir.jpg</text>
+<rect x="500" y="320" width="390" height="40" rx="6" class="caja"/>
+<text x="512" y="344" class="t t-s t-mono">og:title → «Rocío Andrade · Ilustr…»</text>
+<rect x="500" y="368" width="390" height="40" rx="6" class="caja"/>
+<text x="512" y="392" class="t t-s t-mono">og:description → «Libros infantiles…»</text>
+<rect x="500" y="416" width="390" height="40" rx="6" class="caja"/>
+<text x="512" y="440" class="t t-s t-mono">og:url → https://rocio-andrade-…/</text>
+<path d="M498 292C460 292 450 320 412 330" class="ln" marker-end="url(#f11d5-m)"/>
+<path d="M498 340C470 340 470 432 404 432" class="ln" marker-end="url(#f11d5-m)"/>
+<path d="M498 388C470 388 470 452 404 452" class="ln" marker-end="url(#f11d5-m)"/>
+<path d="M498 436C470 436 470 493 290 493" class="ln" marker-end="url(#f11d5-m)"/>
+<text x="500" y="480" class="t t-s" style="fill:var(--warm)">La app guarda la tarjeta: si cambias las</text>
+<text x="500" y="498" class="t t-s" style="fill:var(--warm)">etiquetas, puede seguir mostrando la vieja.</text>
+</svg></div><figcaption><b>De dónde sale cada parte de la tarjeta al compartir.</b> Arriba, una secuencia con tres participantes: la persona que pega el enlace en un chat, el servidor de la aplicación y el sitio de Rocío. ① La persona pega <code>https://rocio-andrade-ejemplo.github.io/</code>. ② La aplicación pide la página y lee el <code>head</code>. ③ Pide <code>og:image</code>, la imagen <code>compartir.jpg</code>. ④ Dibuja la tarjeta y la guarda en su caché. Abajo, la tarjeta armada con flechas desde cada etiqueta: <code>og:image</code> a la imagen, <code>og:title</code> al título, <code>og:description</code> a la frase y <code>og:url</code> al dominio que aparece debajo. Al lado, en naranja: «la aplicación guarda la tarjeta; si cambias las etiquetas, puede seguir mostrando la vieja».</figcaption></figure><div class="prose"><p>Esas etiquetas siguen el <b>protocolo Open Graph</b> (<i>Open Graph protocol</i>), que nació en Facebook y hoy leen casi todas las redes y aplicaciones de mensajería. Según ogp.me, cuatro son obligatorias: <code>og:title</code>, <code>og:type</code>, <code>og:image</code> y <code>og:url</code>. Otras son opcionales y recomendadas, como <code>og:description</code>, <code>og:site_name</code> y <code>og:locale</code>. Las de Rocío:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;meta property="og:type" content="profile"&gt;</span>
+<span class="ln">&lt;meta property="og:title" content="Rocío Andrade · Ilustradora y diseñadora gráfica"&gt;</span>
+<span class="ln">&lt;meta property="og:description" content="Libros infantiles, carteles e identidades de marca. Mira mis proyectos."&gt;</span>
+<span class="ln">&lt;meta property="og:image" content="https://rocio-andrade-ejemplo.github.io/img/compartir.jpg"&gt;</span>
+<span class="ln">&lt;meta property="og:image:alt" content="Retrato ilustrado de Rocío Andrade junto a su nombre"&gt;</span>
+<span class="ln">&lt;meta property="og:url" content="https://rocio-andrade-ejemplo.github.io/"&gt;</span>
+<span class="ln">&lt;meta name="twitter:card" content="summary_large_image"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Tres detalles: las etiquetas Open Graph usan <code>property</code>, no <code>name</code>; la imagen y la dirección van completas, porque la aplicación lee la página desde fuera; y <code>og:type</code> es <code>profile</code>, el tipo que ogp.me define para una persona (para una página cualquiera se usa <code>website</code>, como en Proyectos).</p><p><b>X</b> (antes Twitter) tiene sus propias etiquetas, las <b>tarjetas</b> (<i>cards</i>), que empiezan con <code>twitter:</code>. Su documentación explicaba que, si falta una etiqueta <code>twitter:</code>, X usa la de Open Graph equivalente: <code>og:title</code> para el título, <code>og:description</code> para la frase, <code>og:image</code> para la imagen. Por eso Rocío solo agrega una: <code>twitter:card</code> con <code>summary_large_image</code>, que pide la tarjeta con la imagen grande. Sin ella, X puede mostrar la tarjeta chica (<code>summary</code>), con una miniatura cuadrada al lado. Esa documentación ya no está en la dirección de siempre, <code>developer.x.com</code>, que ahora lleva a la portada general; los datos de este capítulo salen de la copia de enero de 2025 que guarda el Internet Archive. X también cambió varias veces cómo dibuja las tarjetas: en octubre de 2023 quitó el titular y dejó solo la imagen con el dominio encima, y desde entonces ha probado otras versiones, con el título en letra pequeña sobre la imagen.</p><p>Dos herramientas oficiales muestran cómo ve tu página cada red: el <b>Depurador de contenido compartido</b> (<i>Sharing Debugger</i>) de Meta y el <b>Post Inspector</b> de LinkedIn. Las dos piden iniciar sesión. Sirven además para pedirle a la red que vuelva a leer la página, porque las tarjetas se guardan: si cambias la imagen, la red puede seguir mostrando la vieja durante días. Meta aclara que guarda las imágenes por su dirección, así que para cambiarla de verdad conviene subirla con otro nombre.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Vista previa al compartir: edita las etiquetas Open Graph y mira la tarjeta en un chat, en Facebook, en LinkedIn y en X</h3></div><p class="hint">Cambia el título, la descripción y la imagen de la tarjeta, o quita la etiqueta <code>twitter:card</code>, y mira cómo quedaría el enlace de Rocío en cuatro lugares. La lectura explica de qué etiqueta salió cada parte y qué pasa cuando falta una. Simulado: cada aplicación dibuja a su manera y cambia su diseño sin avisar.</p><style>
+[id="11-lab-2"] .p11b-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="11-lab-2"] .p11b-campos{display:grid;gap:10px;min-width:0}
+[id="11-lab-2"] .p11b-campos label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="11-lab-2"] .p11b-campos input[type=text],[id="11-lab-2"] .p11b-campos textarea{font:500 .9rem var(--f-body);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="11-lab-2"] .p11b-campos textarea{min-height:60px;resize:vertical}
+[id="11-lab-2"] .p11b-casilla{display:flex!important;align-items:center;gap:8px;font:600 .85rem var(--f-display)!important;color:var(--ink)!important}
+[id="11-lab-2"] pre.p11b-cod{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow-x:auto;font:500 .72rem/1.5 var(--f-mono);white-space:pre}
+[id="11-lab-2"] .p11b-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+[id="11-lab-2"] .p11b-lugar{min-width:0}
+[id="11-lab-2"] .p11b-rot{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="11-lab-2"] .p11b-t{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+[id="11-lab-2"] .p11b-img{display:block;width:100%;object-fit:cover;background:var(--grid)}
+[id="11-lab-2"] .p11b-191{aspect-ratio:1.91/1}
+[id="11-lab-2"] .p11b-21{aspect-ratio:2/1}
+[id="11-lab-2"] .p11b-txt{padding:8px 10px;display:grid;gap:3px}
+[id="11-lab-2"] .p11b-dom{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;overflow-wrap:anywhere}
+[id="11-lab-2"] .p11b-dom.p11b-min{text-transform:none;letter-spacing:0}
+[id="11-lab-2"] .p11b-tit{font-size:14px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+[id="11-lab-2"] .p11b-des{font-size:12.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+[id="11-lab-2"] .p11b-chat{background:var(--good-soft);border-radius:10px;padding:6px;max-width:300px}
+[id="11-lab-2"] .p11b-chat .p11b-t{border:0}
+[id="11-lab-2"] .p11b-fila{display:grid;grid-template-columns:76px 1fr;align-items:stretch}
+[id="11-lab-2"] .p11b-fila .p11b-img{height:100%;min-height:76px;aspect-ratio:auto}
+[id="11-lab-2"] .p11b-enlace{font-size:12px;color:var(--accent);padding:4px 6px 2px;overflow-wrap:anywhere}
+[id="11-lab-2"] .p11b-x{position:relative}
+[id="11-lab-2"] .p11b-xt{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[id="11-lab-2"] .p11b-xd{font-size:12px;color:var(--muted);padding:4px 2px 0;overflow-wrap:anywhere}
+[id="11-lab-2"] .p11b-sin{display:grid;place-items:center;color:var(--muted);font:500 12px Arial,sans-serif;text-align:center;padding:6px}
+[id="11-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">Simulado. Las cuatro tarjetas imitan cómo arman la vista previa un chat (como WhatsApp), Facebook, LinkedIn y X, pero cada aplicación dibuja a su manera y cambia su diseño sin avisar. Las imágenes son <code>compartir.jpg</code> (1200 × 630) y <code>rocio.jpg</code> (800 × 800) de la carpeta <code>cap11_buscadores_y_redes/</code>, reducidas.</p>
+<div class="p11b-grid">
+  <div class="p11b-campos">
+    <label for="p11b-tit"><code>og:title</code><input id="p11b-tit" type="text" autocomplete="off"></label>
+    <label for="p11b-des"><code>og:description</code><textarea id="p11b-des"></textarea></label>
+    <label for="p11b-img"><code>og:image</code>
+      <select id="p11b-img">
+        <option value="compartir">compartir.jpg, 1200 × 630 (hecha para compartir)</option>
+        <option value="retrato">rocio.jpg, 800 × 800 (el retrato cuadrado)</option>
+        <option value="ninguna">sin og:image</option>
+      </select></label>
+    <label class="p11b-casilla"><input type="checkbox" id="p11b-tw" checked> <span><code>twitter:card</code> = <code>summary_large_image</code></span></label>
+    <div class="btns"><button type="button" id="p11b-reset">Volver a las etiquetas de Rocío</button></div>
+  </div>
+  <div style="min-width:0">
+    <span class="p11b-rot">Lo que va en el head</span>
+    <pre class="p11b-cod" id="p11b-cod" tabindex="0" aria-label="Etiquetas del head"></pre>
+  </div>
+</div>
+<div class="p11b-tarjetas" id="p11b-tarjetas"></div>
+<div class="readout texto" id="p11b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>El <code>head</code> de un sitio de noticias: título, descripción, Open Graph y JSON-LD</h3></div><p>Vas a mirar, sin cambiar nada, cómo etiqueta su página un sitio grande. Elige la portada o una nota de un sitio de noticias que leas, por ejemplo <code>https://www.bbc.com/mundo</code>.</p><ol class="steps"><li><span>Abre una nota (no la portada) y abre las herramientas con F12 (en macOS, Cmd+Option+I). En el panel <b>Elementos</b> (<i>Elements</i>), despliega el <code>head</code> con el triángulo.</span></li><li><span>Pulsa Ctrl+F (en macOS, Cmd+F) dentro del panel y busca, uno por uno: <code>&lt;title</code>, <code>name="description"</code>, <code>rel="canonical"</code>, <code>og:image</code> y <code>ld+json</code>. Cada búsqueda resalta la línea.</span></li><li><span>Haz clic en el triángulo del <code>script</code> con <code>ld+json</code> para leer su contenido. Busca su <code>@type</code>.</span></li><li><span>Copia la dirección de la nota y pégala en un chat contigo mismo (en WhatsApp, por ejemplo, el chat con tu propio número). Compara la tarjeta con lo que encontraste.</span></li><li><span>Abre <code>https://www.bbc.com/robots.txt</code> en otra pestaña y busca las líneas <code>Sitemap:</code>.</span></li></ol><p><b>Qué observar:</b> el <code>title</code> de la nota casi nunca es igual a su <code>og:title</code>: uno está escrito para el resultado de búsqueda y el otro para la tarjeta. El JSON-LD suele ser de tipo <code>NewsArticle</code> o <code>Article</code>, con <code>headline</code>, <code>datePublished</code>, <code>author</code> e <code>image</code>, las propiedades que recomienda Google. La tarjeta del chat usa la <code>og:image</code> y el <code>og:title</code>. El <code>robots.txt</code> de un sitio grande es largo: bloquea zonas internas para los rastreadores y apunta a varios mapas del sitio. Cada sitio etiqueta distinto, y lo que encuentres puede cambiar de un día a otro.</p></div></section>
+<section><h2>La imagen para compartir: tamaño, proporción y peso</h2><div class="prose"><p>La imagen es lo que más se ve de la tarjeta, y cada red la recorta a su manera. Conviene una hecha para compartir, distinta del retrato.</p></div><figure class="fig fig-comparacion" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 312" style="min-width:780px" role="img" aria-label="Lo que pide cada red para la imagen. Tabla de cuatro filas. Facebook, de Meta: al menos 1200 por 630 para pantallas de alta resolución, mínimo 600 por 315 para la tarjeta grande y 200 por 200 en absoluto, proporción cercana a 1,91 a 1, hasta 8 MB. LinkedIn: mínimo 1200 por 627, proporción 1,91 a 1, hasta 5 MB; con menos de 401 píxeles de ancho se ve como miniatura. X con summary_large_image: proporción 2 a 1, de 300 por 157 a 4096 por 4096, menos de 5 MB, en JPG, PNG, WebP o GIF, sin SVG. Fila resaltada: compartir.jpg de Rocío, 1200 por 630, JPEG, 46.633 bytes, medida en el proyecto. A la derecha, la imagen de Rocío con un marco punteado al centro: lo importante va lejos de los bordes; y un cuadrado punteado que muestra lo que queda si una red la recorta en cuadrado.">
+<text x="10" y="22" class="t t-xs t-m">RED</text>
+<text x="140" y="22" class="t t-xs t-m">TAMAÑO</text>
+<text x="350" y="22" class="t t-xs t-m">PROPORCIÓN</text>
+<text x="450" y="22" class="t t-xs t-m">PESO MÁXIMO</text>
+<path d="M10 32H570" class="ln"/>
+<text x="10" y="56" class="t t-b">Facebook</text>
+<text x="10" y="72" class="t t-s t-m">Meta</text>
+<text x="140" y="56" class="t t-s">al menos 1200 × 630</text>
+<text x="140" y="72" class="t t-s t-m">mínimo 600 × 315; absoluto 200 × 200</text>
+<text x="350" y="56" class="t t-s">cerca de 1,91:1</text>
+<text x="450" y="56" class="t t-s">8 MB</text>
+<path d="M10 86H570" class="ln ln-d"/>
+<text x="10" y="110" class="t t-b">LinkedIn</text>
+<text x="140" y="110" class="t t-s">mínimo 1200 × 627</text>
+<text x="140" y="126" class="t t-s t-m">menos de 401 px de ancho: miniatura</text>
+<text x="350" y="110" class="t t-s">1,91:1</text>
+<text x="450" y="110" class="t t-s">5 MB</text>
+<path d="M10 140H570" class="ln ln-d"/>
+<text x="10" y="164" class="t t-b">X</text>
+<text x="10" y="180" class="t t-s t-m">summary_large_image</text>
+<text x="140" y="164" class="t t-s">de 300 × 157 a 4096 × 4096</text>
+<text x="140" y="180" class="t t-s t-m">JPG, PNG, WebP o GIF; sin SVG</text>
+<text x="350" y="164" class="t t-s">2:1</text>
+<text x="450" y="164" class="t t-s">menos de 5 MB</text>
+<rect x="6" y="196" width="568" height="56" rx="6" class="c-enl"/>
+<text x="16" y="220" class="t t-b k-enl">Rocío</text>
+<text x="16" y="238" class="t t-s t-m">compartir.jpg</text>
+<text x="140" y="220" class="t t-s t-b">1200 × 630, JPEG</text>
+<text x="140" y="238" class="t t-s t-m">medido en el proyecto</text>
+<text x="350" y="220" class="t t-s t-b">1,90:1</text>
+<text x="450" y="220" class="t t-s t-b">46.633 bytes</text>
+<text x="10" y="282" class="t t-s t-m">Fuentes: documentación de Meta para webmasters, ayuda de LinkedIn y la documentación de tarjetas</text>
+<text x="10" y="300" class="t t-s t-m">de X (copia de enero de 2025). ogp.me no fija tamaños: solo define og:image:width y og:image:height.</text>
+<text x="600" y="22" class="t t-xs t-m">DÓNDE PONER LO IMPORTANTE</text>
+<rect x="600" y="36" width="290" height="152" rx="4" class="c-apl"/>
+<circle cx="668" cy="112" r="46" class="caja"/>
+<text x="668" y="116" class="t t-s t-m" text-anchor="middle">retrato</text>
+<text x="726" y="106" class="t t-s t-b">Rocío Andrade</text>
+<text x="726" y="124" class="t t-s">Ilustradora y diseñadora</text>
+<rect x="622" y="52" width="246" height="120" rx="4" class="ln ln-d"/>
+<rect x="669" y="36" width="152" height="152" class="ln ln-d s-warm" style="stroke-width:2"/>
+<text x="600" y="210" class="t t-s">Marco gris: zona segura, lejos de los bordes.</text>
+<text x="600" y="228" class="t t-s" style="fill:var(--warm)">Cuadro naranja: lo que queda si una red</text>
+<text x="600" y="246" class="t t-s" style="fill:var(--warm)">recorta en cuadrado.</text>
+</svg></div><figcaption><b>Lo que pide cada red para la imagen.</b> Una tabla con tres filas y una cuarta resaltada. Facebook (Meta): al menos 1200 × 630 para pantallas de alta resolución, mínimo 600 × 315 para la tarjeta grande y 200 × 200 en absoluto, proporción cercana a 1,91:1, hasta 8 MB. LinkedIn: mínimo 1200 × 627, proporción 1,91:1, hasta 5 MB; si mide menos de 401 píxeles de ancho, se ve como miniatura. X con <code>summary_large_image</code>: proporción 2:1, de 300 × 157 a 4096 × 4096, menos de 5 MB, en JPG, PNG, WebP o GIF (sin SVG). Fila resaltada: <code>compartir.jpg</code> de Rocío, 1200 × 630 (1,90:1), JPEG, 46.633 bytes, medida en el proyecto. A la derecha, la imagen de Rocío con un marco punteado al centro: «lo importante va lejos de los bordes, porque cada red recorta distinto».</figcaption></figure><div class="prose"><p>La de Rocío, <code>img/compartir.jpg</code>, mide <b>1200 × 630 píxeles</b>, muy cerca de la proporción de 1,91:1 que recomiendan Meta y LinkedIn. Tiene su retrato a la izquierda y su nombre y oficio en letras grandes a la derecha, lejos de los bordes, para que se lean aunque la red recorte un poco o la muestre chica en un teléfono. Pesa 46.633 bytes, unos 46 kB (medido en el proyecto): muy por debajo de los límites, y así se descarga rápido en cualquier conexión.</p><p>Tres consejos que salen de esas reglas:</p><ul><li><b>No uses el retrato cuadrado.</b> Una imagen de 800 × 800 en una tarjeta de 1,91:1 queda recortada arriba y abajo, o se muestra como miniatura. Lo verás en el laboratorio de la tarjeta.</li><li><b>No uses SVG.</b> X no lo acepta y muchas aplicaciones tampoco. JPEG o PNG son lo seguro. Para la compresión, sirven las mismas herramientas del <a href="05-texto-color-e-imagenes.html">capítulo 5</a>, como Squoosh.</li><li><b>Agrega <code>og:image:alt</code>.</b> ogp.me pide describir el contenido de la imagen cada vez que se usa <code>og:image</code>, y X lo lee para quienes usan lector de pantalla. Las etiquetas <code>og:image:width</code> y <code>og:image:height</code> ayudan a que la aplicación reserve el espacio antes de descargarla.</li></ul></div></section>
+<section><h2>Google Search Console: dar de alta el sitio, enviar el mapa y ver qué búsquedas te traen visitas</h2><div class="prose"><p>Para saber qué ve Google de tu sitio publicado está <b>Google Search Console</b>, un servicio gratuito para dueños de sitios. A diferencia de las prácticas del curso, <b>pide una cuenta de Google</b> y <b>verificar</b> que el sitio es tuyo, para que nadie más vea sus datos.</p><p>Hay dos tipos de propiedad. La de <b>dominio</b> abarca todas las direcciones de un dominio y solo se verifica con un registro DNS, que no puedes agregar en una dirección <code>github.io</code>, porque el dominio es de GitHub. La de <b>prefijo de URL</b> abarca las direcciones que empiezan igual (por ejemplo, <code>https://rocio-andrade-ejemplo.github.io/</code>) y se verifica de varias formas. Las dos más sencillas para un sitio estático:</p><ul><li><b>Subir un archivo HTML</b> que te da Search Console, por ejemplo <code>google1234abcd.html</code>, a la raíz del sitio, junto a <code>index.html</code>, y publicar.</li><li><b>Agregar una etiqueta <code>meta</code></b> que te da Search Console en el <code>head</code> de la página de inicio y publicar.</li></ul><p>Con un dominio propio, como <code>rocioandrade.example</code>, ya podrías usar el registro DNS que viste en el <a href="10-publicar.html">capítulo 10</a>. Una vez verificado, Search Console sirve para tres cosas:</p><ol class="steps"><li><span><b>Enviar el mapa del sitio</b>, en el informe Sitemaps: escribes <code>sitemap.xml</code> y Google lo lee. No acelera nada por sí solo, pero te avisa si hay errores.</span></li><li><span><b>Ver si una página está indexada</b> con la herramienta de inspección de URL, y pedir que la rastreen de nuevo después de un cambio.</span></li><li><span><b>Ver qué búsquedas te traen visitas</b>, en el informe Rendimiento: las consultas por las que apareció tu sitio, cuántas veces se mostró (impresiones), cuántas personas hicieron clic, el porcentaje de clics y la posición promedio.</span></li></ol><p>Bing tiene uno equivalente, Bing Webmaster Tools, que también pide cuenta. En un sitio nuevo, los datos tardan en aparecer y al principio son pocos.</p></div></section>
+<section><h2>Lo que no sirve: palabras clave repetidas, texto oculto y promesas de «primer lugar en Google»</h2><div class="prose"><p>Hay una larga historia de trucos para engañar a los buscadores. Hoy casi todos son inútiles y algunos son castigados: Google publica unas <b>políticas sobre spam</b> que describen lo que puede bajar o sacar a un sitio de los resultados.</p><ul><li><b>Repetir palabras clave</b> (<i>keyword stuffing</i>, relleno de palabras clave): un <code>title</code> como «Ilustradora Medellín, ilustradora Colombia, ilustración Medellín, ilustradora barata» o un párrafo con la lista de ciudades donde quieres aparecer. Google lo nombra entre sus ejemplos de spam: repetir palabras o frases tanto que suena poco natural.</li><li><b>Texto oculto</b> (<i>hidden text</i>): letras blancas sobre fondo blanco, texto detrás de una imagen, texto movido fuera de la pantalla con CSS o con tamaño u opacidad en cero, con palabras que solo están ahí para el buscador. También está en la lista de spam.</li><li><b>La <code>meta keywords</code></b>: <code>&lt;meta name="keywords" content="…"&gt;</code> fue útil en los años noventa. Google dice que no la usa en absoluto, ni para indexar ni para ordenar.</li><li><b>Las promesas de «primer lugar en Google»</b>: Google advierte que nadie puede garantizar el primer puesto y que desconfíes de quien lo prometa.</li></ul><p>Lo que funciona es lento: escribir algo útil, marcarlo bien y que otras personas lo enlacen porque les sirvió. Una página personal no le ganará a un medio grande, pero sí puede aparecer cuando alguien busca tu nombre o lo que haces en tu ciudad.</p></div><div class="ml"><b>En la práctica</b><p>En un sitio con decenas de páginas, nadie copia a mano el bloque Open Graph en cada una: lo arma una plantilla. Por ejemplo, Jekyll, el generador que usa GitHub Pages, tiene <code>jekyll-seo-tag</code>, que escribe el <code>title</code>, la descripción, el <code>canonical</code>, las etiquetas Open Graph y de X y un JSON-LD a partir de los datos de cada página. Cómo se arma un sitio así está en <a href="https://aaramirez.github.io/jekyll/temario.html" target="_blank" rel="noopener">«Sitios con Jekyll y GitHub Pages»</a>. Las aplicaciones hechas con JavaScript tienen otro problema, porque su HTML llega casi vacío; cómo se indexa una aplicación de una sola página está en <a href="https://aaramirez.github.io/aplicaciones-web/11-spa.html" target="_blank" rel="noopener">«Aplicaciones web»</a>, y lo rápido que carga una página, que Google también tiene en cuenta, en <a href="https://aaramirez.github.io/frontend/10-rendimiento.html" target="_blank" rel="noopener">«Frontend»</a>.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Escribir para las personas y etiquetar para las máquinas: el buscador y la red social leen el <code>head</code>.</b> Un buscador rastrea las páginas siguiendo enlaces y mapas, guarda en su índice lo que entendió y ordena los resultados por lo útiles que son para cada búsqueda. Lo que más pesa es el contenido: un texto claro, un <code>h1</code> por página, encabezados en orden y enlaces que dicen adónde llevan. El <code>title</code> y la <code>meta description</code> proponen el resultado de búsqueda, aunque Google puede cambiarlos y corta lo que no cabe en píxeles. El <code>canonical</code> sugiere la dirección principal, <code>robots.txt</code> maneja el rastreo, <code>noindex</code> saca una página del índice y <code>sitemap.xml</code> lista tus páginas. El JSON-LD describe la página con el vocabulario de schema.org y hace posibles algunos resultados enriquecidos, que Google cambia con el tiempo, como pasó con las preguntas frecuentes. Las etiquetas Open Graph y <code>twitter:card</code> arman la tarjeta al compartir, con una imagen de 1200 × 630 que pese poco. Y Search Console, con una cuenta y el sitio verificado, te dice cómo te ve Google. La página de Rocío está terminada: ahora cambia sus datos por los tuyos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres etapas de un buscador y qué pasa en cada una?</summary><p>Rastrear: un rastreador como Googlebot descarga las páginas siguiendo enlaces y mapas del sitio. Indexar: el buscador analiza la página y guarda lo que entendió en su índice. Mostrar resultados: ante una búsqueda, toma del índice las páginas que responden y las ordena por relevancia y calidad.</p></details><details><summary>¿Por qué no se puede decir «el <code>title</code> tiene que tener 60 caracteres»?</summary><p>Porque Google no pone un límite de largo y corta según el ancho de la pantalla, medido en píxeles: una «m» ocupa más que una «i» y el corte cambia entre teléfono y computador. Google no publica la cifra; lo práctico es poner lo importante al principio.</p></details><details><summary>Quieres que <code>borrador.html</code> no aparezca en Google. ¿La bloqueas en <code>robots.txt</code> o le pones <code>noindex</code>?</summary><p><code>noindex</code> en una <code>meta robots</code> dentro de la página. <code>robots.txt</code> maneja el rastreo, no el índice: una página bloqueada puede aparecer igual, sin descripción, y además Googlebot no podría leer su <code>noindex</code>.</p></details><details><summary>¿Para qué sirve la etiqueta <code>canonical</code> y por qué es una sugerencia y no una orden?</summary><p>Dice cuál es la dirección principal cuando una página se abre por varias (por ejemplo, con y sin <code>index.html</code>). Google la toma como una señal fuerte, pero puede elegir otra dirección si las demás señales apuntan a ella.</p></details><details><summary>Rocío quita <code>twitter:card</code> pero deja todas las etiquetas <code>og:</code>. ¿Qué pasa en X?</summary><p>X toma el título, la descripción y la imagen de las etiquetas <code>og:</code> equivalentes, pero sin <code>twitter:card</code> puede mostrar la tarjeta chica (<code>summary</code>), con una miniatura, en lugar de la imagen grande.</p></details><details><summary>¿Por qué agregar un bloque <code>FAQPage</code> ya no cambia cómo se ve tu página en Google?</summary><p>Porque Google limitó ese resultado enriquecido a sitios de gobierno y de salud en septiembre de 2023 y dejó de mostrarlo del todo desde el 7 de mayo de 2026. Google todavía lee el marcado para entender la página, pero ya no lo convierte en un resultado enriquecido.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el atributo <code>hreflang</code> y cuándo lo necesita un sitio que tiene la misma página en varios idiomas?<small>Pista: busca «hreflang Google Search Central».</small></li><li>¿Qué es el «presupuesto de rastreo» (<i>crawl budget</i>) y por qué a un sitio de tres páginas no le preocupa?<small>Pista: busca «crawl budget large sites Google».</small></li><li>¿Qué significan las siglas E-E-A-T que usa Google para hablar de contenido confiable, y quiénes las usan para evaluar resultados?<small>Pista: busca «E-E-A-T search quality rater guidelines».</small></li><li>¿Qué son las redirecciones 301 y 302, y cuál conviene cuando una página cambia de dirección para no perder lo ganado en el buscador?<small>Pista: busca «301 vs 302 redirect SEO».</small></li><li>¿Qué es el archivo <code>llms.txt</code> que algunos sitios publican para los modelos de lenguaje, y qué dice Google sobre él?<small>Pista: busca «llms.txt Google Search Central».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developers.google.com/search/docs/fundamentals/how-search-works?hl=es" target="_blank" rel="noopener">Guía avanzada sobre cómo funciona la Búsqueda de Google <small>rastreo, indexación y resultados, contados por Google</small></a><a class="vid" href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=es" target="_blank" rel="noopener">Guía de optimización en buscadores (SEO) para principiantes <small>el punto de partida oficial de Google: títulos, descripciones, enlaces e imágenes</small></a><a class="vid" href="https://developers.google.com/search/docs/appearance/structured-data/search-gallery?hl=es" target="_blank" rel="noopener">Galería de datos estructurados <small>los resultados enriquecidos que Google mantiene hoy</small></a><a class="vid" href="https://ogp.me/" target="_blank" rel="noopener">The Open Graph protocol <small>la referencia de las etiquetas <code>og:</code>, con los tipos y sus propiedades, en inglés</small></a><a class="vid" href="https://schema.org/" target="_blank" rel="noopener">Schema.org <small>el vocabulario de los datos estructurados, con cada tipo y sus propiedades, en inglés</small></a><a class="vid" href="https://developers.google.com/search/docs/crawling-indexing/robots/intro?hl=es" target="_blank" rel="noopener">Introducción a robots.txt <small>para qué sirve y para qué no</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const H1='Rocío Andrade';
+  const TEXTO_PAGINA='Dibujo para que una idea se entienda de un vistazo: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.';
+  const EJ={
+    cap11:['Rocío Andrade · Ilustradora y diseñadora gráfica en Medellín','Ilustro libros infantiles, carteles e identidades de marca. Mira mi experiencia, mis proyectos y escríbeme para tu próximo encargo.'],
+    cap10:['Rocío Andrade',''],
+    largo:['Rocío Andrade · Ilustradora, diseñadora gráfica y directora de arte independiente en Medellín, Colombia','Soy Rocío Andrade, ilustradora y diseñadora gráfica independiente en Medellín. Ilustro libros infantiles para editoriales, carteles para festivales y mercados de barrio, e identidades de marca para negocios pequeños que abren su primer local. Mira mi experiencia y escríbeme.'],
+    relleno:['Ilustradora Medellín, ilustradora Colombia, ilustración Medellín, ilustradora barata','Ilustradora Medellín ilustradora infantil ilustradora carteles ilustradora marcas ilustradora barata ilustradora rápida ilustradora Colombia.'],
+    vacio:['','']
+  };
+  const ANCHO={pc:{t:[600,1],d:[600,2],ft:20},movil:{t:[330,2],d:[330,3],ft:18}};
+  const lienzo=document.createElement('canvas').getContext('2d');
+  function medir(txt,px){lienzo.font=px+'px Arial, sans-serif';return lienzo.measureText(txt).width;}
+  // Corta el texto en líneas de ancho fijo, palabra por palabra; si no cabe, termina en «…».
+  function cortar(txt,px,ancho,lineas){
+    const palabras=txt.split(/\s+/).filter(Boolean);
+    const out=[];let linea='';let i=0;
+    while(i<palabras.length){
+      const prueba=linea?linea+' '+palabras[i]:palabras[i];
+      if(medir(prueba,px)<=ancho){linea=prueba;i++;continue;}
+      if(!linea){linea=palabras[i];i++;}
+      out.push(linea);linea='';
+      if(out.length===lineas)break;
+    }
+    if(linea&&out.length<lineas){out.push(linea);linea='';}
+    const corta=i<palabras.length||linea!=='';
+    if(corta){
+      let ult=out[out.length-1]||'';
+      while(ult&&medir(ult+' …',px)>ancho){ult=ult.replace(/\s*\S+$/,'');}
+      out[out.length-1]=(ult||'')+' …';
+    }
+    return {texto:out.join(' '),corta};
+  }
+  function repetidas(txt){
+    const c={};(txt.toLowerCase().match(/[a-záéíóúñü]{4,}/g)||[]).forEach(w=>{c[w]=(c[w]||0)+1;});
+    let max=['',0];for(const k in c){if(c[k]>max[1])max=[k,c[k]];}
+    return max;
+  }
+  let disp='pc';
+  function pintar(){
+    const t=$('#p11a-t').value.trim(),d=$('#p11a-d').value.trim();
+    const A=ANCHO[disp];
+    $('#p11a-marco').classList.toggle('p11a-movil',disp==='movil');
+    const notas=[];
+    let tt=t,generico=false;
+    if(!t){tt=H1;notas.push('Sin title: el buscador arma el título con otra cosa de la página, aquí el h1 «'+H1+'».');}
+    else if(/^(inicio|home|sin t[ií]tulo|p[aá]gina|index)$/i.test(t)){generico=true;tt=H1;notas.push('Un title genérico como «'+t+'» puede reemplazarse por el h1.');}
+    let dd=d;
+    if(!d){dd=TEXTO_PAGINA;notas.push('Sin descripción: el fragmento sale del texto de la página.');}
+    const rt=cortar(tt,A.ft,A.t[0],A.t[1]);
+    const rd=cortar(dd,14,A.d[0],A.d[1]);
+    $('#p11a-vt').textContent=rt.texto;
+    $('#p11a-vd').textContent=rd.texto;
+    $('#p11a-nota').textContent=notas.join(' ');
+    const wt=Math.round(medir(tt,A.ft)),wd=Math.round(medir(dd,14));
+    const capT=A.t[0]*A.t[1],capD=A.d[0]*A.d[1];
+    $('#p11a-med').innerHTML=
+      '<div'+(rt.corta?' class="p11a-corta"':'')+'><b>'+wt+' px</b><span>ancho del título ('+tt.length+' caracteres); caben unos '+capT+' px</span></div>'+
+      '<div'+(rd.corta?' class="p11a-corta"':'')+'><b>'+wd+' px</b><span>ancho del fragmento ('+dd.length+' caracteres); caben unos '+capD+' px</span></div>';
+    let msg='<b>'+(disp==='pc'?'En computador':'En teléfono')+'</b>: el título '+(rt.corta?'<b>se corta</b> y termina en «…»':'cabe entero')+' y el fragmento '+(rd.corta?'<b>se corta</b>':'cabe entero')+'. ';
+    if(rt.corta)msg+='Lo que queda a la vista es el principio: por eso conviene empezar por lo importante (tu nombre y tu oficio). ';
+    const rep=repetidas(t+' '+d);
+    if(rep[1]>=4)msg+='<b>Cuidado:</b> «'+rep[0]+'» aparece '+rep[1]+' veces. Repetir palabras para el buscador es relleno de palabras clave, una de las prácticas que Google trata como spam. ';
+    if(!t||generico)msg+='Google puede reescribir un título que falta o que no describe la página. ';
+    if(t&&!generico&&!rt.corta&&rep[1]<4&&t.length<25)msg+='El título cabe, pero dice poco: «'+t+'» no cuenta qué hace la persona ni dónde. ';
+    msg+='Recuerda que el corte real cambia con el dispositivo y el idioma, y que Google puede elegir otro texto para el fragmento.';
+    $('#p11a-out').innerHTML=msg;
+  }
+  function cargar(k){
+    $('#p11a-t').value=EJ[k][0];$('#p11a-d').value=EJ[k][1];
+    raiz.querySelectorAll('#p11a-ej button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)));
+    pintar();
+  }
+  $('#p11a-ej').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)cargar(b.dataset.v);});
+  $('#p11a-disp').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;disp=b.dataset.v;raiz.querySelectorAll('#p11a-disp button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pintar();});
+  ['#p11a-t','#p11a-d'].forEach(s=>$(s).addEventListener('input',()=>{raiz.querySelectorAll('#p11a-ej button').forEach(b=>b.setAttribute('aria-pressed','false'));pintar();}));
+  cargar('cap11');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-3"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const URL0='https://rocio-andrade-ejemplo.github.io/';
+  const CAMPOS={
+    Person:[
+      ['name','Nombre','Rocío Andrade'],
+      ['jobTitle','Oficio','Ilustradora y diseñadora gráfica'],
+      ['url','Dirección del sitio',URL0],
+      ['image','Retrato (dirección completa)',URL0+'img/rocio.jpg'],
+      ['addressLocality','Ciudad','Medellín'],
+      ['addressCountry','País (código de dos letras)','CO'],
+      ['knowsAbout','Temas, separados por comas','Ilustración infantil, Diseño de carteles, Identidad de marca']
+    ],
+    Article:[
+      ['headline','Titular','Cómo ilustré «Cuentos del río»'],
+      ['author','Autora','Rocío Andrade'],
+      ['datePublished','Fecha de publicación (AAAA-MM-DD)','2025-02-10'],
+      ['dateModified','Fecha del último cambio','2025-02-10'],
+      ['image','Imagen (dirección completa)',URL0+'img/cuentos-del-rio.webp']
+    ],
+    FAQPage:[
+      ['q1','Pregunta 1','¿Cómo te encargo una ilustración?'],
+      ['a1','Respuesta 1','Escríbeme desde la página de contacto con lo que necesitas y para cuándo.'],
+      ['q2','Pregunta 2','¿Dónde veo tus trabajos?'],
+      ['a2','Respuesta 2','En la página de proyectos: libros infantiles, carteles e identidades de marca.']
+    ]
+  };
+  const RECOMENDADAS={Article:['headline','image','datePublished','dateModified','author']};
+  let tipo='Person';
+  function armarCampos(){
+    $('#p11c-campos').innerHTML=CAMPOS[tipo].map(c=>{
+      const largo=c[2].length>48;
+      const ctl=largo?'<textarea id="p11c-f-'+c[0]+'">'+c[2]+'</textarea>':'<input type="text" id="p11c-f-'+c[0]+'" value="'+c[2].replace(/"/g,'&quot;')+'" autocomplete="off">';
+      return '<label for="p11c-f-'+c[0]+'"><span>'+c[1]+' <code>'+(c[0].length<3?(c[0][0]==='q'?'name':'text'):c[0])+'</code></span>'+ctl+'</label>';
+    }).join('');
+  }
+  const v=k=>{const e=$('#p11c-f-'+k);return e?e.value.trim():'';};
+  function objeto(){
+    const o={'@context':'https://schema.org','@type':tipo};
+    if(tipo==='Person'){
+      ['name','jobTitle','url','image'].forEach(k=>{if(v(k))o[k]=v(k);});
+      if(v('addressLocality')||v('addressCountry')){o.address={'@type':'PostalAddress'};if(v('addressLocality'))o.address.addressLocality=v('addressLocality');if(v('addressCountry'))o.address.addressCountry=v('addressCountry');}
+      const t=v('knowsAbout').split(',').map(s=>s.trim()).filter(Boolean);if(t.length)o.knowsAbout=t;
+    }else if(tipo==='Article'){
+      ['headline','image','datePublished','dateModified'].forEach(k=>{if(v(k))o[k]=v(k);});
+      if(v('author'))o.author={'@type':'Person','name':v('author'),'url':URL0};
+    }else{
+      o.mainEntity=[1,2].filter(i=>v('q'+i)).map(i=>({'@type':'Question','name':v('q'+i),'acceptedAnswer':{'@type':'Answer','text':v('a'+i)}}));
+    }
+    return o;
+  }
+  function pintar(){
+    const o=objeto();
+    let json=JSON.stringify(o,null,2);
+    const romper=$('#p11c-coma').checked;
+    if(romper)json=json.replace(/",\n/,'"\n');
+    $('#p11c-cod').textContent='<script type="application/ld+json">\n'+json+'\n</'+'script>';
+    let valido=true,error='';
+    try{JSON.parse(json);}catch(e){valido=false;error=e.message;}
+    $('#p11c-cod').classList.toggle('p11c-mal',!valido);
+    const faltan=[];
+    if(tipo==='Person'&&!o.name)faltan.push('name');
+    if(tipo==='Article')RECOMENDADAS.Article.forEach(k=>{if(!o[k])faltan.push(k);});
+    if(tipo==='FAQPage'&&!o.mainEntity.length)faltan.push('mainEntity (al menos una pregunta)');
+    if(tipo==='FAQPage')o.mainEntity.forEach((q,i)=>{if(!q.acceptedAnswer.text)faltan.push('la respuesta '+(i+1));});
+    const GOOGLE={
+      Person:['Sin resultado propio','Google lo usa para entender quién es la persona. Su resultado de página de perfil es ProfilePage, pensado para perfiles en foros y redes, páginas de autor y páginas «acerca de mí».',true],
+      Article:['En la galería','Article sigue entre los resultados enriquecidos de Google. No tiene propiedades obligatorias; recomienda headline, image, datePublished, dateModified y author.',true],
+      FAQPage:['Ya no se muestra','En septiembre de 2023 Google lo limitó a sitios de gobierno y de salud conocidos, y desde el 7 de mayo de 2026 no lo muestra a nadie. Schema.org sigue definiendo el tipo.',false]
+    }[tipo];
+    $('#p11c-estado').innerHTML=
+      '<div class="'+(valido?'p11c-ok':'p11c-no')+'"><b>'+(valido?'JSON válido':'JSON roto')+'</b><span>'+(valido?'el navegador y los buscadores lo pueden leer':'nadie lo puede leer: se ignora entero')+'</span></div>'+
+      '<div class="'+(faltan.length?'p11c-no':'p11c-ok')+'"><b>'+(faltan.length?faltan.length+' casilla'+(faltan.length>1?'s':'')+' sin llenar':'Casillas completas')+'</b><span>'+(faltan.length?faltan.join(', '):'para este tipo')+'</span></div>'+
+      '<div class="'+(GOOGLE[2]?'p11c-ok':'p11c-no')+'"><b>'+GOOGLE[0]+'</b><span>en Google, diciembre de 2026</span></div>';
+    let msg='';
+    if(!valido)msg+='<b>Una coma de menos rompe todo el bloque.</b> El lector de JSON dice: «'+error+'». El navegador no muestra ningún error en la página: el bloque simplemente no sirve. Por eso conviene pasarlo por un validador. ';
+    msg+=GOOGLE[1]+' ';
+    if(tipo==='Person')msg+='Las casillas usan nombres en inglés porque son el vocabulario de schema.org: «Persona» o «nombre» no los entiende nadie. ';
+    if(tipo==='Article')msg+='Si Rocío escribiera en un blog, cada entrada llevaría este bloque, con BlogPosting en lugar de Article si quiere ser más precisa. ';
+    msg+='Recuerda: lo que dice el bloque tiene que estar también en la página visible.';
+    $('#p11c-out').innerHTML=msg;
+  }
+  $('#p11c-tipo').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;tipo=b.dataset.v;raiz.querySelectorAll('#p11c-tipo button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));armarCampos();pintar();});
+  $('#p11c-campos').addEventListener('input',pintar);
+  $('#p11c-coma').addEventListener('change',pintar);
+  armarCampos();pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const IMG={compartir:'data:image/jpeg;base64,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',retrato:'data:image/jpeg;base64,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'};
+  const DOM='rocio-andrade-ejemplo.github.io';
+  const ROCIO={tit:'Rocío Andrade · Ilustradora y diseñadora gráfica',des:'Libros infantiles, carteles e identidades de marca. Mira mis proyectos.'};
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  function img(k,clase){
+    if(k==='ninguna')return '<div class="p11b-img p11b-sin '+clase+'">sin imagen</div>';
+    return '<img class="p11b-img '+clase+'" src="'+IMG[k]+'" alt="">';
+  }
+  function pintar(){
+    const tit=$('#p11b-tit').value.trim(),des=$('#p11b-des').value.trim(),k=$('#p11b-img').value,tw=$('#p11b-tw').checked;
+    const titV=tit||'Rocío Andrade · Ilustradora y diseñadora gráfica en Medellín';
+    let cod='<meta property="og:type" content="profile">\n';
+    if(tit)cod+='<meta property="og:title" content="'+tit+'">\n';
+    if(des)cod+='<meta property="og:description" content="'+des+'">\n';
+    if(k!=='ninguna'){
+      const f=k==='compartir'?['compartir.jpg','1200','630']:['rocio.jpg','800','800'];
+      cod+='<meta property="og:image" content="https://'+DOM+'/img/'+f[0]+'">\n<meta property="og:image:width" content="'+f[1]+'">\n<meta property="og:image:height" content="'+f[2]+'">\n';
+    }
+    cod+='<meta property="og:url" content="https://'+DOM+'/">\n';
+    if(tw)cod+='<meta name="twitter:card" content="summary_large_image">';
+    $('#p11b-cod').textContent=cod.trim();
+    const cuadrada=k==='retrato',sin=k==='ninguna';
+    // Chat: imagen ancha arriba; una cuadrada o ninguna, en fila con miniatura (simulado).
+    let chat='<div class="p11b-chat"><div class="p11b-t">';
+    if(!cuadrada&&!sin)chat+=img(k,'p11b-191')+'<div class="p11b-txt"><div class="p11b-tit">'+esc(titV)+'</div><div class="p11b-des">'+esc(des)+'</div><div class="p11b-dom p11b-min">'+DOM+'</div></div>';
+    else chat+='<div class="p11b-fila">'+img(k,'')+'<div class="p11b-txt"><div class="p11b-tit">'+esc(titV)+'</div><div class="p11b-des">'+esc(des)+'</div><div class="p11b-dom p11b-min">'+DOM+'</div></div></div>';
+    chat+='</div><div class="p11b-enlace">https://'+DOM+'/</div></div>';
+    const fb='<div class="p11b-t">'+img(k,'p11b-191')+'<div class="p11b-txt"><div class="p11b-dom">'+DOM+'</div><div class="p11b-tit">'+esc(titV)+'</div><div class="p11b-des">'+esc(des)+'</div></div></div>';
+    const li='<div class="p11b-t">'+img(k,'p11b-191')+'<div class="p11b-txt"><div class="p11b-tit">'+esc(titV)+'</div><div class="p11b-dom p11b-min">'+DOM+'</div></div></div>';
+    let x;
+    if(tw&&!sin)x='<div class="p11b-x">'+img(k,'p11b-21')+'<span class="p11b-xt">'+esc(titV)+'</span></div><div class="p11b-xd">De '+DOM+'</div>';
+    else x='<div class="p11b-t"><div class="p11b-fila">'+img(k,'')+'<div class="p11b-txt"><div class="p11b-dom p11b-min">'+DOM+'</div><div class="p11b-tit">'+esc(titV)+'</div><div class="p11b-des">'+esc(des)+'</div></div></div></div>';
+    $('#p11b-tarjetas').innerHTML=
+      '<div class="p11b-lugar"><span class="p11b-rot">Un chat</span>'+chat+'</div>'+
+      '<div class="p11b-lugar"><span class="p11b-rot">Facebook</span>'+fb+'</div>'+
+      '<div class="p11b-lugar"><span class="p11b-rot">LinkedIn</span>'+li+'</div>'+
+      '<div class="p11b-lugar"><span class="p11b-rot">X</span>'+x+'</div>';
+    const p=[];
+    p.push(tit?'El título sale de <code>og:title</code>.':'Sin <code>og:title</code>, las aplicaciones suelen usar el <code>title</code> de la página: aquí, «Rocío Andrade · Ilustradora y diseñadora gráfica en Medellín».');
+    p.push(des?'La frase sale de <code>og:description</code>; Facebook la deja en una línea y LinkedIn no la muestra.':'Sin <code>og:description</code> no hay frase; algunas aplicaciones toman la <code>meta description</code>.');
+    if(sin)p.push('<b>Sin <code>og:image</code></b> la tarjeta pierde lo que más se ve: queda un recuadro gris o solo texto. Algunas aplicaciones toman otra imagen de la página, sin que tú elijas cuál.');
+    else if(cuadrada)p.push('<b>El retrato cuadrado no encaja</b>: en Facebook y LinkedIn se recorta arriba y abajo para llenar 1,91:1 y en X, 2:1; se pierden la frente y la blusa. En el chat queda como miniatura al lado del texto.');
+    else p.push('La imagen de 1200 × 630 llena la tarjeta en Facebook y LinkedIn casi sin recorte; X la recorta un poco a 2:1, y el nombre se sigue leyendo porque está lejos de los bordes.');
+    p.push(tw?'En X, <code>summary_large_image</code> pide la imagen grande; el título y la imagen salen de las etiquetas <code>og:</code>, porque no hay <code>twitter:title</code> ni <code>twitter:image</code>.':'<b>Sin <code>twitter:card</code></b>, X puede mostrar la tarjeta chica (<code>summary</code>), con una miniatura cuadrada al lado.');
+    if((tit||titV).length>70)p.push('El título pasa de 70 caracteres: las tarjetas lo cortan en una o dos líneas.');
+    $('#p11b-out').innerHTML=p.join(' ');
+  }
+  function reset(){$('#p11b-tit').value=ROCIO.tit;$('#p11b-des').value=ROCIO.des;$('#p11b-img').value='compartir';$('#p11b-tw').checked=true;pintar();}
+  ['#p11b-tit','#p11b-des'].forEach(s=>$(s).addEventListener('input',pintar));
+  $('#p11b-img').addEventListener('change',pintar);
+  $('#p11b-tw').addEventListener('change',pintar);
+  $('#p11b-reset').addEventListener('click',reset);
+  reset();
+})();
+</script>
+</body>
+</html>

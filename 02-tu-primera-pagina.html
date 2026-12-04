@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu primera página · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="tu-primera-pagina">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 11</span><h1>Tu primera página y las herramientas del navegador</h1><p class="lede">Una página web es un archivo de texto que termina en .html. En este capítulo escribes el tuyo: abres un editor, armas la carpeta del proyecto y escribes la estructura mínima de un documento, con títulos, párrafos, listas, enlaces e imágenes. Es la primera versión de tu página personal, el proyecto que crece en todo el curso, con la de Rocío Andrade como ejemplo. Y conoces el taller que vas a usar en cada capítulo: las herramientas del desarrollador del navegador, que muestran lo que el navegador entendió de tu archivo, avisan cuando algo falla y dejan ver cada archivo que se pidió.</p></header>
+<section><h2>El editor de texto y la carpeta del proyecto</h2><div class="prose"><p>En el capítulo 1 viste que una página web es, ante todo, un archivo de texto. Eso quiere decir que para hacer una no necesitas ningún programa especial: alcanza con uno que escriba texto y lo guarde tal cual.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un procesador de textos, como Word, es una imprenta: guarda tus palabras junto con un montón de instrucciones invisibles sobre la letra, los márgenes y los colores, en un formato que solo él entiende. Un editor de texto es una libreta: guarda exactamente las letras que escribiste, ni una más. Para el navegador, tu página tiene que estar escrita en la libreta.</p></div><div class="prose"><p>Un <b>editor de texto</b> (<i>text editor</i>) es un programa que guarda <b>texto plano</b> (<i>plain text</i>): solo los caracteres, sin formato. Todos los sistemas traen uno básico. En Windows es el Bloc de notas; en macOS es TextEdit, que hay que pasar a texto sin formato desde el menú Formato (<i>Make Plain Text</i>) antes de guardar. Sirven, pero cansan rápido. Para este curso conviene un <b>editor de código</b> (<i>code editor</i>): un editor de texto que pinta de colores las etiquetas, cierra solo lo que abres y muestra los archivos de la carpeta a un costado. El más usado es Visual Studio Code, gratuito, de Microsoft, para Windows, macOS y Linux. Hay otros, como Sublime Text, Notepad++ o Zed; el curso funciona con cualquiera.</p><p>Lo que no sirve es un procesador de textos. Si escribes tu página en Word o en Google Docs y la guardas, el archivo lleva adentro el formato del procesador, y el navegador muestra basura o nada.</p><p>Antes de escribir, haz visible la <b>extensión</b> (<i>file extension</i>) de los archivos: las letras después del punto, como <code>.html</code> o <code>.jpg</code>. Windows y macOS las ocultan por omisión, y entonces es fácil guardar <code>index.html.txt</code> sin darte cuenta. En el Explorador de archivos de Windows 11, activa Ver › Mostrar › Extensiones de nombre de archivo. En el Finder de macOS, Ajustes › Avanzado › Mostrar todas las extensiones de archivo.</p><p>Ahora, la carpeta. Una página no es un archivo suelto: es una <b>carpeta del proyecto</b> (<i>project folder</i>) con el HTML, las imágenes y, más adelante, los estilos. Lo que importa es dónde queda cada archivo respecto de los otros, porque los archivos se buscan entre sí por su ubicación. Descarga el proyecto del curso desde <a href="pagina-personal.zip">pagina-personal.zip</a> y descomprímelo (en Windows, clic derecho › Extraer todo; en macOS, doble clic). Adentro hay una carpeta por capítulo. La de este es <code>cap02_tu_primera_pagina</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">cap02_tu_primera_pagina/</span>
+<span class="ln">  index.html          la página de inicio</span>
+<span class="ln">  proyectos.html      la lista de proyectos</span>
+<span class="ln">  contacto.html       cómo escribirle a Rocío</span>
+<span class="ln">  img/</span>
+<span class="ln">    rocio-400.jpg     el retrato</span>
+<span class="ln">    cuentos-del-rio-600.jpg, mercado-de-flores-600.jpg, cafe-de-la-esquina-600.jpg</span>
+<span class="ln">  errores/            dos páginas rotas a propósito, para las prácticas</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="La carpeta del proyecto. A la izquierda, la carpeta cap02_tu_primera_pagina abierta como un árbol: index.html, proyectos.html y contacto.html; la carpeta img con rocio-400.jpg, cuentos-del-rio-600.jpg, mercado-de-flores-600.jpg y cafe-de-la-esquina-600.jpg; y la carpeta errores con etiqueta-mal-cerrada.html e imagen-ruta-equivocada.html. Una flecha va de index.html a img/rocio-400.jpg: la página busca la foto por su ubicación dentro de la carpeta. A la derecha, lo que pasa al hacer doble clic en index.html: una ventana de navegador cuya dirección empieza con file:///, que muestra la página de Rocío sin estilos, sin red ni servidor.">
+<defs>
+<marker id="f02d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<symbol id="i02-carpeta" viewBox="0 0 20 16"><path d="M1 3h6l2 2h10v10H1z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i02-archivo" viewBox="0 0 16 20"><path d="M2 1h8l4 4v14H2z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs>
+<rect x="16" y="14" width="400" height="332" rx="10" class="caja"/>
+<text x="32" y="38" class="t t-xs t-m">LA CARPETA DEL CAPÍTULO</text>
+<use href="#i02-carpeta" x="32" y="50" width="20" height="16" class="ico"/>
+<text x="60" y="63" class="t t-b t-mono">cap02_tu_primera_pagina/</text>
+<path d="M42 70V312" class="ln"/>
+<g class="t t-s t-mono">
+<path d="M42 90H58" class="ln"/><use href="#i02-archivo" x="62" y="80" width="14" height="18" class="ico"/><text x="84" y="94" class="t t-s t-mono t-b k-apl">index.html</text>
+<path d="M42 116H58" class="ln"/><use href="#i02-archivo" x="62" y="106" width="14" height="18" class="ico"/><text x="84" y="120" class="t t-s t-mono">proyectos.html</text>
+<path d="M42 142H58" class="ln"/><use href="#i02-archivo" x="62" y="132" width="14" height="18" class="ico"/><text x="84" y="146" class="t t-s t-mono">contacto.html</text>
+<path d="M42 170H58" class="ln"/><use href="#i02-carpeta" x="62" y="162" width="20" height="16" class="ico"/><text x="88" y="175" class="t t-s t-mono t-b">img/</text>
+<path d="M72 180V266M72 194H86M72 218H86M72 242H86M72 266H86" class="ln"/>
+<text x="92" y="198" class="t t-s t-mono t-b k-red">rocio-400.jpg</text>
+<text x="92" y="222" class="t t-s t-mono">cuentos-del-rio-600.jpg</text>
+<text x="92" y="246" class="t t-s t-mono">mercado-de-flores-600.jpg</text>
+<text x="92" y="270" class="t t-s t-mono">cafe-de-la-esquina-600.jpg</text>
+<path d="M42 296H58" class="ln"/><use href="#i02-carpeta" x="62" y="288" width="20" height="16" class="ico"/><text x="88" y="301" class="t t-s t-mono t-b">errores/</text>
+<text x="160" y="301" class="t t-s t-m">dos páginas rotas a propósito</text>
+<text x="88" y="326" class="t t-s t-mono t-m">etiqueta-mal-cerrada.html, imagen-ruta-equivocada.html</text>
+</g>
+<path d="M170 92C250 100 250 190 196 196" class="ln s-warm" marker-end="url(#f02d1-a)"/>
+<text x="250" y="140" class="t t-s k-warm">src="img/rocio-400.jpg"</text>
+<text x="250" y="156" class="t t-s t-m">la busca por su lugar</text>
+
+<path d="M418 92H470" class="ln" marker-end="url(#f02d1-a)"/>
+<text x="444" y="82" class="t t-xs t-m" text-anchor="middle">doble clic</text>
+<rect x="476" y="40" width="408" height="300" rx="10" class="caja"/>
+<rect x="476" y="40" width="408" height="34" rx="10" class="d-casa"/>
+<text x="490" y="62" class="t t-s t-mono">file:///C:/…/cap02_tu_primera_pagina/index.html</text>
+<text x="496" y="102" class="t t-s" style="font-family:Georgia,serif;fill:var(--accent);text-decoration:underline">Rocío Andrade</text>
+<text x="496" y="124" class="t t-s" style="font-family:Georgia,serif">• Inicio  • Proyectos  • Contacto</text>
+<rect x="496" y="136" width="70" height="70" class="c-apl"/>
+<circle cx="531" cy="166" r="16" style="fill:var(--card);opacity:.7"/>
+<text x="496" y="234" style="font-family:Georgia,serif;font-size:20px;font-weight:700" class="t">Rocío Andrade</text>
+<text x="496" y="256" class="t t-s" style="font-family:Georgia,serif">Ilustradora y diseñadora gráfica en Medellín</text>
+<text x="496" y="290" style="font-family:Georgia,serif;font-size:16px;font-weight:700" class="t">Experiencia</text>
+<text x="496" y="312" class="t t-s" style="font-family:Georgia,serif">1. Ilustradora independiente…</text>
+<text x="680" y="190" class="t t-s t-b k-casa">sin red ni servidor:</text>
+<text x="680" y="206" class="t t-s t-m">el navegador lee el</text>
+<text x="680" y="222" class="t t-s t-m">archivo de tu disco</text>
+</svg></div><figcaption><b>La carpeta del proyecto.</b> A la izquierda, la carpeta <code>cap02_tu_primera_pagina</code> abierta como un árbol: los tres archivos HTML, la carpeta <code>img</code> con las cuatro imágenes y la carpeta <code>errores</code> con sus dos páginas. A la derecha, lo que pasa al hacer doble clic en <code>index.html</code>: el navegador lo abre con una dirección que empieza con <code>file:///</code>, sin red ni servidor. Una flecha de <code>index.html</code> a <code>img/rocio-400.jpg</code> muestra que la página busca la foto por su ubicación dentro de la carpeta.</figcaption></figure><div class="prose"><p>El primer archivo se llama <code>index.html</code> por una razón: es el nombre que los servidores entregan cuando la dirección termina en <code>/</code>, como viste en el capítulo 1. Ábrelo con doble clic y el navegador lo muestra. Mira la barra de direcciones: empieza con <code>file:///</code>, el esquema de un archivo de tu propio computador. No hay servidor ni red de por medio. Para ver un cambio, lo guardas en el editor y recargas el navegador con F5 (en macOS, Cmd+R). Abre también <code>index.html</code> en tu editor: así trabajarás todo el curso, con el editor a un lado y el navegador al otro.</p></div></section>
+<section><h2>Etiquetas, atributos y anidamiento</h2><div class="prose"><p>Abre <code>index.html</code> en el editor. Es texto común con unas marcas entre <code>&lt;</code> y <code>&gt;</code>. Esas marcas son el HTML.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en los frascos de una despensa con una etiqueta que dice qué hay adentro: «azúcar», «arroz», «café». La etiqueta no cambia el contenido, pero le dice a cualquiera qué es. Y los frascos chicos pueden ir dentro de una caja con otra etiqueta: «desayuno». HTML hace eso con el texto: lo envuelve en etiquetas que dicen qué es cada cosa, y las etiquetas pueden ir unas dentro de otras.</p></div><div class="prose"><p>Una <b>etiqueta</b> (<i>tag</i>) es una marca entre <code>&lt;</code> y <code>&gt;</code>. Casi todas van en pareja: una <b>etiqueta de apertura</b> (<i>start tag</i>), como <code>&lt;h1&gt;</code>, y una <b>etiqueta de cierre</b> (<i>end tag</i>), igual pero con una barra, <code>&lt;/h1&gt;</code>. Lo que queda en medio es el <b>contenido</b> (<i>content</i>). Las dos etiquetas con su contenido forman un <b>elemento</b> (<i>element</i>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ese elemento dice: «Rocío Andrade es el título principal». El nombre de la etiqueta, <code>h1</code>, viene del inglés <i>heading 1</i>, encabezado de nivel 1.</p><p>Algunas etiquetas llevan datos extra, llamados <b>atributos</b> (<i>attributes</i>). Van dentro de la etiqueta de apertura, cada uno con su nombre, un signo igual y su <b>valor</b> (<i>value</i>) entre comillas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;a href="proyectos.html"&gt;Proyectos&lt;/a&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Aquí, <code>a</code> es un enlace, <code>href</code> es el atributo que dice adónde lleva y <code>proyectos.html</code> es su valor. Un elemento puede tener varios atributos, separados por espacios, en cualquier orden.</p><p>Unos pocos elementos no tienen contenido ni etiqueta de cierre: se llaman <b>elementos vacíos</b> (<i>void elements</i>). El más común es la imagen, que solo necesita sus atributos:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;img src="img/rocio-400.jpg" width="400" height="400" alt="Retrato de Rocío Andrade"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:740px" role="img" aria-label="Las partes de un elemento. Arriba, en letra grande, a href igual proyectos.html, el texto Proyectos y la etiqueta de cierre barra a. Llaves nombran cada parte: la etiqueta de apertura, el nombre de la etiqueta a, el atributo href, su valor proyectos.html entre comillas, el contenido Proyectos y la etiqueta de cierre. Una llave abajo abarca todo y dice el elemento. Debajo, un elemento vacío: img con src y alt, con la nota sin contenido y sin etiqueta de cierre.">
+
+<g style="font-family:var(--f-mono);font-size:22px" class="t">
+<text x="40" y="96"><tspan class="k-apl t-b">&lt;a</tspan> <tspan class="k-tra t-b">href</tspan>=<tspan class="k-red t-b">"proyectos.html"</tspan><tspan class="k-apl t-b">&gt;</tspan>Proyectos<tspan class="k-apl t-b">&lt;/a&gt;</tspan></text>
+</g>
+
+<path d="M40 44V36H370V44" class="ln s-apl"/>
+<text x="205" y="26" class="t t-s t-b k-apl" text-anchor="middle">etiqueta de apertura</text>
+<path d="M494 44V36H546V44" class="ln s-apl"/>
+<text x="520" y="26" class="t t-s t-b k-apl" text-anchor="middle">etiqueta de cierre</text>
+
+<path d="M60 74V58" class="ln s-apl"/>
+<text x="68" y="64" class="t t-s k-apl">nombre de la etiqueta: a, de enlace</text>
+<path d="M80 108V116H132V108" class="ln s-tra"/>
+<text x="106" y="134" class="t t-s k-tra" text-anchor="middle">atributo</text>
+<text x="106" y="150" class="t t-s t-m" text-anchor="middle">un dato extra</text>
+<path d="M146 108V116H356V108" class="ln s-red"/>
+<text x="252" y="134" class="t t-s k-red" text-anchor="middle">valor, entre comillas</text>
+<text x="252" y="150" class="t t-s t-m" text-anchor="middle">adónde lleva</text>
+<path d="M370 108V116H490V108" class="ln"/>
+<text x="430" y="134" class="t t-s t-b" text-anchor="middle">contenido</text>
+<text x="430" y="150" class="t t-s t-m" text-anchor="middle">lo que se ve</text>
+<path d="M40 166V176H546V166" class="ln"/>
+<path d="M293 176V186" class="ln"/>
+<text x="293" y="204" class="t t-b" text-anchor="middle">el elemento</text>
+
+<rect x="600" y="40" width="284" height="150" rx="10" class="caja"/>
+<text x="616" y="64" class="t t-xs t-m">ASÍ SE VE EN LA PÁGINA</text>
+<text x="616" y="104" class="t" style="font-family:Georgia,serif;font-size:18px;fill:var(--accent);text-decoration:underline">Proyectos</text>
+<text x="616" y="136" class="t t-s t-m">al tocarlo, el navegador abre</text>
+<text x="616" y="152" class="t t-s t-m">proyectos.html</text>
+<text x="616" y="176" class="t t-s t-m">las etiquetas no se ven</text>
+
+<rect x="40" y="232" width="844" height="84" rx="10" class="c-enl"/>
+<text x="56" y="256" class="t t-xs k-enl">UN ELEMENTO VACÍO</text>
+<text x="56" y="290" style="font-family:var(--f-mono);font-size:17px" class="t"><tspan class="k-apl t-b">&lt;img</tspan> <tspan class="k-tra t-b">src</tspan>=<tspan class="k-red t-b">"img/rocio-400.jpg"</tspan> <tspan class="k-tra t-b">alt</tspan>=<tspan class="k-red t-b">"Retrato de Rocío Andrade"</tspan><tspan class="k-apl t-b">&gt;</tspan></text>
+<text x="56" y="308" class="t t-s t-m">sin contenido y sin etiqueta de cierre: todo lo dicen sus atributos</text>
+</svg></div><figcaption><b>Las partes de un elemento.</b> Arriba, <code>&lt;a href="proyectos.html"&gt;Proyectos&lt;/a&gt;</code> en letra grande, con llaves que nombran cada parte: la etiqueta de apertura, el nombre de la etiqueta (<code>a</code>), el atributo (<code>href</code>), su valor (<code>"proyectos.html"</code>), el contenido (<code>Proyectos</code>) y la etiqueta de cierre (<code>&lt;/a&gt;</code>). Una llave abajo abarca todo: «el elemento». Debajo, un elemento vacío, <code>&lt;img src="…" alt="…"&gt;</code>, con la nota «sin contenido y sin cierre».</figcaption></figure><div class="prose"><p>Lo último es el <b>anidamiento</b> (<i>nesting</i>): un elemento puede ir dentro de otro, como los frascos dentro de la caja. Una lista contiene sus elementos; un párrafo puede contener un enlace:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;p&gt;&lt;a href="contacto.html"&gt;Escríbeme para un encargo&lt;/a&gt;&lt;/p&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La regla es una sola: <b>lo último que abres es lo primero que cierras</b>. El enlace se abrió dentro del párrafo, así que se cierra antes que el párrafo. Las etiquetas se pueden meter unas en otras, pero no cruzar.</p></div><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:740px" role="img" aria-label="Anidar bien y anidar mal. A la izquierda, bien: p, a, cierre de a, cierre de p, dibujado como la caja del párrafo que contiene entera la caja del enlace. Lo último que se abre es lo primero que se cierra. A la derecha, mal: p, a, cierre de p, y el enlace nunca se cierra, con la caja del enlace saliéndose por el borde de la caja del párrafo y una marca naranja: una caja abierta se sale de la otra. Debajo de la columna mal, lo que hace el navegador: cierra el párrafo y el enlace dentro de él, recuerda que el enlace quedó abierto y envuelve lo que sigue en otra copia del mismo enlace, así que el enlace se repite donde no lo escribiste.">
+<text x="215" y="30" class="t t-b" style="fill:var(--good)" text-anchor="middle">bien</text>
+<text x="215" y="58" class="t t-mono" style="font-size:15px" text-anchor="middle">&lt;p&gt;&lt;a&gt;Escríbeme&lt;/a&gt;&lt;/p&gt;</text>
+<rect x="40" y="80" width="350" height="110" rx="10" class="c-apl"/>
+<text x="56" y="102" class="t t-s t-b k-apl t-mono">p</text>
+<rect x="90" y="112" width="250" height="56" rx="8" class="c-tra"/>
+<text x="106" y="134" class="t t-s t-b k-tra t-mono">a</text>
+<text x="215" y="150" class="t t-s" text-anchor="middle">Escríbeme</text>
+<text x="215" y="214" class="t t-s t-m" text-anchor="middle">lo último que abres es lo primero que cierras:</text>
+<text x="215" y="230" class="t t-s t-m" text-anchor="middle">la caja del enlace queda entera dentro del párrafo</text>
+
+<text x="670" y="30" class="t t-b k-warm" text-anchor="middle">mal</text>
+<text x="670" y="58" class="t t-mono" style="font-size:15px" text-anchor="middle">&lt;p&gt;&lt;a&gt;Escríbeme&lt;/p&gt;   (falta &lt;/a&gt;)</text>
+<rect x="490" y="80" width="300" height="110" rx="10" class="c-apl"/>
+<text x="506" y="102" class="t t-s t-b k-apl t-mono">p</text>
+<rect x="540" y="112" width="320" height="56" rx="8" class="c-tra" style="stroke-dasharray:5 4"/>
+<text x="556" y="134" class="t t-s t-b k-tra t-mono">a</text>
+<text x="660" y="150" class="t t-s" text-anchor="middle">Escríbeme</text>
+<circle cx="790" cy="140" r="15" style="fill:none;stroke:var(--warm);stroke-width:2.5"/>
+<text x="670" y="214" class="t t-s t-b k-warm" text-anchor="middle">una caja abierta se sale de la otra</text>
+
+<rect x="440" y="244" width="444" height="104" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="456" y="266" class="t t-xs k-warm">LO QUE HACE EL NAVEGADOR</text>
+<text x="456" y="288" class="t t-s">1. Al ver &lt;/p&gt;, cierra el enlace y el párrafo.</text>
+<text x="456" y="308" class="t t-s">2. Recuerda que el enlace quedó abierto.</text>
+<text x="456" y="328" class="t t-s">3. Envuelve lo que sigue en una copia del mismo enlace.</text>
+
+<rect x="40" y="260" width="350" height="72" rx="10" class="caja"/>
+<text x="56" y="284" class="t t-s">El navegador nunca se detiene por un error:</text>
+<text x="56" y="302" class="t t-s">la especificación de HTML dice cómo arreglar</text>
+<text x="56" y="320" class="t t-s">cada uno. Pero su arreglo puede no ser el tuyo.</text>
+</svg></div><figcaption><b>Anidar bien y anidar mal.</b> Dos columnas. A la izquierda, «bien»: <code>&lt;p&gt;&lt;a&gt;…&lt;/a&gt;&lt;/p&gt;</code>, dibujado como una caja del párrafo que contiene, entera, la caja del enlace. A la derecha, «mal»: <code>&lt;p&gt;&lt;a&gt;…&lt;/p&gt;</code>, con el enlace sin cerrar y su caja saliéndose por el borde de la del párrafo. Debajo de la columna mal, lo que hace el navegador: al ver <code>&lt;/p&gt;</code> cierra el enlace y el párrafo, recuerda que el enlace quedó abierto y envuelve lo que sigue en una copia del mismo enlace, que aparece donde no lo escribiste.</figcaption></figure><div class="prose"><p>¿Qué pasa si te equivocas? El navegador no se queja ni se detiene. HTML está hecho para tolerar errores: la especificación dice, paso a paso, cómo debe arreglar cada equivocación, y todos los navegadores la siguen igual. El problema es que el arreglo no siempre es el que querías, y el resultado puede verse muy distinto de lo que esperabas. El laboratorio lo muestra con la página de Rocío.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Etiqueta mal cerrada: rompe el anidamiento y mira cómo el navegador corrige el árbol a su manera</h3></div><p class="hint">La página de inicio de Rocío, entera. Elige un error de la lista (un enlace sin cerrar, un título sin cerrar, dos etiquetas cruzadas o un elemento de lista sin cerrar), o edita el código a mano. A la derecha ves la página como queda y, abajo, el árbol que armó el analizador de HTML de tu propio navegador, con lo que el navegador agregó marcado en naranja. La lectura cuenta cuántas etiquetas escribiste y cuántos elementos hay en el árbol.</p><style>
+[id="02-lab-2"] .c02b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+[id="02-lab-2"] .c02b-src{width:100%;box-sizing:border-box;min-height:300px;font:500 .76rem/1.5 var(--f-mono);padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical;white-space:pre;overflow:auto;font-variant-ligatures:none}
+[id="02-lab-2"] .c02b-vista{width:100%;height:300px;border:1.5px solid var(--line);border-radius:10px;background:#fff;display:block;box-sizing:border-box}
+[id="02-lab-2"] .c02b-arbol{font:500 .76rem/1.55 var(--f-mono);border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;max-height:340px;overflow:auto;position:relative;font-variant-ligatures:none}
+[id="02-lab-2"] .c02b-arbol div{white-space:nowrap}
+[id="02-lab-2"] .c02b-arbol .tx{color:var(--muted)}
+[id="02-lab-2"] .c02b-arbol .copia{background:var(--warm-soft);color:var(--warm);font-weight:700;border-radius:3px}
+[id="02-lab-2"] .c02b-arbol .dentro{background:var(--warm-soft);border-radius:3px}
+[id="02-lab-2"] .c02b-arbol small{font:600 .7rem var(--f-display);color:var(--warm);margin-left:6px}
+[id="02-lab-2"] .c02b-tit{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+[id="02-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">El código es el <code>index.html</code> de <code>cap02_tu_primera_pagina</code>. En la vista, las imágenes se ven más chicas para que entre la página.</p>
+<div class="opciones">
+  <label>Elige un error <select id="c02b-err">
+    <option value="ninguno">Sin errores (la página como está en la carpeta)</option>
+    <option value="a">Falta el &lt;/a&gt; de «Escríbeme para un encargo»</option>
+    <option value="h2">Falta el &lt;/h2&gt; de «Experiencia»</option>
+    <option value="em">Etiquetas cruzadas: &lt;em&gt; abierto y &lt;/p&gt; antes de &lt;/em&gt;</option>
+    <option value="li">Falta un &lt;/li&gt; en «Habilidades»</option>
+  </select></label>
+</div>
+<div class="c02b-cols">
+  <label style="display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0">El código que escribiste (puedes editarlo)
+    <textarea class="c02b-src" id="c02b-src" spellcheck="false" autocomplete="off">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Rocío Andrade&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="index.html"&gt;Rocío Andrade&lt;/a&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="proyectos.html"&gt;Proyectos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;img src="img/rocio-400.jpg" width="400" height="400" alt="Retrato de Rocío Andrade"&gt;
+  &lt;h1&gt;Rocío Andrade&lt;/h1&gt;
+  &lt;p&gt;Ilustradora y diseñadora gráfica en Medellín&lt;/p&gt;
+  &lt;p&gt;Dibujo para que una idea se entienda de un vistazo: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.&lt;/p&gt;
+  &lt;p&gt;&lt;a href="contacto.html"&gt;Escríbeme para un encargo&lt;/a&gt;&lt;/p&gt;
+
+  &lt;h2&gt;Experiencia&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;
+      &lt;h3&gt;Ilustradora independiente&lt;/h3&gt;
+      &lt;p&gt;marzo de 2022 a hoy&lt;/p&gt;
+      &lt;p&gt;Encargos para editoriales, festivales y negocios de barrio. Ilustré tres libros infantiles y la identidad de doce marcas.&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;h3&gt;Diseñadora gráfica en un estudio de diseño&lt;/h3&gt;
+      &lt;p&gt;febrero de 2019 a febrero de 2022&lt;/p&gt;
+      &lt;p&gt;Carteles, empaques y redes sociales para clientes de comida y cultura.&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;h3&gt;Asistente de ilustración en una editorial&lt;/h3&gt;
+      &lt;p&gt;julio de 2017 a enero de 2019&lt;/p&gt;
+      &lt;p&gt;Color y limpieza de ilustraciones para libros de texto.&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;h2&gt;Habilidades&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Ilustración digital&lt;/li&gt;
+    &lt;li&gt;Acuarela&lt;/li&gt;
+    &lt;li&gt;Tipografía&lt;/li&gt;
+    &lt;li&gt;Identidad de marca&lt;/li&gt;
+    &lt;li&gt;Maquetación editorial&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Formación&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Diseño gráfico: carrera profesional, 2012 a 2017&lt;/li&gt;
+    &lt;li&gt;Ilustración para libros infantiles: diplomado, 2020&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Un proyecto destacado&lt;/h2&gt;
+  &lt;img src="img/cuentos-del-rio-600.jpg" width="600" height="400" alt="Portada de «Cuentos del río»"&gt;
+  &lt;p&gt;«Cuentos del río», libro infantil de 32 páginas (2024). &lt;a href="proyectos.html"&gt;Ver todos los proyectos&lt;/a&gt;.&lt;/p&gt;
+
+  &lt;p&gt;© 2026 Rocío Andrade. Página hecha a mano con HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+  </label>
+  <div style="display:grid;gap:4px;min-width:0"><span style="font:600 .82rem var(--f-display);color:var(--muted)">La página que resulta</span>
+    <iframe class="c02b-vista" id="c02b-vista" sandbox="" title="La página que resulta del código"></iframe>
+  </div>
+</div>
+<div>
+  <p class="c02b-tit">El árbol que armó tu navegador (dentro de body)</p>
+  <div class="c02b-arbol" id="c02b-arbol" role="tree" aria-label="Árbol del DOM"></div>
+</div>
+<div class="readout texto" id="c02b-out" aria-live="polite"></div></div></section>
+<section><h2>La estructura mínima: <code>doctype</code>, <code>html</code>, <code>head</code> y <code>body</code></h2><div class="prose"><p>Toda página empieza con el mismo esqueleto. Este es el de la página de Rocío:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;!doctype html&gt;</span>
+<span class="ln">&lt;html lang="es"&gt;</span>
+<span class="ln">&lt;head&gt;</span>
+<span class="ln">  &lt;meta charset="utf-8"&gt;</span>
+<span class="ln">  &lt;title&gt;Rocío Andrade&lt;/title&gt;</span>
+<span class="ln">&lt;/head&gt;</span>
+<span class="ln">&lt;body&gt;</span>
+<span class="ln">  …aquí va todo lo que se ve…</span>
+<span class="ln">&lt;/body&gt;</span>
+<span class="ln">&lt;/html&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Línea por línea:</p><ul><li><code>&lt;!doctype html&gt;</code> es la <b>declaración de tipo de documento</b> (<i>document type declaration</i>). No es una etiqueta: es un aviso al navegador de que la página sigue el HTML actual. Sin ella, el navegador entra en el <b>modo de compatibilidad</b> (<i>quirks mode</i>), que imita los errores de los navegadores de fines de los noventa para no romper páginas viejas. Con ella, usa el <b>modo estándar</b> (<i>standards mode</i>). Va siempre en la primera línea.</li><li><code>&lt;html lang="es"&gt;</code> es el <b>elemento raíz</b> (<i>root element</i>): contiene todo lo demás. El atributo <code>lang</code> dice en qué idioma está la página. Parece un detalle, pero lo usan los lectores de pantalla para pronunciar bien, los traductores automáticos para saber desde qué idioma traducir y los buscadores para mostrar la página a quien busca en español.</li><li><code>&lt;head&gt;</code> es la <b>cabecera del documento</b>: datos sobre la página que no se ven en ella.</li><li><code>&lt;meta charset="utf-8"&gt;</code> declara la <b>codificación de caracteres</b> (<i>character encoding</i>): cómo se guardan las letras como números. UTF-8 sirve para todos los idiomas y es la que guardan los editores modernos. Sin esta línea, el navegador puede adivinar mal y mostrar <code>RocÃ­o</code> en lugar de <code>Rocío</code>. La especificación pide que esté dentro de los primeros 1.024 bytes del archivo, así que va primera en el <code>head</code>.</li><li><code>&lt;title&gt;</code> es el <b>título del documento</b>: el texto de la pestaña del navegador, el nombre del marcador si alguien guarda la página y el título azul en los resultados de búsqueda. En el capítulo 11 lo vas a cambiar por uno pensado para Google.</li><li><code>&lt;body&gt;</code> es el <b>cuerpo</b> (<i>body</i>): todo lo que se ve en la página.</li></ul></div><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:740px" role="img" aria-label="La estructura mínima y dónde se ve cada parte. A la izquierda, el esqueleto como cajas anidadas: doctype html arriba, suelto, con la nota modo estándar. La caja html con lang igual es contiene la caja head, con meta charset utf-8 y title Rocío Andrade, y la caja body, con lo que se ve. A la derecha, una ventana de navegador. Una flecha va de title a la pestaña, que dice Rocío Andrade. Otra va de body al área de la página. Una nota junto a head dice que no se ve, pero que el navegador, los lectores de pantalla y los buscadores lo leen.">
+<defs>
+<marker id="f02d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="24" y="34" class="t t-mono t-b">&lt;!doctype html&gt;</text>
+<text x="170" y="34" class="t t-s t-m">→ modo estándar</text>
+<rect x="20" y="48" width="380" height="316" rx="10" class="caja"/>
+<text x="36" y="72" class="t t-mono t-b">&lt;html lang="es"&gt;</text>
+<text x="200" y="72" class="t t-s t-m">el idioma de la página</text>
+<rect x="40" y="86" width="340" height="122" rx="8" class="c-enl"/>
+<text x="56" y="108" class="t t-mono t-b k-enl">&lt;head&gt;</text>
+<text x="128" y="108" class="t t-s t-m">datos sobre la página</text>
+<rect x="56" y="118" width="308" height="30" rx="6" class="caja"/>
+<text x="68" y="138" class="t t-s t-mono">&lt;meta charset="utf-8"&gt;</text>
+<text x="252" y="138" class="t t-s t-m">las letras</text>
+<rect x="56" y="158" width="308" height="34" rx="6" class="caja"/>
+<text x="68" y="180" class="t t-s t-mono">&lt;title&gt;Rocío Andrade&lt;/title&gt;</text>
+<rect x="40" y="222" width="340" height="126" rx="8" class="c-apl"/>
+<text x="56" y="244" class="t t-mono t-b k-apl">&lt;body&gt;</text>
+<text x="128" y="244" class="t t-s t-m">todo lo que se ve</text>
+<text x="56" y="272" class="t t-s t-mono">&lt;img …&gt;</text>
+<text x="56" y="292" class="t t-s t-mono">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</text>
+<text x="56" y="312" class="t t-s t-mono">&lt;p&gt;…&lt;/p&gt;  &lt;ul&gt;…&lt;/ul&gt;</text>
+<text x="56" y="332" class="t t-s t-mono">&lt;a href="…"&gt;…&lt;/a&gt;</text>
+
+
+<rect x="500" y="48" width="384" height="316" rx="10" class="caja"/>
+<rect x="500" y="48" width="384" height="34" rx="10" style="fill:var(--paper);stroke:var(--line)"/>
+<rect x="512" y="56" width="150" height="26" rx="6" class="caja"/>
+<text x="524" y="74" class="t t-s t-b">Rocío Andrade</text>
+<text x="640" y="74" class="t t-s t-m">×</text>
+<rect x="512" y="92" width="360" height="22" rx="11" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="524" y="107" class="t t-xs t-mono t-m">file:///…/index.html</text>
+<rect x="512" y="124" width="360" height="228" rx="4" class="c-apl" style="stroke-dasharray:5 4"/>
+<rect x="528" y="140" width="56" height="56" class="caja"/>
+<text x="528" y="226" class="t" style="font-family:Georgia,serif;font-size:19px;font-weight:700">Rocío Andrade</text>
+<text x="528" y="248" class="t t-s" style="font-family:Georgia,serif">Ilustradora y diseñadora gráfica…</text>
+<text x="528" y="272" class="t t-s" style="font-family:Georgia,serif">• Ilustración digital</text>
+<text x="528" y="290" class="t t-s" style="font-family:Georgia,serif">• Acuarela</text>
+
+<path d="M366 175C440 175 470 69 508 69" class="ln s-warm" marker-end="url(#f02d4-a)"/>
+<text x="420" y="132" class="t t-s t-b k-warm">la pestaña</text>
+<path d="M382 300H508" class="ln s-apl" marker-end="url(#f02d4-a)"/>
+<text x="410" y="292" class="t t-s t-b k-apl">la página</text>
+<text x="500" y="22" class="t t-s t-m"><tspan class="t-b k-enl">el head no se ve:</tspan> lo leen el navegador,</text>
+<text x="500" y="38" class="t t-s t-m">los lectores de pantalla y los buscadores</text>
+</svg></div><figcaption><b>La estructura mínima y dónde se ve cada parte.</b> A la izquierda, el esqueleto de la página como cajas anidadas: <code>&lt;!doctype html&gt;</code> arriba, suelto; la caja <code>html</code> (con <code>lang="es"</code>) contiene la caja <code>head</code>, con <code>meta charset</code> y <code>title</code>, y la caja <code>body</code>. A la derecha, una ventana de navegador. Flechas: de <code>title</code> a la pestaña, que dice «Rocío Andrade»; de <code>body</code> al área de la página; arriba, una nota sobre el <code>head</code>: «no se ve: lo leen el navegador, los lectores de pantalla y los buscadores». Arriba a la izquierda, <code>doctype</code> con la nota «modo estándar».</figcaption></figure><div class="prose"><p>Puedes escribir las etiquetas en mayúsculas o en minúsculas: a HTML le da igual. La costumbre, y la de este curso, es usar minúsculas. Los espacios y saltos de línea de más tampoco cambian nada en la página: el navegador junta varios espacios seguidos en uno solo. Por eso los programadores <b>sangran</b> (<i>indent</i>) el código, con espacios al principio de la línea, para que se vea qué está dentro de qué. El navegador no lo nota; las personas sí.</p></div></section>
+<section><h2>Títulos, párrafos, listas, enlaces e imágenes</h2><div class="prose"><p>Con el esqueleto listo, el <code>body</code> se llena con cinco tipos de elementos. Son los mismos que usa cualquier documento, de una carta a un currículo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el currículo en papel. Tiene un nombre arriba, grande. Después, títulos de sección, como «Experiencia» o «Formación». Debajo de cada uno, párrafos y listas. Hay una foto, y al pie, un correo o un teléfono para escribirte. Una página personal es ese mismo papel, con la ventaja de que los datos de contacto se pueden tocar.</p></div><div class="prose"><p><b>Títulos.</b> HTML tiene seis niveles de <b>encabezados</b> (<i>headings</i>), de <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>. El <code>h1</code> es el título de toda la página, y lo normal es que haya uno solo. Los <code>h2</code> son las secciones, los <code>h3</code> las subsecciones, y así. En la página de Rocío, su nombre es el <code>h1</code>; «Experiencia», «Habilidades» y «Formación» son <code>h2</code>, y cada trabajo es un <code>h3</code>. El nivel dice la jerarquía, no el tamaño: que se vea más grande o más chico lo decide el CSS. Cómo ordenar los encabezados y por qué importa tanto es tema del capítulo 3.</p><p><b>Párrafos.</b> Cada bloque de texto va en un <b>párrafo</b> (<i>paragraph</i>), <code>&lt;p&gt;</code>. El navegador deja un espacio entre uno y otro. Si quieres separar dos ideas, son dos párrafos; un salto de línea dentro del editor no basta, porque el navegador lo convierte en un espacio.</p><p><b>Listas.</b> Hay dos tipos. La <b>lista sin orden</b> (<i>unordered list</i>), <code>&lt;ul&gt;</code>, es para cosas donde el orden no importa, como las habilidades de Rocío; el navegador les pone viñetas. La <b>lista ordenada</b> (<i>ordered list</i>), <code>&lt;ol&gt;</code>, es para cosas donde sí importa, como su experiencia, de la más reciente a la más antigua; el navegador las numera. En las dos, cada elemento va en un <code>&lt;li&gt;</code> (<i>list item</i>, elemento de lista):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;h2&gt;Habilidades&lt;/h2&gt;</span>
+<span class="ln">&lt;ul&gt;</span>
+<span class="ln">  &lt;li&gt;Ilustración digital&lt;/li&gt;</span>
+<span class="ln">  &lt;li&gt;Acuarela&lt;/li&gt;</span>
+<span class="ln">  &lt;li&gt;Tipografía&lt;/li&gt;</span>
+<span class="ln">&lt;/ul&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Enlaces.</b> El <b>enlace</b> (<i>link</i>) es lo que hace web a la web. Se escribe con <code>&lt;a&gt;</code> (de <i>anchor</i>, ancla) y su atributo <code>href</code> dice adónde lleva. Puede ser otra página del mismo sitio, como <code>proyectos.html</code>; una dirección completa de otro sitio, como <code>https://example.com</code>, o una dirección de correo con el esquema <code>mailto:</code>, que abre el programa de correo con el destinatario ya escrito. Así es el enlace de la página de contacto de Rocío, con un dominio de ejemplo que no existe:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;p&gt;Escríbeme a &lt;a href="mailto:rocio@rocioandrade.example"&gt;rocio@rocioandrade.example&lt;/a&gt;.&lt;/p&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El texto del enlace importa: es lo que la persona lee para decidir si lo toca. «Ver todos los proyectos» dice adónde lleva; «haz clic aquí», no.</p><p><b>Imágenes.</b> La <b>imagen</b> (<i>image</i>) se escribe con <code>&lt;img&gt;</code>, un elemento vacío. Sus atributos hacen todo el trabajo:</p><ul><li><code>src</code> (de <i>source</i>, fuente) dice dónde está el archivo de la imagen. La imagen no va dentro del HTML: el navegador la pide aparte, como viste en el capítulo 1.</li><li><code>alt</code> es el <b>texto alternativo</b> (<i>alternative text</i>): lo que la imagen comunica, escrito con palabras. Lo lee en voz alta un lector de pantalla, lo muestra el navegador si la imagen no carga y lo usan los buscadores. Por ahora, la página de Rocío lleva textos simples, como «Retrato de Rocío Andrade»; en el capítulo 8 los vas a reescribir para que describan lo que importa.</li><li><code>width</code> y <code>height</code> dicen el ancho y el alto en píxeles. Con ellos, el navegador reserva el espacio de la imagen antes de que llegue, y el texto no salta cuando por fin aparece.</li></ul><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;img src="img/rocio-400.jpg" width="400" height="400" alt="Retrato de Rocío Andrade"&gt;</span>
+<span class="ln">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</span>
+<span class="ln">&lt;p&gt;Ilustradora y diseñadora gráfica en Medellín&lt;/p&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con esos cinco elementos, la página de Rocío ya está completa en contenido: su retrato, su nombre, su oficio, su experiencia, sus habilidades, su formación, un proyecto destacado y un enlace para escribirle. Se ve como un documento de los años noventa, en letra negra sobre fondo blanco, porque todavía no tiene CSS. Eso no es un problema: es la base sobre la que se va a construir todo lo demás, y se puede leer completa.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Editor en vivo: escribe HTML a la izquierda y mira la página a la derecha</h3></div><p class="hint">El código de la página de inicio de Rocío, listo para editar. Cambia su nombre por el tuyo, agrega una habilidad, convierte la lista de habilidades en lista ordenada o cambia la ruta de una imagen, y mira la página redibujarse al instante. Los botones hacen algunos cambios por ti: un párrafo nuevo, una habilidad más, la lista ordenada, una imagen sin <code>alt</code> o una ruta equivocada. Debajo, la lectura cuenta los títulos, las listas, los enlaces y las imágenes que el navegador encontró, y avisa si falta algo de la estructura mínima o si una imagen no tiene texto alternativo.</p><style>
+[id="02-lab-1"] .c02a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+[id="02-lab-1"] .c02a-src{width:100%;box-sizing:border-box;min-height:380px;font:500 .78rem/1.5 var(--f-mono);padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical;tab-size:2;white-space:pre;overflow:auto;font-variant-ligatures:none}
+[id="02-lab-1"] .c02a-nav{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);display:grid;grid-template-rows:auto 1fr;min-width:0}
+[id="02-lab-1"] .c02a-barra{display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--paper);border-bottom:1px solid var(--line);font:600 .78rem var(--f-display);min-width:0}
+[id="02-lab-1"] .c02a-barra span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:6px 6px 0 0;padding:2px 10px;max-width:100%}
+[id="02-lab-1"] .c02a-vista{width:100%;height:380px;border:0;background:#fff;display:block}
+[id="02-lab-1"] .readout.texto{display:block;line-height:1.55}
+[id="02-lab-1"] .c02a-lista{margin:.3em 0 0;padding-left:1.2em}
+</style>
+<p class="hint">El código es el <code>index.html</code> de <code>cap02_tu_primera_pagina</code>. Las imágenes de Rocío vienen dentro del laboratorio; si cambias su ruta, se rompen igual que en tu carpeta. Los enlaces no se siguen dentro del laboratorio, y las imágenes se ven más chicas para que entre la página.</p>
+<div class="btns" role="group" aria-label="Cambios rápidos">
+  <button type="button" data-a="parrafo">Agregar un párrafo</button>
+  <button type="button" data-a="habilidad">Agregar una habilidad</button>
+  <button type="button" data-a="ordenada">Habilidades como lista ordenada</button>
+  <button type="button" data-a="sinalt">Imagen sin alt</button>
+  <button type="button" data-a="ruta">Ruta equivocada</button>
+  <button type="button" data-a="restaurar">Restaurar</button>
+</div>
+<div class="c02a-cols">
+  <label style="display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0">index.html
+    <textarea class="c02a-src" id="c02a-src" spellcheck="false" autocomplete="off">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Rocío Andrade&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="index.html"&gt;Rocío Andrade&lt;/a&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="proyectos.html"&gt;Proyectos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;img src="img/rocio-400.jpg" width="400" height="400" alt="Retrato de Rocío Andrade"&gt;
+  &lt;h1&gt;Rocío Andrade&lt;/h1&gt;
+  &lt;p&gt;Ilustradora y diseñadora gráfica en Medellín&lt;/p&gt;
+  &lt;p&gt;Dibujo para que una idea se entienda de un vistazo: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.&lt;/p&gt;
+  &lt;p&gt;&lt;a href="contacto.html"&gt;Escríbeme para un encargo&lt;/a&gt;&lt;/p&gt;
+
+  &lt;h2&gt;Experiencia&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;
+      &lt;h3&gt;Ilustradora independiente&lt;/h3&gt;
+      &lt;p&gt;marzo de 2022 a hoy&lt;/p&gt;
+      &lt;p&gt;Encargos para editoriales, festivales y negocios de barrio. Ilustré tres libros infantiles y la identidad de doce marcas.&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;h3&gt;Diseñadora gráfica en un estudio de diseño&lt;/h3&gt;
+      &lt;p&gt;febrero de 2019 a febrero de 2022&lt;/p&gt;
+      &lt;p&gt;Carteles, empaques y redes sociales para clientes de comida y cultura.&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;h3&gt;Asistente de ilustración en una editorial&lt;/h3&gt;
+      &lt;p&gt;julio de 2017 a enero de 2019&lt;/p&gt;
+      &lt;p&gt;Color y limpieza de ilustraciones para libros de texto.&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;h2&gt;Habilidades&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Ilustración digital&lt;/li&gt;
+    &lt;li&gt;Acuarela&lt;/li&gt;
+    &lt;li&gt;Tipografía&lt;/li&gt;
+    &lt;li&gt;Identidad de marca&lt;/li&gt;
+    &lt;li&gt;Maquetación editorial&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Formación&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Diseño gráfico: carrera profesional, 2012 a 2017&lt;/li&gt;
+    &lt;li&gt;Ilustración para libros infantiles: diplomado, 2020&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Un proyecto destacado&lt;/h2&gt;
+  &lt;img src="img/cuentos-del-rio-600.jpg" width="600" height="400" alt="Portada de «Cuentos del río»"&gt;
+  &lt;p&gt;«Cuentos del río», libro infantil de 32 páginas (2024). &lt;a href="proyectos.html"&gt;Ver todos los proyectos&lt;/a&gt;.&lt;/p&gt;
+
+  &lt;p&gt;© 2026 Rocío Andrade. Página hecha a mano con HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+  </label>
+  <div class="c02a-nav">
+    <div class="c02a-barra"><span id="c02a-pestana">Rocío Andrade</span></div>
+    <iframe class="c02a-vista" id="c02a-vista" sandbox="" title="La página que resulta del código"></iframe>
+  </div>
+</div>
+<div class="readout texto" id="c02a-out" aria-live="polite"></div></div></section>
+<section><h2>Rutas relativas entre archivos</h2><div class="prose"><p>La página de inicio de Rocío pide su retrato así: <code>src="img/rocio-400.jpg"</code>. Esa dirección no dice en qué computador ni en qué disco está la foto. Dice cómo llegar a ella desde donde está la página.</p></div><div class="analogia"><b>Imagínalo así</b><p>Si alguien te pregunta en tu casa dónde está la cocina, no le das la dirección de la casa con el país y la ciudad. Le dices «al fondo del pasillo, a la derecha». Esa indicación funciona desde donde estás parado. Si la persona estuviera en el segundo piso, le dirías primero «baja la escalera». Una ruta relativa es eso: indicaciones desde aquí.</p></div><div class="prose"><p>Una <b>ruta relativa</b> (<i>relative path</i>) dice dónde está un archivo a partir de la carpeta del archivo que lo pide. Tiene tres piezas:</p><ul><li>Un nombre solo, como <code>proyectos.html</code>, significa «en esta misma carpeta».</li><li>Un nombre de carpeta con una barra, como <code>img/rocio-400.jpg</code>, significa «entra en la carpeta <code>img</code> y busca ahí».</li><li>Dos puntos y una barra, <code>../</code>, significan «sube una carpeta». Desde una página guardada en <code>errores/</code>, la foto está en <code>../img/rocio-400.jpg</code>: sube a la carpeta del capítulo y entra en <code>img</code>.</li></ul><p>Lo contrario es una <b>dirección absoluta</b> (<i>absolute URL</i>): la dirección completa, con esquema y dominio, como <code>https://example.com/foto.jpg</code>. Funciona desde cualquier lugar, y es la que usas para enlazar a otro sitio. Para los archivos de tu propio sitio conviene la relativa: así la carpeta funciona igual en tu computador, abierta con doble clic, que publicada en internet, porque las ubicaciones de unos archivos respecto de otros no cambian.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:760px" role="img" aria-label="Rutas relativas. El árbol de la carpeta cap02_tu_primera_pagina con index.html, proyectos.html, la carpeta img con rocio-400.jpg y la carpeta errores con imagen-ruta-equivocada.html. Tres flechas apuntan al retrato. Desde index.html, verde: img/rocio-400.jpg, entra en img. Desde la página de errores, verde: ../img/rocio-400.jpg, sube una carpeta y entra en img. Desde la misma página de errores, naranja y cortada: img/rocio-400.jpg, que busca errores/img/rocio-400.jpg, una carpeta que no existe. Abajo, una nota: una ruta que empieza con barra va a la raíz del disco cuando abres el archivo con doble clic; en este curso, mejor no.">
+<defs>
+<marker id="f02d5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker>
+<marker id="f02d5-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<rect x="20" y="16" width="300" height="290" rx="10" class="caja"/>
+<text x="36" y="42" class="t t-b t-mono">cap02_tu_primera_pagina/</text>
+<path d="M44 52V250M44 82H60M44 118H60M44 174H60M44 250H60" class="ln"/>
+<text x="66" y="86" class="t t-s t-mono t-b k-apl">index.html</text>
+<text x="66" y="122" class="t t-s t-mono">proyectos.html</text>
+<text x="66" y="178" class="t t-s t-mono t-b">img/</text>
+<path d="M76 186V210H92" class="ln"/>
+<rect x="96" y="198" width="126" height="24" rx="5" class="c-red"/>
+<text x="104" y="214" class="t t-s t-mono t-b k-red">rocio-400.jpg</text>
+<text x="66" y="254" class="t t-s t-mono t-b">errores/</text>
+<path d="M76 262V284H92" class="ln"/>
+<text x="96" y="288" class="t t-s t-mono k-tra t-b">imagen-ruta-equivocada.html</text>
+
+
+<path d="M150 82C380 82 380 205 226 210" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#f02d5-ok)"/>
+<rect x="360" y="40" width="250" height="52" rx="8" class="caja" style="stroke:var(--good)"/>
+<text x="372" y="62" class="t t-s t-mono t-b">img/rocio-400.jpg</text>
+<text x="372" y="80" class="t t-s t-m">desde index.html: entra en img</text>
+
+
+<path d="M290 282C430 282 420 218 226 212" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#f02d5-ok)"/>
+<rect x="430" y="196" width="270" height="52" rx="8" class="caja" style="stroke:var(--good)"/>
+<text x="442" y="218" class="t t-s t-mono t-b">../img/rocio-400.jpg</text>
+<text x="442" y="236" class="t t-s t-m">desde errores/: sube una y entra en img</text>
+
+
+<path d="M300 294C360 330 420 330 470 316" class="ln ln-d" style="stroke:var(--warm);stroke-width:2" marker-end="url(#f02d5-no)"/>
+<rect x="476" y="280" width="404" height="66" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="488" y="304" class="t t-s t-mono t-b k-warm">img/rocio-400.jpg  (desde errores/)</text>
+<text x="488" y="322" class="t t-s">busca errores/img/rocio-400.jpg: esa carpeta</text>
+<text x="488" y="337" class="t t-s">no existe y la foto no aparece</text>
+
+<rect x="640" y="40" width="240" height="134" rx="8" class="caja"/>
+<text x="652" y="62" class="t t-xs t-m">LAS TRES PIEZAS</text>
+<text x="652" y="86" class="t t-s"><tspan class="t-mono t-b">foto.jpg</tspan>  en esta carpeta</text>
+<text x="652" y="110" class="t t-s"><tspan class="t-mono t-b">img/foto.jpg</tspan>  entra en img</text>
+<text x="652" y="134" class="t t-s"><tspan class="t-mono t-b">../foto.jpg</tspan>  sube una carpeta</text>
+<text x="652" y="160" class="t t-s t-m">sin «/» al principio</text>
+
+<text x="20" y="364" class="t t-s t-m">Una ruta que empieza con «/» va a la raíz: con doble clic, la raíz del disco (C:/). En este curso, todas las rutas son relativas.</text>
+</svg></div><figcaption><b>Rutas relativas.</b> El árbol de la carpeta <code>cap02_tu_primera_pagina</code>, con <code>index.html</code>, <code>proyectos.html</code>, la carpeta <code>img</code> con <code>rocio-400.jpg</code> y la carpeta <code>errores</code> con <code>imagen-ruta-equivocada.html</code>. Tres flechas llegan a <code>rocio-400.jpg</code>. Desde <code>index.html</code>, verde: <code>img/rocio-400.jpg</code>, «entra en img». Desde <code>errores/imagen-ruta-equivocada.html</code>, verde: <code>../img/rocio-400.jpg</code>, «sube una carpeta y entra en img». Desde la misma página de <code>errores</code>, naranja y cortada: <code>img/rocio-400.jpg</code>, que busca <code>errores/img/rocio-400.jpg</code>, una carpeta que no existe. Abajo, una nota: una ruta que empieza con <code>/</code> va a la raíz del disco cuando abres el archivo con doble clic; en este curso, mejor no.</figcaption></figure><div class="prose"><p>Hay una tercera forma, que vas a ver en sitios ajenos: la ruta que empieza con una barra, como <code>/img/rocio-400.jpg</code>. Significa «desde la raíz del sitio». En un servidor funciona, pero cuando abres la página con doble clic la raíz es la del disco (<code>C:/</code> en Windows), y la imagen no aparece. En este curso todas las rutas son relativas.</p><p>Dos trampas comunes, para cuando publiques. La primera son las mayúsculas: Windows y macOS no distinguen <code>Rocio.jpg</code> de <code>rocio.jpg</code>, así que en tu computador todo funciona aunque la ruta no coincida; la mayoría de los servidores, incluido GitHub Pages, sí los distinguen, y la imagen desaparece al publicar. La segunda son los espacios y las tildes en los nombres de archivo: funcionan, pero viajan codificados (<code>%20</code>, <code>%C3%AD</code>) y se rompen con facilidad. Por eso los archivos del curso se llaman como se llaman: minúsculas, sin tildes y con guiones.</p></div></section>
+<section><h2>Las herramientas del desarrollador: Elementos, Consola y Red, el taller que se usa en todo el curso</h2><div class="prose"><p>Ya escribiste HTML y lo abriste en el navegador. Ahora falta lo más útil: ver lo que el navegador hizo con él.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un mecánico no arregla un auto mirándolo desde la vereda. Levanta el capó, conecta un aparato que le dice qué sensor falla y prueba cada pieza en el taller. Las herramientas del desarrollador son ese capó abierto: dejan ver por dentro cualquier página, la tuya o la de un diario, sin romper nada.</p></div><div class="prose"><p>Todos los navegadores de escritorio traen un juego de <b>herramientas para desarrolladores</b> (<i>developer tools</i>, o <i>DevTools</i>). En Chrome y Edge se abren con F12, con Ctrl+Mayús+I en Windows y Linux, con Cmd+Option+I en macOS, o con clic derecho sobre cualquier parte de la página › Inspeccionar. Aparecen como un panel al costado o abajo, con varias pestañas. Este curso las nombra como las muestra Chrome en español, con el inglés la primera vez. En Firefox se abren igual y son casi las mismas, con otros nombres: la pestaña Elementos se llama Inspector. En Safari, primero hay que activar en los ajustes avanzados la opción de mostrar las funciones para desarrolladores web.</p><p>Vas a usar tres pestañas desde ahora, y otras más adelante.</p><p><b>Elementos</b> (<i>Elements</i>) muestra el árbol del DOM: lo que el navegador entendió de tu HTML, no el archivo que escribiste. Cada elemento se puede abrir y cerrar con su triángulo, y al pasar el ratón por encima se ilumina en la página. Al costado está el panel <b>Estilos</b> (<i>Styles</i>), con las reglas de CSS que se aplican al elemento elegido; lo vas a usar desde el capítulo 4. En Elementos puedes cambiar un texto, un atributo o un color y ver el resultado al instante. Esos cambios viven solo en la memoria de tu navegador: no tocan el archivo ni el servidor, y desaparecen al recargar.</p><p><b>Consola</b> (<i>Console</i>) es donde el navegador avisa lo que salió mal: una imagen que no encontró, un archivo que no pudo cargar, un error de JavaScript. Los errores aparecen en rojo y las advertencias en amarillo. También se puede escribir en ella, pero este curso no lo necesita.</p><p><b>Red</b> (<i>Network</i>) es la que usaste en el capítulo 1: cada archivo que la página pidió, con su código de estado, su tipo, su peso y su tiempo. Si una imagen no aparece, la Red la muestra en rojo.</p><p>Hay una cuarta herramienta, más vieja que todas: <b>ver el código fuente</b> (<i>view source</i>), con Ctrl+U (en macOS, Cmd+Option+U) o clic derecho › Ver código fuente de la página. Muestra el archivo tal como llegó, letra por letra. La diferencia con Elementos es justamente la del capítulo 1: el código fuente es lo que mandó el servidor; Elementos es el árbol que armó el navegador. Casi siempre coinciden. Cuando no, hay un error en el HTML.</p></div><figure class="fig fig-esquema" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="El taller: tres pestañas de las herramientas del desarrollador y una pregunta para cada una. A la izquierda, la página de Rocío en el navegador. A la derecha, tres recuadros. Elementos responde qué entendió el navegador, con un trozo del árbol: body, h1 Rocío Andrade, ul, y el panel Estilos al lado. Consola responde qué salió mal, con una línea roja: GET errores/img/rocio-400.jpg net::ERR_FILE_NOT_FOUND. Red responde qué archivos se pidieron y cuánto tardaron, con tres filas: index.html, rocio-400.jpg y cuentos-del-rio-600.jpg. Aparte, un cuarto recuadro: ver el código fuente, con Ctrl+U, responde qué llegó, letra por letra. Debajo, otro recuadro: si el código fuente no coincide con Elementos, el HTML tiene un error que el navegador arregló a su manera. Abajo a la derecha, un aviso: lo que cambias en las herramientas desaparece al recargar.">
+<rect x="16" y="16" width="250" height="330" rx="10" class="caja"/>
+<rect x="16" y="16" width="250" height="30" rx="10" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="28" y="36" class="t t-xs t-mono t-m">file:///…/index.html</text>
+<rect x="30" y="58" width="56" height="56" class="c-apl"/>
+<text x="30" y="140" class="t" style="font-family:Georgia,serif;font-size:18px;font-weight:700">Rocío Andrade</text>
+<text x="30" y="162" class="t t-s" style="font-family:Georgia,serif">Ilustradora y diseñadora…</text>
+<text x="30" y="192" class="t" style="font-family:Georgia,serif;font-size:15px;font-weight:700">Experiencia</text>
+<text x="30" y="212" class="t t-s" style="font-family:Georgia,serif">1. Ilustradora independiente</text>
+<text x="30" y="230" class="t t-s" style="font-family:Georgia,serif">2. Diseñadora gráfica…</text>
+<text x="141" y="290" class="t t-s t-b" text-anchor="middle">F12 · Ctrl+Mayús+I</text>
+<text x="141" y="306" class="t t-s t-m" text-anchor="middle">macOS: Cmd+Option+I</text>
+<text x="141" y="322" class="t t-s t-m" text-anchor="middle">o clic derecho › Inspeccionar</text>
+
+
+<rect x="290" y="16" width="290" height="160" rx="10" class="c-apl"/>
+<text x="306" y="40" class="t t-b k-apl">Elementos</text>
+<text x="390" y="40" class="t t-s t-m">¿qué entendió el navegador?</text>
+<rect x="306" y="52" width="160" height="110" rx="6" class="caja"/>
+<text x="316" y="72" class="t t-s t-mono">▾ &lt;body&gt;</text>
+<text x="330" y="92" class="t t-s t-mono">&lt;img …&gt;</text>
+<rect x="326" y="99" width="134" height="18" rx="3" class="c-tra"/>
+<text x="330" y="112" class="t t-s t-mono">&lt;h1&gt;Rocío…&lt;/h1&gt;</text>
+<text x="330" y="132" class="t t-s t-mono">▸ &lt;ul&gt;…&lt;/ul&gt;</text>
+<text x="330" y="152" class="t t-s t-mono">▸ &lt;ol&gt;…&lt;/ol&gt;</text>
+<rect x="474" y="52" width="94" height="110" rx="6" class="caja"/>
+<text x="482" y="70" class="t t-xs t-m">ESTILOS</text>
+<text x="482" y="92" class="t t-xs t-mono">element.style</text>
+<text x="482" y="108" class="t t-xs t-mono">{ }</text>
+<text x="482" y="132" class="t t-xs t-m">desde el cap. 4</text>
+
+
+<rect x="290" y="190" width="290" height="80" rx="10" class="c-red"/>
+<text x="306" y="214" class="t t-b k-red">Consola</text>
+<text x="370" y="214" class="t t-s t-m">¿qué salió mal?</text>
+<rect x="306" y="226" width="262" height="32" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="314" y="240" class="t t-xs t-mono k-warm">GET …/errores/img/rocio-400.jpg</text>
+<text x="314" y="253" class="t t-xs t-mono k-warm">net::ERR_FILE_NOT_FOUND</text>
+
+
+<rect x="290" y="284" width="290" height="104" rx="10" class="c-tra"/>
+<text x="306" y="308" class="t t-b k-tra">Red</text>
+<text x="340" y="308" class="t t-s t-m">¿qué se pidió y cuánto tardó?</text>
+<text x="306" y="330" class="t t-xs t-mono">index.html</text><text x="470" y="330" class="t t-xs t-mono">200</text><rect x="500" y="322" width="16" height="9" class="c-apl"/>
+<text x="306" y="350" class="t t-xs t-mono">rocio-400.jpg</text><text x="470" y="350" class="t t-xs t-mono">200</text><rect x="510" y="342" width="40" height="9" class="c-apl"/>
+<text x="306" y="370" class="t t-xs t-mono">cuentos-del-rio-600.jpg</text><text x="470" y="370" class="t t-xs t-mono">200</text><rect x="512" y="362" width="44" height="9" class="c-apl"/>
+
+
+<rect x="604" y="16" width="280" height="160" rx="10" class="caja" style="stroke-dasharray:6 4"/>
+<text x="620" y="40" class="t t-b">Ver código fuente</text>
+<text x="620" y="58" class="t t-s t-m">Ctrl+U · macOS: Cmd+Option+U</text>
+<text x="620" y="80" class="t t-s t-m">¿qué llegó, letra por letra?</text>
+<text x="620" y="106" class="t t-xs t-mono">1 &lt;!doctype html&gt;</text>
+<text x="620" y="122" class="t t-xs t-mono">2 &lt;html lang="es"&gt;</text>
+<text x="620" y="138" class="t t-xs t-mono">3 &lt;head&gt;</text>
+<rect x="604" y="190" width="280" height="80" rx="10" class="caja"/>
+<text x="620" y="214" class="t t-s t-b">Código fuente ≠ Elementos</text>
+<text x="620" y="234" class="t t-s t-m">cuando el HTML tiene un error:</text>
+<text x="620" y="252" class="t t-s t-m">el navegador lo arregló a su manera</text>
+
+<rect x="604" y="284" width="280" height="104" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="620" y="310" class="t t-s t-b k-warm">Lo que cambias aquí</text>
+<text x="620" y="328" class="t t-s">vive en la memoria del navegador:</text>
+<text x="620" y="346" class="t t-s">no toca el archivo ni el servidor,</text>
+<text x="620" y="364" class="t t-s">y desaparece al recargar.</text>
+<text x="450" y="412" class="t t-s t-m" text-anchor="middle">En Firefox, Elementos se llama Inspector; en Safari, hay que activar las funciones para desarrolladores web.</text>
+</svg></div><figcaption><b>El taller: tres pestañas y una pregunta para cada una.</b> Una ventana de navegador con la página de Rocío a la izquierda y las herramientas a la derecha. Tres recuadros, uno por pestaña. Elementos: «¿qué entendió el navegador?», con un trozo del árbol y el panel Estilos. Consola: «¿qué salió mal?», con una línea roja que termina en <code>ERR_FILE_NOT_FOUND</code>. Red: «¿qué archivos se pidieron y cuánto tardaron?», con tres filas, el HTML y dos imágenes. Aparte, un cuarto recuadro: ver el código fuente (Ctrl+U), «¿qué llegó, letra por letra?», y debajo, la pista de que algo falla: el código fuente no coincide con Elementos. Abajo a la derecha, un aviso: lo que cambias en las herramientas desaparece al recargar.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Cambia un titular en el panel Elementos</h3></div><p>Vas a inspeccionar el titular de un sitio de noticias, cambiar su texto y su color en vivo y recargar. No modificas nada del sitio: todo pasa en tu navegador. Usa la portada de un diario que leas.</p><ol class="steps"><li><span>Haz clic derecho sobre el titular principal y elige <b>Inspeccionar</b>. Se abren las herramientas con el elemento del titular marcado en <b>Elementos</b>.</span></li><li><span>Mira qué etiqueta tiene: muchas veces es un <code>h1</code>, un <code>h2</code> o un <code>h3</code> con un enlace <code>a</code> adentro.</span></li><li><span>Haz doble clic sobre el texto del titular dentro de Elementos (no en la página), escribe otro y aprieta Enter.</span></li><li><span>Con el elemento elegido, busca en el panel <b>Estilos</b> el primer recuadro, <code>element.style</code>. Haz clic dentro de sus llaves, escribe <code>color: red</code> y aprieta Enter.</span></li><li><span>Toma una captura si quieres y recarga la página con F5.</span></li></ol><p><b>Qué observar:</b> el titular cambia en la página en el momento, con tu texto y en rojo, y al recargar vuelve a ser el original. Los cambios solo existían en la copia de la página que armó tu navegador, en su memoria: el archivo del servidor nunca se tocó. Por eso una captura de una página «editada» no prueba nada, y por eso las herramientas sirven para probar cambios en tu página antes de escribirlos en el archivo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>El código fuente frente al panel Elementos, con una etiqueta mal cerrada</h3></div><p>Vas a comparar el HTML que llegó con el árbol que armó el navegador, en una página de la carpeta del capítulo con un error a propósito: al enlace «Escríbeme para un encargo» le falta su <code>&lt;/a&gt;</code>.</p><ol class="steps"><li><span>En la carpeta <code>cap02_tu_primera_pagina</code>, entra en <code>errores</code> y abre <code>etiqueta-mal-cerrada.html</code> con doble clic. Mira la página: desde «Experiencia» hacia abajo, ¿de qué color está el texto?</span></li><li><span>Abre el código fuente con Ctrl+U (en macOS, Cmd+Option+U). Busca con Ctrl+F (en macOS, Cmd+F) el texto <code>contacto.html</code> y anota cuántas veces aparece.</span></li><li><span>Vuelve a la página, abre las herramientas con F12 y elige <b>Elementos</b>. Haz clic en cualquier parte del árbol y busca otra vez <code>contacto.html</code> con Ctrl+F (en macOS, Cmd+F). Anota cuántas veces aparece.</span></li><li><span>En Elementos, abre el <code>&lt;a href="../contacto.html"&gt;</code> que quedó justo después del párrafo «Escríbeme para un encargo» y mira qué contiene.</span></li><li><span>Abre el archivo en tu editor, agrega el <code>&lt;/a&gt;</code> que falta antes del <code>&lt;/p&gt;</code>, guarda y recarga.</span></li></ol><p><b>Qué observar:</b> el código fuente tiene <code>contacto.html</code> 2 veces (el menú y el enlace roto); el árbol de Elementos, 4. El navegador cerró el enlace al llegar al <code>&lt;/p&gt;</code> y, para respetar lo que dice la especificación, abrió una copia del mismo enlace que envuelve todo lo que sigue: «Experiencia», la lista de trabajos, las habilidades, la formación y la imagen del proyecto destacado. Por eso todo eso sale azul y subrayado, y es un enlace a la página de contacto. La cuarta copia aparece dentro del último párrafo. Con el <code>&lt;/a&gt;</code> en su lugar, los dos conteos vuelven a 2 y la página se ve bien. Es el mismo caso y son las mismas cifras del laboratorio de la sección «Etiquetas, atributos y anidamiento».</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee el aviso de la Consola y corrige una ruta equivocada</h3></div><p>Vas a abrir una página a la que le falta el retrato, leer qué dice la Consola y corregir la ruta en el editor.</p><ol class="steps"><li><span>En la carpeta <code>errores</code>, abre <code>imagen-ruta-equivocada.html</code> con doble clic. Arriba, donde debería estar el retrato, aparece solo el texto «Retrato de Rocío Andrade» (o un ícono de imagen rota).</span></li><li><span>Abre las herramientas con F12 y elige <b>Consola</b>. Lee la línea roja: cuál es la dirección completa del archivo que el navegador buscó.</span></li><li><span>Elige <b>Red</b> y recarga con F5. Busca la fila de <code>rocio-400.jpg</code> y mira su estado.</span></li><li><span>Abre el archivo en tu editor y busca la etiqueta <code>&lt;img&gt;</code> del retrato: su <code>src</code> dice <code>img/rocio-400.jpg</code>. Cámbialo por <code>../img/rocio-400.jpg</code>, guarda y recarga.</span></li></ol><p><b>Qué observar:</b> la Consola dice que no pudo cargar el recurso, con el error <code>net::ERR_FILE_NOT_FOUND</code>, y muestra la dirección que buscó: termina en <code>errores/img/rocio-400.jpg</code>. El navegador hizo exactamente lo que decía la ruta, desde la carpeta de la página: entrar en una carpeta <code>img</code> dentro de <code>errores</code>, que no existe. En la Red, la fila aparece en rojo. Con <code>../</code> delante, la ruta sube una carpeta y el retrato aparece. Si la página estuviera publicada, el error sería un <code>404</code> en lugar de <code>ERR_FILE_NOT_FOUND</code>: el mismo problema, dicho por un servidor.</p></div></section>
+<section><h2>La página personal: el proyecto que crece en todo el curso</h2><div class="prose"><p>Ya tienes la primera versión de la página de Rocío, y la herramienta para mirarla por dentro. Ahora toca la tuya.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una casa se construye por etapas: primero los cimientos y las paredes, después las ventanas, la pintura, los muebles y, al final, la dirección en el buzón para que lleguen las cartas. En cada etapa la casa está entera y se puede habitar; solo le falta lo que viene después. Tu página crece igual, un capítulo a la vez.</p></div><div class="prose"><p><b>Rocío Andrade</b> es el ejemplo de todo el curso: una ilustradora y diseñadora gráfica de Medellín, inventada para estas páginas. Su sitio tiene tres páginas. <b>Inicio</b> (<code>index.html</code>) es su currículo: retrato, oficio, experiencia, habilidades, formación y un proyecto destacado. <b>Proyectos</b> (<code>proyectos.html</code>) muestra tres encargos: «Cuentos del río», un libro infantil de 2024; «Mercado de flores», un cartel de 2025, y «El café de la esquina», una identidad de marca de 2025. <b>Contacto</b> (<code>contacto.html</code>) por ahora tiene un enlace de correo; en el capítulo 9 va a tener un formulario.</p><p>La idea es que hagas la tuya mientras lees. Copia la carpeta <code>cap02_tu_primera_pagina</code> con otro nombre, por ejemplo <code>mi-pagina</code>, y cambia los datos de Rocío por los tuyos: tu nombre en el <code>title</code> y en el <code>h1</code>, tu oficio, tu experiencia, tus habilidades, tu correo. Si no tienes una foto a mano, deja la de Rocío por ahora. No hace falta que tu página tenga lo mismo que la suya: si eres contadora, tus proyectos serán otros; si estás buscando tu primer trabajo, quizás tu experiencia sean cursos y voluntariados.</p><p>Cada capítulo agrega algo a la página, y el proyecto descargable trae una carpeta por capítulo con el sitio completo tal como queda al terminarlo. Así puedes comparar dos carpetas seguidas y ver exactamente qué cambió:</p><div class="tbl"><table><thead><tr><th>Capítulo</th><th>Qué gana tu página</th></tr></thead><tbody><tr><td>2. Tu primera página</td><td>El contenido en HTML: títulos, párrafos, listas, enlaces e imágenes, sin estilos</td></tr><tr><td>3. HTML semántico</td><td>Las regiones (cabecera, navegación, contenido principal, pie) y las etiquetas que dicen qué es cada cosa</td></tr><tr><td>4. Cascada y caja</td><td>La primera hoja de estilos: márgenes, anchos y botones</td></tr><tr><td>5. Texto, color e imágenes</td><td>Colores, fuentes, tema oscuro e imágenes livianas</td></tr><tr><td>6. Flexbox y Grid</td><td>El menú en una fila, las tarjetas de proyectos y la línea de tiempo</td></tr><tr><td>7. Diseño adaptable</td><td>Que se vea bien en el teléfono y en una pantalla grande</td></tr><tr><td>8. Accesibilidad</td><td>Contraste, foco visible, textos alternativos que describen</td></tr><tr><td>9. Formularios</td><td>El formulario de contacto, con validación del navegador</td></tr><tr><td>10. Publicar</td><td>Tu página en internet, gratis, con su propia dirección</td></tr><tr><td>11. Buscadores y redes</td><td>Que Google la encuentre y se vea bien al compartirla</td></tr></tbody></table></div><p>La forma de trabajar es siempre la misma, y es el patrón de este capítulo: escribir un poco, guardar, recargar y mirar. No escribas toda la página de corrido para verla al final. Agrega un elemento, recarga, mira la página y, si algo no se ve como esperabas, abre las herramientas. Los errores son más fáciles de encontrar cuando acabas de cometerlos.</p></div><div class="ml"><b>En la práctica</b><p><b>«Edité la página y no cambia nada»</b>. Es la frase más repetida por quien empieza, y casi siempre tiene una de cuatro causas. La primera: el archivo no se guardó (muchos editores marcan con un punto la pestaña de un archivo sin guardar). La segunda: estás editando un archivo y mirando otro, por ejemplo la copia de la carpeta de descargas; la barra de direcciones dice qué archivo muestra el navegador, y la ruta tiene que coincidir con la del editor. La tercera: el navegador muestra una copia guardada; recargar sin caché, con Ctrl+Mayús+R (en macOS, Cmd+Mayús+R), lo resuelve. La cuarta: el cambio está, pero un error de anidamiento lo deja donde no lo buscas, y Elementos lo muestra. Revisarlas en ese orden ahorra mucho tiempo, también el día que trabajes con un equipo de sistemas.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Escribir un poco, recargar y mirar.</b> Una página es un archivo de texto plano que termina en <code>.html</code>, escrito con un editor y guardado en la carpeta del proyecto junto con sus imágenes. HTML envuelve el contenido en etiquetas, con atributos que agregan datos, y las etiquetas se anidan sin cruzarse: lo último que se abre es lo primero que se cierra. Si te equivocas, el navegador corrige el árbol a su manera, que puede no ser la tuya. Toda página tiene la misma estructura: <code>doctype</code>, <code>html</code> con su <code>lang</code>, un <code>head</code> con <code>meta charset</code> y <code>title</code>, y un <code>body</code> con lo que se ve. Cinco elementos alcanzan para un currículo completo: títulos, párrafos, listas, enlaces e imágenes con su <code>alt</code>. Los archivos se buscan entre sí con rutas relativas, y <code>../</code> sube una carpeta. Las herramientas del desarrollador son el taller del curso: Elementos muestra lo que el navegador entendió, Consola avisa qué salió mal, Red muestra qué archivos se pidieron, y el código fuente, lo que llegó. En el capítulo siguiente, cada parte de tu página recibe la etiqueta que dice qué es.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué no sirve escribir una página en Word y guardarla?</summary><p>Porque un procesador de textos guarda, junto con las palabras, su propio formato invisible. El navegador necesita texto plano, que es lo que guarda un editor de texto.</p></details><details><summary>En <code>&lt;a href="proyectos.html"&gt;Proyectos&lt;/a&gt;</code>, ¿cuál es el atributo, cuál su valor y cuál el contenido?</summary><p>El atributo es <code>href</code>, su valor es <code>proyectos.html</code> y el contenido es «Proyectos», el texto que se ve y se toca.</p></details><details><summary>¿Qué pasa si una página no tiene <code>&lt;!doctype html&gt;</code>?</summary><p>El navegador entra en el modo de compatibilidad, que imita los errores de los navegadores viejos, y la página puede verse distinta. Con la declaración, usa el modo estándar.</p></details><details><summary>Una página en la carpeta <code>errores/</code> quiere mostrar <code>img/rocio-400.jpg</code>, que está en la carpeta de arriba. ¿Qué ruta debe usar?</summary><p><code>../img/rocio-400.jpg</code>: los <code>../</code> suben una carpeta y luego se entra en <code>img</code>.</p></details><details><summary>Cambias el texto de un titular en el panel Elementos y recargas. ¿Por qué vuelve el original?</summary><p>Porque el cambio se hizo en el árbol que el navegador tenía en memoria, no en el archivo ni en el servidor. Al recargar, el navegador pide el archivo de nuevo y arma el árbol desde cero.</p></details><details><summary>¿Qué diferencia hay entre ver el código fuente y mirar el panel Elementos?</summary><p>El código fuente muestra el archivo tal como llegó; Elementos muestra el árbol del DOM que armó el navegador. Si el HTML tiene errores, los dos no coinciden.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es Unicode y en qué se diferencia de UTF-8?<small>Pista: busca «Unicode vs UTF-8» y «puntos de código».</small></li><li>¿Por qué existen los encabezados <code>h4</code>, <code>h5</code> y <code>h6</code> si casi nunca se usan?<small>Pista: busca la historia de los encabezados en las primeras versiones de HTML.</small></li><li>¿Qué hace el atributo <code>target="_blank"</code> en un enlace y por qué muchas guías recomiendan usarlo poco?<small>Pista: busca «target blank accesibilidad».</small></li><li>¿Qué otros esquemas, además de <code>mailto:</code>, puede llevar un enlace?<small>Pista: busca «tel: sms: enlaces HTML».</small></li><li>¿Qué es el validador de HTML del W3C y qué errores encuentra en <code>etiqueta-mal-cerrada.html</code>?<small>Pista: abre validator.w3.org y usa la opción de subir un archivo.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax" target="_blank" rel="noopener">Sintaxis básica de HTML <small>la guía de MDN sobre etiquetas, atributos, anidamiento y elementos vacíos, en español</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files" target="_blank" rel="noopener">Manejo de archivos <small>cómo organizar la carpeta de un sitio y por qué evitar espacios y mayúsculas en los nombres, en MDN, en español</small></a><a class="vid" href="https://developer.chrome.com/docs/devtools/overview" target="_blank" rel="noopener">Chrome DevTools <small>la documentación oficial de las herramientas del desarrollador de Chrome, con un recorrido por cada pestaña, en inglés</small></a><a class="vid" href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener">HTML Living Standard <small>la especificación de HTML que mantiene el WHATWG, incluida la parte que dice cómo se arregla cada error, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const src=$('#c02b-src'), vista=$('#c02b-vista'), arbol=$('#c02b-arbol'), out=$('#c02b-out');
+  const ORIGINAL=src.defaultValue;
+  const IMG={'img/rocio-400.jpg':'data:image/jpeg;base64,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','img/cuentos-del-rio-600.jpg':'data:image/jpeg;base64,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'};
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ROTURAS={
+    ninguno:[null,null,'Es la página tal como está en la carpeta del capítulo: el árbol es lo que escribiste.'],
+    a:['<p><a href="contacto.html">Escríbeme para un encargo</a></p>','<p><a href="contacto.html">Escríbeme para un encargo</p>','Es el mismo error de <code>errores/etiqueta-mal-cerrada.html</code>, la página de la práctica.'],
+    h2:['<h2>Experiencia</h2>','<h2>Experiencia','Al llegar a <code>&lt;ol&gt;</code>, el navegador no cierra el título: la lista entera queda adentro, con letra de título. El <code>&lt;h2&gt;</code> siguiente sí cierra el que quedó abierto.'],
+    em:['de un vistazo: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.</p>','<em>de un vistazo</p></em>: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.</p>','El <code>&lt;/p&gt;</code> llega antes que el <code>&lt;/em&gt;</code>: el navegador cierra los dos juntos e ignora el <code>&lt;/em&gt;</code> que sobra. El resto del texto queda suelto, fuera del párrafo, y el <code>&lt;/p&gt;</code> del final, que ya no cierra nada, crea un párrafo vacío.'],
+    li:['<li>Acuarela</li>','<li>Acuarela','HTML permite omitir <code>&lt;/li&gt;</code>: el navegador lo cierra al ver el siguiente <code>&lt;li&gt;</code>. No es un error, y el árbol sale igual.']
+  };
+  // Marca cada etiqueta de apertura con un número: las copias que hace el analizador llevan el mismo número.
+  function numerar(t){
+    let n=0;
+    return t.replace(/<!--[\s\S]*?-->|<([a-zA-Z][a-zA-Z0-9]*)(?=[\s/>])/g,(m,tag)=>tag?'<'+tag+' data-c02="'+(++n)+'"':m);
+  }
+  const BLOQUES=new Set(['P','OL','UL','LI','H1','H2','H3','H4','H5','H6']);
+  function etiqueta(el){
+    let s='<'+el.tagName.toLowerCase();
+    for(const a of el.attributes){if(a.name==='data-c02')continue;let v=a.value;if(v.length>28)v=v.slice(0,26)+'…';s+=' '+a.name+'="'+v+'"';}
+    return s+'>';
+  }
+  function dibujar(){
+    const t=src.value;
+    const doc=new DOMParser().parseFromString(numerar(t),'text/html');
+    const vistos=new Map(), lineas=[];
+    let copias=[], dentro=[], escritas=0, elementos=0;
+    (function rec(el,nivel){
+      for(const h of el.childNodes){
+        if(h.nodeType===3){const x=h.textContent.trim();if(x)lineas.push('<div class="tx" style="padding-left:'+(nivel*14)+'px">«'+esc(x.length>40?x.slice(0,38)+'…':x)+'»</div>');continue;}
+        if(h.nodeType!==1)continue;
+        elementos++;
+        const n=h.getAttribute('data-c02');
+        let cls='',nota='';
+        if(n&&vistos.has(n)){cls='copia';nota='copia que agregó el navegador';copias.push(etiqueta(h));}
+        else if(n){vistos.set(n,1);escritas++;}
+        else{cls='copia';nota='lo agregó el navegador';copias.push(etiqueta(h));}
+        const tit=h.parentElement&&/^H[1-6]$/.test(h.parentElement.tagName)?h.parentElement:null;
+        if(!cls&&tit&&BLOQUES.has(h.tagName)){cls='dentro';nota='quedó dentro de un título';dentro.push(etiqueta(h)+' dentro de <'+tit.tagName.toLowerCase()+'>');}
+        lineas.push('<div style="padding-left:'+(nivel*14)+'px"><span class="'+cls+'">'+esc(etiqueta(h))+'</span>'+(nota?'<small>'+nota+'</small>':'')+'</div>');
+        rec(h,nivel+1);
+      }
+    })(doc.body,0);
+    arbol.innerHTML=lineas.join('')||'<div class="tx">(el cuerpo está vacío)</div>';
+    const marca=arbol.querySelector('.copia,.dentro');arbol.scrollTop=marca?Math.max(0,marca.parentElement.offsetTop-60):0;
+    // Cuántas etiquetas de apertura hay en el código, dentro de body
+    const cuerpo=/<body[^>]*>/i.exec(t);
+    const resto=cuerpo?t.slice(cuerpo.index+cuerpo[0].length):t;
+    const enCodigo=(resto.replace(/<!--[\s\S]*?-->/g,'').match(/<[a-zA-Z][a-zA-Z0-9]*(?=[\s/>])/g)||[]).length;
+    const contacto=(t.match(/href="contacto\.html"/g)||[]).length;
+    const contactoArbol=doc.body.querySelectorAll('a[href="contacto.html"]').length;
+    let r='Dentro de <code>body</code>, el código tiene <b>'+enCodigo+'</b> etiquetas de apertura y el árbol, <span class="big">'+elementos+'</span> elementos. ';
+    r+='Enlaces a <code>contacto.html</code>: '+contacto+' en el código, '+contactoArbol+' en el árbol. ';
+    if(copias.length){
+      const cuenta={};copias.forEach(c=>cuenta[c]=(cuenta[c]||0)+1);
+      r+='<br><span class="warn">El navegador agregó '+copias.length+' '+(copias.length===1?'elemento':'elementos')+' que no escribiste:</span> '+Object.keys(cuenta).map(k=>cuenta[k]+' × <code>'+esc(k)+'</code>').join(', ')+'.';
+    }
+    if(dentro.length)r+='<br><span class="warn">Quedaron dentro de un título:</span> '+dentro.map(d=>'<code>'+esc(d)+'</code>').join(', ')+'.';
+    if(!copias.length&&!dentro.length)r+='<br><span class="ok">El árbol no tiene copias ni elementos fuera de lugar.</span>';
+    const k=$('#c02b-err').value, rot=ROTURAS[k];
+    if(rot&&src.dataset.preset===k)r+=' '+rot[2];
+    out.innerHTML=r;
+    let h=t;
+    for(const i in IMG)h=h.split('src="'+i+'"').join('src="'+IMG[i]+'"');
+    const extra='<style>a{pointer-events:none}img{max-width:45%;height:auto}</style>';
+    const m=/<head[^>]*>/i.exec(h);
+    vista.srcdoc=m?h.slice(0,m.index+m[0].length)+extra+h.slice(m.index+m[0].length):extra+h;
+  }
+  function elegir(){
+    const k=$('#c02b-err').value, rot=ROTURAS[k];
+    let t=ORIGINAL;
+    if(rot[0])t=t.replace(rot[0],rot[1]);
+    src.value=t;src.dataset.preset=k;
+    dibujar();
+  }
+  let espera=null;
+  src.addEventListener('input',()=>{src.dataset.preset='';clearTimeout(espera);espera=setTimeout(dibujar,250);});
+  $('#c02b-err').addEventListener('change',elegir);
+  elegir();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const src=$('#c02a-src'), vista=$('#c02a-vista'), out=$('#c02a-out');
+  const ORIGINAL=src.defaultValue;
+  const IMG={'img/rocio-400.jpg':'data:image/jpeg;base64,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','img/cuentos-del-rio-600.jpg':'data:image/jpeg;base64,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','img/mercado-de-flores-600.jpg':'data:image/jpeg;base64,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'};
+  const EXISTEN=['img/rocio-400.jpg','img/cuentos-del-rio-600.jpg','img/mercado-de-flores-600.jpg','img/cafe-de-la-esquina-600.jpg'];
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  function preparar(t){
+    let h=t;
+    for(const k in IMG)h=h.split('src="'+k+'"').join('src="'+IMG[k]+'"');
+    const extra='<style>a{pointer-events:none}img{max-width:45%;height:auto}</style>';
+    const m=/<head[^>]*>/i.exec(h)||/<!doctype[^>]*>/i.exec(h);
+    return m?h.slice(0,m.index+m[0].length)+extra+h.slice(m.index+m[0].length):extra+h;
+  }
+  function leer(){
+    const t=src.value;
+    const doc=new DOMParser().parseFromString(t,'text/html');
+    const titulo=(doc.querySelector('title')||{}).textContent;
+    $('#c02a-pestana').textContent=titulo&&titulo.trim()?titulo.trim():'(sin title: la pestaña muestra el nombre del archivo)';
+    const hs=[...doc.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+    const h1=hs.filter(h=>h.tagName==='H1').length;
+    const listas=doc.querySelectorAll('ul,ol').length, items=doc.querySelectorAll('li').length;
+    const enlaces=[...doc.querySelectorAll('a[href]')];
+    const imgs=[...doc.querySelectorAll('img')];
+    const avisos=[];
+    if(!/^\s*<!doctype html>/i.test(t))avisos.push('Falta <code>&lt;!doctype html&gt;</code> en la primera línea: el navegador dibuja la página en modo de compatibilidad.');
+    if(!doc.documentElement.getAttribute('lang'))avisos.push('El elemento <code>html</code> no tiene <code>lang</code>: un lector de pantalla no sabe en qué idioma leer.');
+    if(h1===0)avisos.push('No hay ningún <code>h1</code>: la página no tiene título principal.');
+    if(h1>1)avisos.push('Hay '+h1+' <code>h1</code>: lo normal es uno solo, el título de toda la página.');
+    imgs.forEach(im=>{
+      const s=im.getAttribute('src')||'';
+      if(!im.hasAttribute('alt'))avisos.push('La imagen <code>'+esc(s)+'</code> no tiene <code>alt</code>: un lector de pantalla diría solo «imagen» o el nombre del archivo.');
+      if(s&&!/^(https?:|data:)/.test(s)&&EXISTEN.indexOf(s)<0)avisos.push('La ruta <code>'+esc(s)+'</code> no existe en la carpeta del capítulo: la imagen no aparece y se ve su <code>alt</code> (en tu computador, la Consola lo avisaría).');
+    });
+    let html='<b>Lo que encontró el navegador:</b> '+hs.length+' títulos ('+h1+' h1), '+listas+' listas con '+items+' elementos, '+enlaces.length+' enlaces y '+imgs.length+' imágenes.';
+    if(hs.length)html+='<ul class="c02a-lista">'+hs.slice(0,8).map(h=>'<li><code>'+h.tagName.toLowerCase()+'</code> '+esc(h.textContent.trim().slice(0,48))+'</li>').join('')+(hs.length>8?'<li>…y '+(hs.length-8)+' más</li>':'')+'</ul>';
+    html+=avisos.length?'<div class="warn" style="margin-top:6px">Avisos:</div><ul class="c02a-lista">'+avisos.map(a=>'<li>'+a+'</li>').join('')+'</ul>':'<div class="ok" style="margin-top:6px">Sin avisos: la página tiene su estructura mínima y todas sus imágenes tienen alt.</div>';
+    out.innerHTML=html;
+  }
+  let espera=null;
+  function actualizar(){
+    clearTimeout(espera);
+    espera=setTimeout(()=>{vista.srcdoc=preparar(src.value);leer();},200);
+  }
+  function insertarDespues(marca,texto){
+    const t=src.value,i=t.indexOf(marca);
+    if(i<0)return false;
+    src.value=t.slice(0,i+marca.length)+texto+t.slice(i+marca.length);
+    return true;
+  }
+  const ACCIONES={
+    parrafo:()=>insertarDespues('<p>Ilustradora y diseñadora gráfica en Medellín</p>','\n  <p>Un párrafo nuevo: escribe aquí algo sobre ti.</p>'),
+    habilidad:()=>insertarDespues('<li>Maquetación editorial</li>','\n    <li>Una habilidad nueva</li>'),
+    ordenada:()=>{const t=src.value,i=t.indexOf('<h2>Habilidades</h2>');if(i<0)return false;const a=t.indexOf('<ul>',i),b=t.indexOf('</ul>',i);if(a<0||b<0)return false;src.value=t.slice(0,a)+'<ol>'+t.slice(a+4,b)+'</ol>'+t.slice(b+5);return true;},
+    sinalt:()=>insertarDespues('<h2>Un proyecto destacado</h2>','\n  <img src="img/mercado-de-flores-600.jpg" width="600" height="400">'),
+    ruta:()=>{const t=src.value;if(t.indexOf('src="img/rocio-400.jpg"')<0)return false;src.value=t.replace('src="img/rocio-400.jpg"','src="imagenes/rocio-400.jpg"');return true;},
+    restaurar:()=>{src.value=ORIGINAL;return true;}
+  };
+  raiz.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{
+    const ok=ACCIONES[b.dataset.a]();
+    actualizar();
+    if(!ok)setTimeout(()=>{out.insertAdjacentHTML('afterbegin','<div class="warn">No encontré dónde hacer ese cambio: tu código ya no tiene esa parte. Toca «Restaurar».</div>');},260);
+  }));
+  src.addEventListener('input',actualizar);
+  vista.srcdoc=preparar(src.value);leer();
+})();
+</script>
+</body>
+</html>

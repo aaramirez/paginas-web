@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTML semántico · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="html-semantico">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 11</span><h1>HTML semántico</h1><p class="lede">Tu página personal ya tiene títulos, párrafos, listas, enlaces e imágenes. Para quien la mira, se entiende. Para quien la escucha con un lector de pantalla, para un buscador o para la vista de lectura del navegador, todavía es un montón de texto sin forma. En este capítulo le pones a cada parte la etiqueta que dice qué es: la cabecera, el menú, el contenido principal, cada sección con su título, cada trabajo como un artículo, las fechas, la formación y el proyecto destacado. La página se ve casi igual, pero ahora se puede recorrer, resumir y entender sin verla.</p></header>
+<section><h2>Semántica: decir qué es, no cómo se ve</h2><div class="prose"><p>Abre la carpeta <code>cap02_tu_primera_pagina/</code> del proyecto y mira <code>index.html</code> en el navegador. Ahí está la página de Rocío Andrade: su nombre en grande, su oficio, su experiencia, sus habilidades. Con los ojos, todo se entiende. Pero los ojos hacen un trabajo que no se nota: deducen que el texto grande de arriba es el título, que los tres enlaces juntos son un menú y que «marzo de 2022» es una fecha.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un formulario de papel para sacar un documento de identidad. Cada casilla tiene un rótulo: «Nombre», «Fecha de nacimiento», «Dirección». La persona que lo recibe no tiene que adivinar qué es cada dato: lo dice el rótulo. Ahora imagina el mismo formulario con las casillas sin rótulo. Los datos son los mismos, pero quien lo lee tiene que suponer que «15/03/1990» es una fecha de nacimiento y no un número de expediente. El HTML semántico es poner el rótulo a cada casilla.</p></div><div class="prose"><p><b>Semántica</b> (<i>semantics</i>) es la parte del idioma que trata del significado. En HTML, una etiqueta es <b>semántica</b> cuando dice qué es su contenido: <code>h1</code> dice «este es el título principal», <code>nav</code> dice «estos son los enlaces para moverse por el sitio», <code>time</code> dice «esto es una fecha». Una etiqueta <b>sin significado</b> (<i>non-semantic</i>), como <code>div</code> o <code>span</code>, solo agrupa: no dice nada de lo que hay adentro.</p><p>La idea no es nueva. La web nació en 1991 como una red de documentos, y el HTML se pensó desde el principio para marcar su estructura: títulos, párrafos, listas, enlaces (la historia está en <a href="https://aaramirez.github.io/aplicaciones-web/01-la-web-de-documentos.html" target="_blank" rel="noopener">«Aplicaciones web»</a>). Lo que cambió con los años es que la apariencia pasó al CSS, y el HTML quedó libre para hacer una sola cosa: decir qué es cada parte.</p><p>Una regla resume el capítulo: <b>la etiqueta se elige por lo que el contenido es, no por cómo quieres que se vea</b>. Si quieres un texto grande, eso se pide con CSS (capítulo 5). Si el texto es el título de una sección, va en un encabezado, aunque después lo hagas pequeño.</p></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 390" style="min-width:760px" role="img" aria-label="Se ve igual, se lee distinto. A la izquierda, el código con div: un div con clase cabecera, un div con clase titulo-1 que dice Rocío Andrade y un div con clase lista. A la derecha, el código semántico: header, h1 con Rocío Andrade y ul. En el centro, lo que se ve en la pantalla, idéntico para los dos: el nombre en grande, el oficio y una lista. Abajo, lo que entiende el navegador de cada uno: con div, grupo genérico, texto, grupo genérico; con etiquetas semánticas, cabecera, encabezado de nivel 1 Rocío Andrade, lista de tres elementos.">
+<defs>
+<marker id="f03d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="130" y="24" class="t t-xs t-m" text-anchor="middle">EL CÓDIGO CON DIV</text>
+<rect x="10" y="36" width="240" height="150" rx="8" class="caja"/>
+<text x="22" y="62" class="t t-s t-mono">&lt;div class="cabecera"&gt;…&lt;/div&gt;</text>
+<text x="22" y="86" class="t t-s t-mono">&lt;div class="titulo-1"&gt;</text>
+<text x="34" y="104" class="t t-s t-mono">Rocío Andrade</text>
+<text x="22" y="122" class="t t-s t-mono">&lt;/div&gt;</text>
+<text x="22" y="146" class="t t-s t-mono">&lt;div class="lista"&gt;</text>
+<text x="34" y="164" class="t t-s t-mono">&lt;div&gt;• Acuarela&lt;/div&gt; …</text>
+<text x="770" y="24" class="t t-xs t-m" text-anchor="middle">EL CÓDIGO SEMÁNTICO</text>
+<rect x="650" y="36" width="240" height="150" rx="8" class="c-enl"/>
+<text x="662" y="62" class="t t-s t-mono k-enl">&lt;header&gt;…&lt;/header&gt;</text>
+<text x="662" y="86" class="t t-s t-mono k-enl">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</text>
+<text x="662" y="122" class="t t-s t-mono k-enl">&lt;ul&gt;</text>
+<text x="674" y="146" class="t t-s t-mono k-enl">&lt;li&gt;Acuarela&lt;/li&gt; …</text>
+<text x="662" y="170" class="t t-s t-mono k-enl">&lt;/ul&gt;</text>
+<path d="M252 111H318" class="ln" marker-end="url(#f03d1-a)"/>
+<path d="M648 111H582" class="ln" marker-end="url(#f03d1-a)"/>
+<text x="450" y="24" class="t t-xs t-m" text-anchor="middle">LO QUE SE VE (IGUAL EN LOS DOS)</text>
+<rect x="320" y="36" width="260" height="150" rx="8" style="fill:var(--card);stroke:var(--line)"/>
+<text x="336" y="64" class="t t-s t-m">Rocío Andrade · Inicio · Proyectos</text>
+<line x1="336" y1="74" x2="564" y2="74" class="ln"/>
+<text x="336" y="104" class="t t-b" style="font-size:20px">Rocío Andrade</text>
+<text x="336" y="126" class="t t-s">Ilustradora y diseñadora gráfica</text>
+<text x="336" y="150" class="t t-s">• Ilustración digital</text>
+<text x="336" y="168" class="t t-s">• Acuarela</text>
+<text x="450" y="226" class="t t-xs t-m" text-anchor="middle">LO QUE ENTIENDE EL NAVEGADOR (Y LE PASA AL LECTOR DE PANTALLA)</text>
+<rect x="10" y="240" width="420" height="132" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="26" y="266" class="t t-s t-b" style="fill:var(--warm)">Con div y span</text>
+<text x="26" y="292" class="t t-s">grupo genérico</text>
+<text x="26" y="314" class="t t-s">texto «Rocío Andrade»</text>
+<text x="26" y="336" class="t t-s">grupo genérico, texto, texto…</text>
+<text x="26" y="358" class="t t-s t-m">Sin regiones, sin títulos, sin listas para saltar.</text>
+<rect x="470" y="240" width="420" height="132" rx="8" class="c-enl"/>
+<text x="486" y="266" class="t t-s t-b k-enl">Con etiquetas semánticas</text>
+<text x="486" y="292" class="t t-s">cabecera (banner)</text>
+<text x="486" y="314" class="t t-s">encabezado de nivel 1, «Rocío Andrade»</text>
+<text x="486" y="336" class="t t-s">lista, 5 elementos: «Ilustración digital»…</text>
+<text x="486" y="358" class="t t-s t-m">Cada parte dice qué es: se puede saltar de una a otra.</text>
+</svg></div><figcaption><b>Se ve igual, se lee distinto.</b> A la izquierda, un trozo de la página de Rocío hecho con <code>div</code>; a la derecha, el mismo trozo con etiquetas semánticas (<code>header</code>, <code>h1</code>, <code>ul</code>). En el centro, lo que se ve en la pantalla: idéntico en los dos casos. Abajo, lo que entiende el navegador y le pasa al lector de pantalla. Con <code>div</code>, solo grupos genéricos y texto suelto. Con etiquetas semánticas, una cabecera, un encabezado de nivel 1 con el nombre y una lista de cinco elementos. Lee la figura de arriba abajo: el código decide lo de abajo, aunque lo de arriba no cambie.</figcaption></figure><div class="prose"><p>En este capítulo, la página de Rocío no cambia de aspecto. Todavía no tiene CSS: se ve con los estilos que el navegador trae de fábrica. Lo que cambia es lo que la página dice de sí misma. La carpeta <code>cap03_html_semantico/</code> del proyecto tiene el resultado. Si la comparas con <code>cap02_tu_primera_pagina/</code> en un programa que muestre diferencias, verás solo etiquetas nuevas: el texto es el mismo.</p></div></section>
+<section><h2>La jerarquía de encabezados, de <code>h1</code> a <code>h6</code></h2><div class="prose"><p>Un libro tiene título, capítulos, secciones y subsecciones. El índice del principio los muestra con sangrías: lo que cuelga de un capítulo va más adentro. Los <b>encabezados</b> (<i>headings</i>) de HTML son ese índice. Hay seis niveles: <code>h1</code> es el más alto y <code>h6</code> el más bajo.</p><p>La página de inicio de Rocío tiene ocho encabezados:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;h1&gt;Rocío Andrade&lt;/h1&gt;</span>
+<span class="ln">  &lt;h2&gt;Experiencia&lt;/h2&gt;</span>
+<span class="ln">    &lt;h3&gt;Ilustradora independiente&lt;/h3&gt;</span>
+<span class="ln">    &lt;h3&gt;Diseñadora gráfica en un estudio de diseño&lt;/h3&gt;</span>
+<span class="ln">    &lt;h3&gt;Asistente de ilustración en una editorial&lt;/h3&gt;</span>
+<span class="ln">  &lt;h2&gt;Habilidades&lt;/h2&gt;</span>
+<span class="ln">  &lt;h2&gt;Formación&lt;/h2&gt;</span>
+<span class="ln">  &lt;h2&gt;Un proyecto destacado&lt;/h2&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La sangría de este fragmento es solo para que veas la jerarquía: en el archivo, cada encabezado está en su lugar, entre los párrafos y las listas. Tres reglas sencillas lo ordenan:</p><ul><li><b>Un solo <code>h1</code> por página.</b> Es el título: dice de qué trata la página. En el inicio es el nombre de Rocío; en <code>proyectos.html</code>, «Proyectos»; en <code>contacto.html</code>, «Contacto».</li><li><b>Se baja de uno en uno.</b> Debajo de un <code>h2</code> va un <code>h3</code>, no un <code>h4</code>. Saltarse un nivel es como un índice que pasa del capítulo 2 a la sección 2.1.1: el lector se pregunta dónde está la 2.1.</li><li><b>El nivel lo decide la jerarquía, no el tamaño.</b> Si un <code>h3</code> te parece demasiado grande, lo achicas con CSS. No lo cambias por un <code>h5</code>.</li></ul></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:740px" role="img" aria-label="La jerarquía de encabezados de la página de inicio de Rocío, como el índice de un libro. Un h1, Rocío Andrade. Debajo, cuatro h2: Experiencia, Habilidades, Formación y Un proyecto destacado. Debajo de Experiencia, tres h3: Ilustradora independiente, Diseñadora gráfica en un estudio de diseño y Asistente de ilustración en una editorial. A la derecha, un ejemplo de lo que no conviene: un h2 seguido de un h4, con un salto de nivel marcado en naranja, porque el lector cree que falta una sección.">
+<text x="20" y="26" class="t t-xs t-m">EL ÍNDICE DE LA PÁGINA DE INICIO</text>
+<rect x="20" y="40" width="250" height="38" rx="8" class="c-red"/>
+<text x="34" y="64" class="t t-s t-mono k-red">h1</text>
+<text x="62" y="64" class="t t-s t-b">Rocío Andrade</text>
+<path d="M44 78V374" class="ln"/>
+<path d="M44 108H70M44 290H70M44 332H70M44 374H70" class="ln"/>
+<rect x="70" y="90" width="230" height="36" rx="8" class="c-tra"/>
+<text x="84" y="113" class="t t-s t-mono k-tra">h2</text>
+<text x="112" y="113" class="t t-s t-b">Experiencia</text>
+<path d="M94 126V224" class="ln"/>
+<path d="M94 152H120M94 188H120M94 224H120" class="ln"/>
+<rect x="120" y="136" width="320" height="32" rx="8" class="c-apl"/>
+<text x="134" y="157" class="t t-s t-mono k-apl">h3</text>
+<text x="162" y="157" class="t t-s">Ilustradora independiente</text>
+<rect x="120" y="172" width="320" height="32" rx="8" class="c-apl"/>
+<text x="134" y="193" class="t t-s t-mono k-apl">h3</text>
+<text x="162" y="193" class="t t-s">Diseñadora gráfica en un estudio de diseño</text>
+<rect x="120" y="208" width="320" height="32" rx="8" class="c-apl"/>
+<text x="134" y="229" class="t t-s t-mono k-apl">h3</text>
+<text x="162" y="229" class="t t-s">Asistente de ilustración en una editorial</text>
+<rect x="70" y="274" width="230" height="32" rx="8" class="c-tra"/>
+<text x="84" y="295" class="t t-s t-mono k-tra">h2</text>
+<text x="112" y="295" class="t t-s t-b">Habilidades</text>
+<rect x="70" y="316" width="230" height="32" rx="8" class="c-tra"/>
+<text x="84" y="337" class="t t-s t-mono k-tra">h2</text>
+<text x="112" y="337" class="t t-s t-b">Formación</text>
+<rect x="70" y="358" width="230" height="32" rx="8" class="c-tra"/>
+<text x="84" y="379" class="t t-s t-mono k-tra">h2</text>
+<text x="112" y="379" class="t t-s t-b">Un proyecto destacado</text>
+<text x="520" y="26" class="t t-xs t-m">LAS REGLAS</text>
+<text x="520" y="54" class="t t-s">• Un solo <tspan class="t-mono">h1</tspan> por página: de qué trata.</text>
+<text x="520" y="78" class="t t-s">• Cada nivel cuelga del anterior, como en un índice.</text>
+<text x="520" y="102" class="t t-s">• Se baja de uno en uno: de <tspan class="t-mono">h2</tspan> a <tspan class="t-mono">h3</tspan>, nunca a <tspan class="t-mono">h4</tspan>.</text>
+<text x="520" y="126" class="t t-s">• Se elige por la jerarquía, no por el tamaño.</text>
+<text x="520" y="190" class="t t-xs t-m">LO QUE NO CONVIENE</text>
+<rect x="520" y="204" width="360" height="160" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<rect x="536" y="220" width="200" height="30" rx="8" class="c-tra"/>
+<text x="548" y="240" class="t t-s t-mono k-tra">h2</text>
+<text x="574" y="240" class="t t-s">Experiencia</text>
+<rect x="600" y="262" width="230" height="30" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-dasharray:4 3"/>
+<text x="612" y="282" class="t t-s t-mono" style="fill:var(--warm)">h4</text>
+<text x="640" y="282" class="t t-s">Ilustradora independiente</text>
+<path d="M560 250V277H598" class="ln"/>
+<text x="536" y="318" class="t t-s t-b" style="fill:var(--warm)">Salto de nivel: ¿dónde está el h3?</text>
+<text x="536" y="340" class="t t-s">Quien recorre la lista de títulos cree</text>
+<text x="536" y="356" class="t t-s">que se perdió una sección.</text>
+</svg></div><figcaption><b>La jerarquía de encabezados de la página de inicio.</b> A la izquierda, el índice de la página como un árbol: el <code>h1</code> «Rocío Andrade» arriba, de él cuelgan cuatro <code>h2</code> y, de «Experiencia», los tres <code>h3</code>, uno por trabajo. Cada nivel tiene su color. A la derecha, las reglas en cuatro líneas y un ejemplo de lo que no conviene: un <code>h2</code> seguido de un <code>h4</code>, marcado en naranja, porque quien recorre la lista de títulos cree que se perdió una sección.</figcaption></figure><div class="prose"><p>¿Por qué importa tanto? Porque los encabezados son la forma más usada de recorrer una página sin verla. La encuesta a usuarios de lectores de pantalla que hace WebAIM, una organización sin fines de lucro de la Universidad Estatal de Utah, lo preguntó en su décima edición (diciembre de 2023 a enero de 2024, 1.539 respuestas). Ante una página larga, el 71,6 % de las personas empieza saltando de encabezado en encabezado. Y el 88,8 % dijo que los niveles de los encabezados le resultan muy o algo útiles. Un lector de pantalla tiene una tecla para ir al siguiente encabezado (en NVDA y JAWS, la letra H) y otra para mostrar la lista completa, con sus niveles. Esa lista es el índice de la página.</p><p>Durante años, la especificación de HTML describió un «algoritmo de esquema» que iba a calcular los niveles solos según cuántas <code>section</code> hubiera alrededor de cada título. Ningún navegador lo implementó y se retiró de la especificación. La conclusión práctica es la de este capítulo: <b>el nivel que escribes es el nivel que vale</b>.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El esquema del documento: mueve los encabezados y mira cómo cambia el índice</h3></div><p class="hint">Los ocho encabezados de la página de inicio de Rocío, cada uno con su nivel. Cambia el nivel de cualquiera o muévelo con las flechas, o elige uno de los ejemplos (elegidos por el tamaño, sin <code>h1</code>, todos <code>h2</code>). A la derecha aparece el índice que arma un lector de pantalla, con los saltos y los títulos que quedan colgando marcados en naranja. Abajo, la página sin CSS: fíjate en que el tamaño cambia con el nivel, y en que eso no es razón para elegirlo.</p><style>
+[id="03-lab-2"] .c03b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+[id="03-lab-2"] .c03b-caja{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="03-lab-2"] .c03b-caja h4{margin:0 0 6px;font:700 .9rem var(--f-display)}
+[id="03-lab-2"] .c03b-filas{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+[id="03-lab-2"] .c03b-filas li{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:center;font:500 .82rem var(--f-body)}
+[id="03-lab-2"] .c03b-filas select{font:600 .8rem var(--f-mono);padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+[id="03-lab-2"] .c03b-filas button{font:600 .75rem var(--f-mono);padding:2px 7px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}
+[id="03-lab-2"] .c03b-filas span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[id="03-lab-2"] .c03b-indice{margin:0;padding:0;list-style:none;font:500 .82rem/1.5 var(--f-body)}
+[id="03-lab-2"] .c03b-indice li{padding:2px 6px;border-left:3px solid var(--line)}
+[id="03-lab-2"] .c03b-indice li b{font:700 .74rem var(--f-mono);color:var(--accent);margin-right:6px}
+[id="03-lab-2"] .c03b-indice li.c03b-mal{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="03-lab-2"] .c03b-indice li.c03b-mal b{color:var(--warm)}
+[id="03-lab-2"] iframe.c03b-vista{width:100%;height:300px;border:1px solid var(--line);border-radius:8px;background:#fff}
+[id="03-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="btns" id="c03b-pre" role="group" aria-label="Ejemplos">
+  <button type="button" data-p="bien" aria-pressed="true">Como está en la página</button>
+  <button type="button" data-p="tamano" aria-pressed="false">Elegidos por el tamaño</button>
+  <button type="button" data-p="sinh1" aria-pressed="false">Sin h1</button>
+  <button type="button" data-p="todoh2" aria-pressed="false">Todos h2</button>
+</div>
+<div class="c03b-cols">
+  <div class="c03b-caja"><h4>Los encabezados, en el orden del HTML</h4><ul class="c03b-filas" id="c03b-filas"></ul></div>
+  <div class="c03b-caja"><h4>El índice que oye el lector</h4><ul class="c03b-indice" id="c03b-indice" aria-label="Índice de encabezados"></ul></div>
+</div>
+<div class="readout texto" id="c03b-out" aria-live="polite"></div>
+<div class="c03b-caja" style="margin-top:10px"><h4>Cómo se ve (sin CSS: el tamaño lo pone el navegador según el nivel)</h4>
+<iframe class="c03b-vista" id="c03b-vista" title="Vista de la página con estos encabezados"></iframe></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>El esquema de un sitio conocido, de <code>h1</code> a <code>h3</code></h3></div><p>Vas a buscar los encabezados de un artículo de Wikipedia con el panel Elementos (<i>Elements</i>) y a escribir su índice en un papel. Solo miras: nada de lo que hagas en las DevTools cambia el sitio.</p><ol class="steps"><li><span>Abre <code>https://es.wikipedia.org/wiki/World_Wide_Web</code> en Chrome o Edge y abre las DevTools con F12 (en macOS, Cmd+Opción+I). Ve al panel Elementos.</span></li><li><span>Con el foco en el árbol de Elementos, pulsa Ctrl+F (en macOS, Cmd+F). Se abre una caja de búsqueda que acepta texto y también selectores de CSS. Escribe <code>h1, h2, h3</code> y pulsa Enter varias veces: cada Enter salta al siguiente encabezado y lo resalta en la página.</span></li><li><span>Anota cada uno con su nivel, con sangría: el <code>h1</code> sin sangría, los <code>h2</code> un poco adentro y los <code>h3</code> más adentro.</span></li><li><span>Compara tu lista con la tabla de contenido que Wikipedia muestra al costado del artículo.</span></li></ol><p><b>Qué observar:</b> hay un solo <code>h1</code>, el título del artículo, «World Wide Web». Cada sección es un <code>h2</code> y algunas tienen <code>h3</code> adentro (por ejemplo, «Navegadores web» y «Servidores web» dentro de «Tecnologías web»). Antes del <code>h1</code> aparece un <code>h2</code> «Contenidos»: es el título de la tabla de contenido, que en el HTML va antes del artículo. Tu índice y la tabla de contenido coinciden porque Wikipedia la arma con los mismos encabezados. El artículo puede cambiar con el tiempo: lo que importa es la forma del índice, no los títulos exactos.</p></div></section>
+<section><h2>Las regiones: <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>section</code>, <code>aside</code> y <code>footer</code></h2><div class="prose"><p>Los encabezados ordenan el contenido como un índice. Las <b>regiones</b> (<i>landmarks</i>, literalmente «puntos de referencia») lo ordenan como el plano de una casa: aquí la entrada, aquí la sala, aquí la cocina. HTML tiene siete etiquetas para eso, y la página de Rocío usa seis.</p><ul><li><b><code>header</code></b>, la <b>cabecera</b>: lo que va arriba e identifica al sitio. En la página de Rocío, su nombre como enlace al inicio y el menú.</li><li><b><code>nav</code></b>, la <b>navegación</b>: un grupo de enlaces para moverse por el sitio. Su menú con Inicio, Proyectos y Contacto. No todo grupo de enlaces es un <code>nav</code>: solo los bloques principales de navegación.</li><li><b><code>main</code></b>, el <b>contenido principal</b>: lo que hace única a esta página. Va <b>una sola vez</b> por página y no va dentro de <code>header</code>, <code>nav</code>, <code>article</code>, <code>aside</code> ni <code>footer</code>.</li><li><b><code>section</code></b>, una <b>sección</b>: una parte del contenido con un tema y, casi siempre, su propio título. En el inicio de Rocío son la presentación, «Experiencia», «Habilidades», «Formación» y «Un proyecto destacado».</li><li><b><code>article</code></b>, un <b>artículo</b>: un contenido completo en sí mismo, que se entendería si lo sacaras de la página y lo publicaras aparte. Cada trabajo de la experiencia de Rocío es un <code>article</code>, y también cada tarjeta de <code>proyectos.html</code>. Una entrada de blog, un comentario o una noticia son artículos.</li><li><b><code>aside</code></b>, lo <b>complementario</b>: algo relacionado pero al margen, que la página no necesita para entenderse. Un recuadro de «Disponible para encargos», una lista de enlaces relacionados. La página de Rocío no tiene ninguno, y está bien: no se pone una etiqueta para tenerla.</li><li><b><code>footer</code></b>, el <b>pie</b>: los datos finales, como el aviso de derechos o los datos de contacto.</li></ul><p>Así queda el esqueleto de la página de inicio (los <code>…</code> son el contenido que ya conoces):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;body&gt;</span>
+<span class="ln">  &lt;header&gt;</span>
+<span class="ln">    &lt;a href="index.html"&gt;Rocío Andrade&lt;/a&gt;</span>
+<span class="ln">    &lt;nav&gt;</span>
+<span class="ln">      &lt;ul&gt;…Inicio, Proyectos, Contacto…&lt;/ul&gt;</span>
+<span class="ln">    &lt;/nav&gt;</span>
+<span class="ln">  &lt;/header&gt;</span>
+<span class="ln">  &lt;main&gt;</span>
+<span class="ln">    &lt;section&gt;…retrato, h1, oficio y botón…&lt;/section&gt;</span>
+<span class="ln">    &lt;section&gt;</span>
+<span class="ln">      &lt;h2&gt;Experiencia&lt;/h2&gt;</span>
+<span class="ln">      &lt;ol&gt;</span>
+<span class="ln">        &lt;li&gt;&lt;article&gt;&lt;h3&gt;Ilustradora independiente&lt;/h3&gt;…&lt;/article&gt;&lt;/li&gt;</span>
+<span class="ln">        …</span>
+<span class="ln">      &lt;/ol&gt;</span>
+<span class="ln">    &lt;/section&gt;</span>
+<span class="ln">    …Habilidades, Formación, Un proyecto destacado…</span>
+<span class="ln">  &lt;/main&gt;</span>
+<span class="ln">  &lt;footer&gt;</span>
+<span class="ln">    &lt;p&gt;© 2026 Rocío Andrade. Página hecha a mano con HTML y CSS.&lt;/p&gt;</span>
+<span class="ln">  &lt;/footer&gt;</span>
+<span class="ln">&lt;/body&gt;</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 22 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Fíjate en un detalle: la experiencia es una <b>lista ordenada</b> (<code>ol</code>) de artículos. Es una lista porque son varios trabajos del mismo tipo, y es ordenada porque el orden importa: del más reciente al más antiguo.</p></div><figure class="fig fig-esquema" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="Las regiones de la página de inicio de Rocío, como el plano de una casa. Arriba, header con el nombre y, dentro, nav con el menú Inicio, Proyectos y Contacto. En el centro, main, el contenido principal, que contiene una section de presentación con el retrato y el h1, una section Experiencia con tres article, uno por trabajo, dos section lado a lado, Habilidades y Formación, y una section Un proyecto destacado con una figure y su figcaption. Abajo, footer con el aviso de derechos. A la derecha, en línea punteada, un aside que la página de Rocío no usa: contenido complementario, como un recuadro de Disponible para encargos. Al costado, el rol que recibe cada región en el árbol de accesibilidad: banner, navigation, main y contentinfo.">
+<rect x="20" y="16" width="640" height="440" rx="10" style="fill:var(--card);stroke:var(--line)"/>
+<rect x="36" y="30" width="608" height="58" rx="8" class="c-red"/>
+<text x="48" y="50" class="t t-s t-mono k-red t-b">header</text>
+<text x="48" y="74" class="t t-s">Rocío Andrade</text>
+<rect x="330" y="40" width="300" height="38" rx="6" class="c-tra"/>
+<text x="342" y="56" class="t t-xs t-mono k-tra">nav</text>
+<text x="342" y="72" class="t t-s">Inicio · Proyectos · Contacto</text>
+<rect x="36" y="100" width="608" height="300" rx="8" class="c-enl"/>
+<text x="48" y="120" class="t t-s t-mono k-enl t-b">main</text>
+<rect x="52" y="130" width="576" height="56" rx="6" class="caja"/>
+<text x="64" y="148" class="t t-xs t-mono t-m">section</text>
+<circle cx="90" cy="168" r="12" class="c-apl"/>
+<text x="114" y="173" class="t t-s"><tspan class="t-mono">h1</tspan> Rocío Andrade · oficio · botón</text>
+<rect x="52" y="194" width="576" height="70" rx="6" class="caja"/>
+<text x="64" y="212" class="t t-xs t-mono t-m">section · h2 Experiencia</text>
+<rect x="64" y="220" width="178" height="34" rx="5" class="c-apl"/>
+<text x="74" y="234" class="t t-xs t-mono k-apl">article</text>
+<text x="74" y="248" class="t t-s">h3 · time · p</text>
+<rect x="252" y="220" width="178" height="34" rx="5" class="c-apl"/>
+<text x="262" y="234" class="t t-xs t-mono k-apl">article</text>
+<text x="262" y="248" class="t t-s">h3 · time · p</text>
+<rect x="440" y="220" width="178" height="34" rx="5" class="c-apl"/>
+<text x="450" y="234" class="t t-xs t-mono k-apl">article</text>
+<text x="450" y="248" class="t t-s">h3 · time · p</text>
+<rect x="52" y="272" width="284" height="50" rx="6" class="caja"/>
+<text x="64" y="292" class="t t-xs t-mono t-m">section · h2 Habilidades</text>
+<text x="64" y="311" class="t t-s"><tspan class="t-mono">ul</tspan> con cinco <tspan class="t-mono">li</tspan></text>
+<rect x="344" y="272" width="284" height="50" rx="6" class="caja"/>
+<text x="356" y="292" class="t t-xs t-mono t-m">section · h2 Formación</text>
+<text x="356" y="311" class="t t-s"><tspan class="t-mono">dl</tspan>: <tspan class="t-mono">dt</tspan> y <tspan class="t-mono">dd</tspan></text>
+<rect x="52" y="330" width="576" height="60" rx="6" class="caja"/>
+<text x="64" y="348" class="t t-xs t-mono t-m">section · h2 Un proyecto destacado</text>
+<rect x="64" y="354" width="250" height="28" rx="5" class="c-fis"/>
+<text x="74" y="373" class="t t-s"><tspan class="t-mono k-fis">figure</tspan>: img + <tspan class="t-mono k-fis">figcaption</tspan></text>
+<rect x="36" y="410" width="608" height="36" rx="8" class="c-red"/>
+<text x="48" y="433" class="t t-s"><tspan class="t-mono k-red t-b">footer</tspan>  © 2026 Rocío Andrade</text>
+<rect x="690" y="100" width="190" height="120" rx="8" style="fill:none;stroke:var(--muted);stroke-dasharray:5 4"/>
+<text x="704" y="122" class="t t-s t-mono t-b">aside</text>
+<text x="704" y="144" class="t t-s t-m">complementario: se</text>
+<text x="704" y="160" class="t t-s t-m">entiende sin él. La página</text>
+<text x="704" y="176" class="t t-s t-m">de Rocío no lo usa; iría,</text>
+<text x="704" y="192" class="t t-s t-m">por ejemplo, «Disponible</text>
+<text x="704" y="208" class="t t-s t-m">para encargos».</text>
+<text x="690" y="258" class="t t-xs t-m">ROL EN EL ÁRBOL</text>
+<text x="690" y="282" class="t t-s"><tspan class="t-mono">header</tspan> → banner</text>
+<text x="690" y="304" class="t t-s"><tspan class="t-mono">nav</tspan> → navigation</text>
+<text x="690" y="326" class="t t-s"><tspan class="t-mono">main</tspan> → main</text>
+<text x="690" y="348" class="t t-s"><tspan class="t-mono">footer</tspan> → contentinfo</text>
+<text x="690" y="370" class="t t-s"><tspan class="t-mono">article</tspan> → article</text>
+<text x="690" y="392" class="t t-s"><tspan class="t-mono">section</tspan> sin nombre →</text>
+<text x="702" y="410" class="t t-s">genérico (cap. 8)</text>
+</svg></div><figcaption><b>Las regiones de la página de inicio, como el plano de una casa.</b> Arriba, el <code>header</code> con el nombre y, dentro, el <code>nav</code> con el menú. En el centro, el <code>main</code>, que contiene las secciones: la presentación con el <code>h1</code>; «Experiencia» con tres <code>article</code>; «Habilidades» y «Formación»; y «Un proyecto destacado» con su <code>figure</code>. Abajo, el <code>footer</code>. A la derecha, en línea punteada, un <code>aside</code> que esta página no usa. Al costado, el rol que recibe cada región en el árbol de accesibilidad del navegador: <code>banner</code>, <code>navigation</code>, <code>main</code>, <code>contentinfo</code>. La última línea avisa algo que verás en la práctica: una <code>section</code> sin nombre queda como un grupo genérico.</figcaption></figure><div class="prose"><p>Dos detalles evitan errores comunes. El primero: <code>header</code> y <code>footer</code> solo son la cabecera y el pie <b>del sitio</b> cuando están directamente en el <code>body</code>. Si pones un <code>header</code> dentro de un <code>article</code>, es la cabecera de ese artículo, no del sitio, y el navegador no lo trata como región. El segundo: una <code>section</code> sin nombre accesible no cuenta como región para un lector de pantalla. El navegador la trata como un grupo más. Para que cuente, necesita un nombre, y se lo da el atributo <code>aria-labelledby</code>, que apunta a su título. Eso llega en el capítulo 8, <a href="08-accesibilidad-del-marcado.html">Accesibilidad del marcado</a>. Por ahora, la <code>section</code> cumple su otra función: agrupar un tema con su encabezado.</p></div></section>
+<section><h2>Énfasis, citas, tablas de datos y figuras</h2><div class="prose"><p>Las regiones y los encabezados son el esqueleto. Dentro del texto, otras etiquetas dicen qué es cada pedazo. No hace falta aprenderlas todas: estas son las que más se usan.</p><h3>Énfasis e importancia</h3><ul><li><b><code>em</code></b> marca <b>énfasis</b> (<i>emphasis</i>): la palabra que dirías con otra entonación. «Me <i>encanta</i> la acuarela» no significa lo mismo que «Me encanta la <i>acuarela</i>». El navegador la muestra en cursiva.</li><li><b><code>strong</code></b> marca <b>importancia</b> (<i>strong importance</i>): lo que no hay que pasar por alto. «Los archivos se entregan en PDF; <b>no acepto cambios después de la impresión</b>». El navegador la muestra en negrita.</li></ul><p>Las etiquetas viejas <code>i</code> y <code>b</code> también ponen cursiva y negrita, pero hoy tienen otro uso: <code>i</code> es para palabras en otro idioma o términos técnicos, y <code>b</code> para resaltar sin dar importancia. Si lo que quieres es solo el estilo, eso es CSS.</p><h3>Citas</h3><ul><li><b><code>blockquote</code></b> es una cita larga, en su propio bloque. Si Rocío pusiera la opinión de un cliente, iría ahí, con el autor en un <code>cite</code> o en un párrafo debajo.</li><li><b><code>q</code></b> es una cita corta dentro de una frase. El navegador le agrega las comillas.</li><li><b><code>cite</code></b> es el título de una obra: un libro, una película, un cartel.</li></ul><h3>Fechas: <code>time</code></h3><p>Para una persona, «marzo de 2022» es una fecha. Para un programa, es texto. La etiqueta <b><code>time</code></b> con el atributo <code>datetime</code> da las dos versiones a la vez: la que se lee y la que entiende una máquina, en el formato estándar año-mes-día.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;p&gt;&lt;time datetime="2022-03"&gt;marzo de 2022&lt;/time&gt; a hoy&lt;/p&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En la página de Rocío, cada trabajo tiene sus fechas en <code>time</code>, y cada proyecto, su año.</p><h3>Pares de nombre y descripción: <code>dl</code></h3><p>La formación de Rocío son pares: un título y su detalle. Para eso existe la <b>lista de descripciones</b> (<i>description list</i>, <code>dl</code>): cada <b>término</b> va en un <code>dt</code> y su <b>descripción</b> en un <code>dd</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;dl&gt;</span>
+<span class="ln">  &lt;dt&gt;Diseño gráfico&lt;/dt&gt;</span>
+<span class="ln">  &lt;dd&gt;Carrera profesional, 2012 a 2017&lt;/dd&gt;</span>
+<span class="ln">  &lt;dt&gt;Ilustración para libros infantiles&lt;/dt&gt;</span>
+<span class="ln">  &lt;dd&gt;Diplomado, 2020&lt;/dd&gt;</span>
+<span class="ln">&lt;/dl&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><h3>Tablas de datos</h3><p>Una <b>tabla</b> (<i>table</i>) es para datos que se leen en filas y columnas, como una hoja de cálculo. No se usa para acomodar cosas en la pantalla: eso es trabajo del CSS (capítulo 6). Si Rocío quisiera mostrar sus proyectos como tabla, sería así:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;table&gt;</span>
+<span class="ln">  &lt;caption&gt;Proyectos recientes&lt;/caption&gt;</span>
+<span class="ln">  &lt;tr&gt;&lt;th scope="col"&gt;Año&lt;/th&gt;&lt;th scope="col"&gt;Proyecto&lt;/th&gt;&lt;th scope="col"&gt;Tipo&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="ln">  &lt;tr&gt;&lt;td&gt;2024&lt;/td&gt;&lt;td&gt;Cuentos del río&lt;/td&gt;&lt;td&gt;Libro infantil&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="ln">  &lt;tr&gt;&lt;td&gt;2025&lt;/td&gt;&lt;td&gt;Mercado de flores&lt;/td&gt;&lt;td&gt;Cartel&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="ln">  &lt;tr&gt;&lt;td&gt;2025&lt;/td&gt;&lt;td&gt;El café de la esquina&lt;/td&gt;&lt;td&gt;Identidad de marca&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="ln">&lt;/table&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El <code>caption</code> es el título de la tabla. Los <code>th</code> son las celdas de encabezado, y <code>scope="col"</code> dice que encabezan una columna. Con eso, un lector de pantalla que llega a la celda «Cartel» puede decir «Tipo, Cartel»: sabe a qué columna pertenece. Rocío prefirió tarjetas con imagen, así que su página no tiene tabla.</p><h3>Figuras: <code>figure</code> y <code>figcaption</code></h3><p>Una <b>figura</b> (<i>figure</i>) es un contenido que se entiende solo y que se podría mover a otro lugar de la página sin romper el texto: una imagen, un gráfico, un fragmento de código. Su <b>pie de figura</b> va en <b><code>figcaption</code></b>. El proyecto destacado de Rocío es una figura:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;figure&gt;</span>
+<span class="ln">  &lt;img src="img/cuentos-del-rio-600.jpg" width="600" height="400"</span>
+<span class="ln">       alt="Portada de «Cuentos del río»"&gt;</span>
+<span class="ln">  &lt;figcaption&gt;«Cuentos del río», libro infantil de 32 páginas (2024).</span>
+<span class="ln">    &lt;a href="proyectos.html"&gt;Ver todos los proyectos&lt;/a&gt;.&lt;/figcaption&gt;</span>
+<span class="ln">&lt;/figure&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El <code>alt</code> y el <code>figcaption</code> no se repiten: el <code>alt</code> reemplaza a la imagen para quien no la ve, y el pie la comenta para todos. Cómo escribir un buen <code>alt</code> es tema del capítulo 8.</p></div></section>
+<section><h2>Quién lee la semántica: lectores de pantalla, buscadores y vistas de lectura</h2><div class="prose"><p>Hasta aquí, la página de Rocío se ve igual que en el capítulo 2. ¿Quién nota la diferencia? Por lo menos cuatro lectores que no miran la pantalla como tú.</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:760px" role="img" aria-label="Quién lee la semántica. A la izquierda, el HTML de la página de Rocío. El navegador lo convierte en el DOM. Del DOM salen tres caminos. Primero, el árbol de accesibilidad, con rol y nombre de cada parte, que el sistema operativo entrega al lector de pantalla, que dice por ejemplo: navegación, lista, tres elementos. Segundo, el rastreador de un buscador, que descarga el mismo HTML, sigue los enlaces a con href y usa los títulos y las regiones para entender de qué trata la página. Tercero, la vista de lectura del navegador, que se queda con el main o el article, sus títulos y sus imágenes, y deja fuera el menú y el pie. Abajo, un cuarto lector: tú dentro de seis meses, que encuentra cada parte por su nombre.">
+<defs>
+<marker id="f03d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="10" y="130" width="150" height="110" rx="8" class="caja"/>
+<text x="22" y="152" class="t t-xs t-m">EL HTML</text>
+<text x="22" y="174" class="t t-s t-mono">&lt;header&gt;</text>
+<text x="22" y="192" class="t t-s t-mono">&lt;nav&gt; &lt;main&gt;</text>
+<text x="22" y="210" class="t t-s t-mono">&lt;h1&gt; &lt;article&gt;</text>
+<text x="22" y="228" class="t t-s t-mono">&lt;footer&gt;</text>
+<path d="M162 185H198" class="ln" marker-end="url(#f03d4-a)"/>
+<rect x="200" y="150" width="110" height="70" rx="8" class="c-red"/>
+<text x="255" y="180" class="t t-s t-b k-red" text-anchor="middle">el DOM</text>
+<text x="255" y="198" class="t t-s k-red" text-anchor="middle">en el navegador</text>
+<path d="M312 175C340 120 350 70 378 66" class="ln" marker-end="url(#f03d4-a)"/>
+<path d="M312 185H378" class="ln" marker-end="url(#f03d4-a)"/>
+<path d="M312 195C340 250 350 300 378 304" class="ln" marker-end="url(#f03d4-a)"/>
+<rect x="380" y="20" width="240" height="94" rx="8" class="c-enl"/>
+<text x="394" y="42" class="t t-s t-b k-enl">Árbol de accesibilidad</text>
+<text x="394" y="62" class="t t-s">rol y nombre de cada parte:</text>
+<text x="394" y="80" class="t t-s">navigation · heading 1</text>
+<text x="394" y="98" class="t t-s">«Rocío Andrade» · link «Proyectos»</text>
+<path d="M622 67H658" class="ln" marker-end="url(#f03d4-a)"/>
+<rect x="660" y="20" width="230" height="94" rx="8" class="c-apl"/>
+<text x="674" y="42" class="t t-s t-b k-apl">Lector de pantalla</text>
+<text x="674" y="64" class="t t-s" style="font-style:italic">«navegación, lista,</text>
+<text x="674" y="82" class="t t-s" style="font-style:italic">3 elementos, enlace</text>
+<text x="674" y="100" class="t t-s" style="font-style:italic">Inicio»</text>
+<rect x="380" y="138" width="510" height="94" rx="8" class="d-inet"/>
+<text x="394" y="160" class="t t-s t-b k-inet">Rastreador de un buscador (Googlebot, Bingbot)</text>
+<text x="394" y="182" class="t t-s">descarga el mismo HTML y sigue los enlaces <tspan class="t-mono">&lt;a href&gt;</tspan>;</text>
+<text x="394" y="200" class="t t-s">usa el título, los encabezados y las regiones para entender</text>
+<text x="394" y="218" class="t t-s">de qué trata la página (el capítulo 11 sigue el viaje)</text>
+<rect x="380" y="256" width="510" height="94" rx="8" class="d-casa"/>
+<text x="394" y="278" class="t t-s t-b k-casa">Vista de lectura (Firefox, Safari, Chrome, Edge)</text>
+<text x="394" y="300" class="t t-s">se queda con <tspan class="t-mono">main</tspan> o <tspan class="t-mono">article</tspan>, sus títulos y sus imágenes,</text>
+<text x="394" y="318" class="t t-s">y deja fuera el menú y el pie; la usan también los</text>
+<text x="394" y="336" class="t t-s">relojes, los asistentes de voz y las apps de «leer después»</text>
+<text x="10" y="384" class="t t-s t-m">Y un cuarto lector: tú dentro de seis meses, buscando el pie en un archivo de 300 líneas. <tspan class="t-mono">&lt;footer&gt;</tspan> se encuentra; el quinto <tspan class="t-mono">&lt;/div&gt;</tspan>, no.</text>
+</svg></div><figcaption><b>Quién lee la semántica.</b> A la izquierda, el HTML de la página. El navegador lo convierte en el DOM, el árbol de elementos que ya viste en el capítulo 1. Del DOM salen tres caminos. Arriba, el árbol de accesibilidad, con el rol y el nombre de cada parte, que llega al lector de pantalla y se convierte en voz. En el medio, el rastreador de un buscador, que descarga el mismo HTML, sigue sus enlaces y usa los títulos y las regiones para entender la página. Abajo, la vista de lectura del navegador, que se queda con el contenido principal y deja fuera el menú y el pie. Al pie, el cuarto lector: tú, dentro de seis meses, buscando una parte en el archivo.</figcaption></figure><div class="prose"><h3>El lector de pantalla y el árbol de accesibilidad</h3><p>Un <b>lector de pantalla</b> (<i>screen reader</i>) es un programa que lee en voz alta, o en una línea braille, lo que hay en la pantalla. Lo usan sobre todo personas ciegas o con poca visión. Windows trae Narrador, macOS e iOS traen VoiceOver, Android trae TalkBack, y hay otros gratuitos o de pago, como NVDA y JAWS.</p><p>El lector no mira los píxeles. El navegador arma, a partir del HTML, un <b>árbol de accesibilidad</b> (<i>accessibility tree</i>): una versión simplificada de la página donde cada parte tiene un <b>rol</b> (<i>role</i>), que dice qué es (encabezado, enlace, lista, navegación), y un <b>nombre accesible</b> (<i>accessible name</i>), el texto que la identifica («Proyectos», «Retrato de Rocío Andrade»). El navegador le entrega ese árbol al sistema operativo, y el lector de pantalla lo recorre. Las reglas que dicen qué rol recibe cada etiqueta están en una especificación del W3C, HTML-AAM (<i>HTML Accessibility API Mappings</i>). Un <code>nav</code> recibe el rol <code>navigation</code>; un <code>h2</code>, el rol <code>heading</code> con nivel 2; un <code>div</code>, el rol <code>generic</code>, que no dice nada.</p><p>Con ese árbol, la persona no tiene que escuchar la página entera. Pide la lista de encabezados, salta a la navegación o al contenido principal, o recorre los enlaces. Con una página hecha solo de <code>div</code>, el árbol queda lleno de grupos genéricos y ninguno de esos atajos funciona.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El mismo contenido con <code>div</code> y con etiquetas semánticas, leído por un lector de pantalla simulado</h3></div><p class="hint">La página de inicio de Rocío en sus dos versiones: la de <code>errores/todo-con-div.html</code> y la de <code>index.html</code>. Elige una y recórrela con los botones, como si fueran las teclas de un lector: «Siguiente», «Siguiente encabezado», «Siguiente región» y «Lista de encabezados». A la izquierda ves el árbol de accesibilidad (rol y nombre) con el punto donde estás; a la derecha, lo que diría el lector. Si tu navegador tiene voz, marca la casilla y escúchalo. Es una simulación: cada lector real usa sus propias palabras.</p><style>
+[id="03-lab-1"] .c03a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+[id="03-lab-1"] .c03a-caja{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="03-lab-1"] .c03a-caja h4{margin:0 0 6px;font:700 .9rem var(--f-display)}
+[id="03-lab-1"] .c03a-arbol{max-height:340px;overflow:auto;margin:0;padding:0;list-style:none;font:500 .76rem/1.5 var(--f-mono)}
+[id="03-lab-1"] .c03a-arbol li{padding:1px 4px;border-radius:4px;white-space:nowrap}
+[id="03-lab-1"] .c03a-arbol li.c03a-act{background:var(--accent-soft);outline:1.5px solid var(--accent)}
+[id="03-lab-1"] .c03a-rol{font-weight:700;color:var(--accent)}
+[id="03-lab-1"] .c03a-gen{color:var(--muted)}
+[id="03-lab-1"] .c03a-reg{font-weight:700;color:var(--good)}
+[id="03-lab-1"] .c03a-voz{max-height:250px;overflow:auto;margin:0;padding:0;list-style:none}
+[id="03-lab-1"] .c03a-voz li{font:italic 500 .9rem/1.45 var(--f-body);padding:4px 6px;border-bottom:1px dashed var(--line)}
+[id="03-lab-1"] .c03a-voz li:last-child{background:var(--accent-soft);border-radius:6px}
+[id="03-lab-1"] .c03a-voz li.c03a-aviso{color:var(--warm);font-style:normal;font-weight:600}
+[id="03-lab-1"] pre.c03a-cod{margin:8px 0 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow-x:auto;font:500 .74rem/1.5 var(--f-mono);white-space:pre}
+[id="03-lab-1"] .c03a-cuenta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+[id="03-lab-1"] .c03a-cuenta div{border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--card);text-align:center}
+[id="03-lab-1"] .c03a-cuenta b{display:block;font:700 1.15rem var(--f-display)}
+[id="03-lab-1"] .c03a-cuenta span{font:500 .72rem var(--f-body);color:var(--muted)}
+[id="03-lab-1"] .c03a-cuenta div.c03a-cero b{color:var(--warm)}
+[id="03-lab-1"] .c03a-fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+[id="03-lab-1"] .c03a-fila label{font:500 .85rem var(--f-display);display:flex;gap:6px;align-items:center}
+[id="03-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">Lector de pantalla <b>simulado</b>: lee el árbol de accesibilidad (rol y nombre) que el navegador arma con el HTML de la página de inicio de Rocío, en la carpeta <code>cap03_html_semantico/</code>. Un lector real (NVDA, JAWS, Narrador, VoiceOver, TalkBack) lo dice con sus propias palabras.</p>
+<div class="btns" id="c03a-ver" role="group" aria-label="Versión de la página">
+  <button type="button" data-v="div" aria-pressed="true">Con div y span (errores/todo-con-div.html)</button>
+  <button type="button" data-v="sem" aria-pressed="false">Con etiquetas semánticas (index.html)</button>
+</div>
+<div class="c03a-fila" role="group" aria-label="Teclas del lector simulado">
+  <button type="button" id="c03a-ini">Desde el principio</button>
+  <button type="button" id="c03a-ant">← Anterior</button>
+  <button type="button" id="c03a-sig">Siguiente →</button>
+  <button type="button" id="c03a-enc">Siguiente encabezado (H)</button>
+  <button type="button" id="c03a-regb">Siguiente región (D)</button>
+  <button type="button" id="c03a-lista">Lista de encabezados</button>
+</div>
+<div class="c03a-fila"><label><input type="checkbox" id="c03a-hablar"> Leer en voz alta con la voz de tu navegador</label></div>
+<div class="c03a-cuenta" id="c03a-cuenta"></div>
+<div class="c03a-cols">
+  <div class="c03a-caja"><h4>Árbol de accesibilidad (rol y nombre)</h4><ul class="c03a-arbol" id="c03a-arbol" tabindex="0" aria-label="Árbol de accesibilidad"></ul></div>
+  <div class="c03a-caja"><h4>Lo que diría el lector</h4><ul class="c03a-voz" id="c03a-voz" aria-live="polite"></ul>
+    <pre class="c03a-cod" id="c03a-cod" aria-label="Etiqueta del elemento actual"></pre></div>
+</div>
+<div class="readout texto" id="c03a-out" aria-live="polite"></div>
+<template id="c03a-src-sem">
+  <header>
+    <a href="index.html">Rocío Andrade</a>
+    <nav><ul><li><a href="index.html">Inicio</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+  </header>
+  <main>
+    <section>
+      <img alt="Retrato de Rocío Andrade">
+      <div>
+        <h1>Rocío Andrade</h1>
+        <p>Ilustradora y diseñadora gráfica en Medellín</p>
+        <p>Dibujo para que una idea se entienda de un vistazo: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.</p>
+        <p><a href="contacto.html">Escríbeme para un encargo</a></p>
+      </div>
+    </section>
+    <section>
+      <h2>Experiencia</h2>
+      <ol>
+        <li><article><h3>Ilustradora independiente</h3><p><time datetime="2022-03">marzo de 2022</time> a hoy</p><p>Encargos para editoriales, festivales y negocios de barrio. Ilustré tres libros infantiles y la identidad de doce marcas.</p></article></li>
+        <li><article><h3>Diseñadora gráfica en un estudio de diseño</h3><p><time datetime="2019-02">febrero de 2019</time> a <time datetime="2022-02">febrero de 2022</time></p><p>Carteles, empaques y redes sociales para clientes de comida y cultura.</p></article></li>
+        <li><article><h3>Asistente de ilustración en una editorial</h3><p><time datetime="2017-07">julio de 2017</time> a <time datetime="2019-01">enero de 2019</time></p><p>Color y limpieza de ilustraciones para libros de texto.</p></article></li>
+      </ol>
+    </section>
+    <div>
+      <section><h2>Habilidades</h2><ul><li>Ilustración digital</li><li>Acuarela</li><li>Tipografía</li><li>Identidad de marca</li><li>Maquetación editorial</li></ul></section>
+      <section><h2>Formación</h2><dl><dt>Diseño gráfico</dt><dd>Carrera profesional, 2012 a 2017</dd><dt>Ilustración para libros infantiles</dt><dd>Diplomado, 2020</dd></dl></section>
+    </div>
+    <section>
+      <h2>Un proyecto destacado</h2>
+      <figure><img alt="Portada de «Cuentos del río»"><figcaption>«Cuentos del río», libro infantil de 32 páginas (2024). <a href="proyectos.html">Ver todos los proyectos</a>.</figcaption></figure>
+    </section>
+  </main>
+  <footer><p>© 2026 Rocío Andrade. Página hecha a mano con HTML y CSS.</p></footer>
+</template>
+<template id="c03a-src-div">
+  <div class="cabecera">
+    <a href="../">Rocío Andrade</a>
+    <div class="menu"><div class="lista"><div>• <a href="../">Inicio</a></div><div>• <a href="../proyectos.html">Proyectos</a></div><div>• <a href="../contacto.html">Contacto</a></div></div></div>
+  </div>
+  <div class="contenido">
+    <div class="presentacion">
+      <img alt="Retrato de Rocío Andrade">
+      <div>
+        <div class="titulo-1">Rocío Andrade</div>
+        <div class="parrafo">Ilustradora y diseñadora gráfica en Medellín</div>
+        <div class="parrafo">Dibujo para que una idea se entienda de un vistazo: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.</div>
+        <div class="parrafo"><a href="../contacto.html">Escríbeme para un encargo</a></div>
+      </div>
+    </div>
+    <div class="experiencia">
+      <div class="titulo-2">Experiencia</div>
+      <div class="lista">
+        <div><div class="titulo-3">Ilustradora independiente</div><div class="parrafo"><span>marzo de 2022</span> a hoy</div><div class="parrafo">Encargos para editoriales, festivales y negocios de barrio. Ilustré tres libros infantiles y la identidad de doce marcas.</div></div>
+        <div><div class="titulo-3">Diseñadora gráfica en un estudio de diseño</div><div class="parrafo"><span>febrero de 2019</span> a <span>febrero de 2022</span></div><div class="parrafo">Carteles, empaques y redes sociales para clientes de comida y cultura.</div></div>
+        <div><div class="titulo-3">Asistente de ilustración en una editorial</div><div class="parrafo"><span>julio de 2017</span> a <span>enero de 2019</span></div><div class="parrafo">Color y limpieza de ilustraciones para libros de texto.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="habilidades"><div class="titulo-2">Habilidades</div><div class="lista"><div>• Ilustración digital</div><div>• Acuarela</div><div>• Tipografía</div><div>• Identidad de marca</div><div>• Maquetación editorial</div></div></div>
+      <div class="formacion"><div class="titulo-2">Formación</div><div class="parrafo"><div class="negrita">Diseño gráfico</div><div class="sangria">Carrera profesional, 2012 a 2017</div><div class="negrita">Ilustración para libros infantiles</div><div class="sangria">Diplomado, 2020</div></div></div>
+    </div>
+    <div class="destacado">
+      <div class="titulo-2">Un proyecto destacado</div>
+      <div class="sangria"><img alt="Portada de «Cuentos del río»"><div>«Cuentos del río», libro infantil de 32 páginas (2024). <a href="../proyectos.html">Ver todos los proyectos</a>.</div></div>
+    </div>
+  </div>
+  <div class="pie"><div class="parrafo">© 2026 Rocío Andrade. Página hecha a mano con HTML y CSS.</div></div>
+</template></div><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="El árbol de accesibilidad de las dos versiones, tal como lo muestra Chrome, recortado. A la izquierda, errores/todo-con-div.html: debajo del documento, un enlace Rocío Andrade, tres grupos genéricos con los enlaces Inicio, Proyectos y Contacto, una imagen y una larga fila de grupos genéricos: generic, generic, generic. Ningún encabezado, ninguna lista, ninguna región. A la derecha, index.html del capítulo 3: banner con el enlace y navigation con una lista de tres elementos; main con los encabezados Rocío Andrade, Experiencia, una lista con tres article, cada uno con su encabezado y sus time; Habilidades con una lista de cinco elementos; Formación con una lista de descripciones de términos y definiciones; Un proyecto destacado con una figure. Al final, contentinfo. Debajo, una nota: las section sin nombre aparecen como genéricas; el capítulo 8 les da nombre.">
+<text x="20" y="24" class="t t-xs t-m">ERRORES/TODO-CON-DIV.HTML</text>
+<rect x="10" y="34" width="420" height="330" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<g class="t t-s t-mono">
+<text x="24" y="58">RootWebArea "Rocío Andrade (versión…"</text>
+<text x="40" y="80">link "Rocío Andrade"</text>
+<text x="40" y="100">generic › link "Inicio"</text>
+<text x="40" y="120">generic › link "Proyectos"</text>
+<text x="40" y="140">generic › link "Contacto"</text>
+<text x="40" y="160">image "Retrato de Rocío Andrade"</text>
+<text x="40" y="180">generic</text>
+<text x="40" y="200">generic · generic</text>
+<text x="40" y="220">generic › link "Escríbeme para…"</text>
+<text x="40" y="240">generic</text>
+<text x="40" y="260">generic</text>
+<text x="40" y="280">… 20 generic más …</text>
+<text x="40" y="300">image "Portada de «Cuentos del río»"</text>
+<text x="40" y="320">generic › link "Ver todos los…"</text>
+</g>
+<text x="24" y="350" class="t t-s t-b" style="fill:var(--warm)">0 regiones · 0 encabezados · 0 listas</text>
+<text x="480" y="24" class="t t-xs t-m">CAP03_HTML_SEMANTICO/INDEX.HTML</text>
+<rect x="470" y="34" width="420" height="330" rx="8" class="c-enl"/>
+<g class="t t-s t-mono">
+<text x="484" y="58">RootWebArea "Rocío Andrade"</text>
+<text x="500" y="80"><tspan class="k-enl t-b">banner</tspan> › link "Rocío Andrade"</text>
+<text x="516" y="100"><tspan class="k-enl t-b">navigation</tspan> › list › 3 listitem</text>
+<text x="500" y="122"><tspan class="k-enl t-b">main</tspan></text>
+<text x="516" y="142">image · <tspan class="k-red t-b">heading</tspan> "Rocío Andrade"</text>
+<text x="516" y="162"><tspan class="k-red t-b">heading</tspan> "Experiencia"</text>
+<text x="532" y="182">list › 3 listitem › article</text>
+<text x="548" y="202"><tspan class="k-red t-b">heading</tspan> "Ilustradora…" · time</text>
+<text x="516" y="222"><tspan class="k-red t-b">heading</tspan> "Habilidades"</text>
+<text x="532" y="242">list › 5 listitem</text>
+<text x="516" y="262"><tspan class="k-red t-b">heading</tspan> "Formación"</text>
+<text x="532" y="282">DescriptionList › term · definition</text>
+<text x="516" y="302"><tspan class="k-red t-b">heading</tspan> "Un proyecto…" · figure</text>
+<text x="500" y="324"><tspan class="k-enl t-b">contentinfo</tspan> › paragraph</text>
+</g>
+<text x="484" y="350" class="t t-s t-b k-enl">4 regiones · 8 encabezados · 4 listas</text>
+<text x="10" y="392" class="t t-s t-m">Salida de Chrome (Accessibility.getFullAXTree), medida en esta máquina; se omiten textos sueltos y nodos ignorados.</text>
+<text x="10" y="410" class="t t-s t-m">Las <tspan class="t-mono">section</tspan> sin nombre aparecen como <tspan class="t-mono">generic</tspan>: el capítulo 8 les da nombre con <tspan class="t-mono">aria-labelledby</tspan>.</text>
+</svg></div><figcaption><b>El árbol de accesibilidad de las dos versiones, tal como lo arma Chrome.</b> Dos columnas con la salida real de Chrome, medida en esta máquina y recortada (sin textos sueltos ni nodos ignorados). A la izquierda, <code>errores/todo-con-div.html</code>: enlaces, dos imágenes y una fila larga de nodos <code>generic</code>, sin una sola región, encabezado ni lista. A la derecha, <code>index.html</code> del capítulo 3: <code>banner</code> con la navegación y su lista, <code>main</code> con ocho encabezados, listas y artículos, y <code>contentinfo</code> al final. Al pie, la nota sobre las <code>section</code> sin nombre, que aparecen como <code>generic</code>.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>El árbol de accesibilidad de tu página: rol y nombre de cada región</h3></div><p>Vas a mirar, en las DevTools, el rol y el nombre que el navegador le da a cada parte de la página de Rocío, en sus dos versiones. Necesitas el proyecto descargado de <code>https://aaramirez.github.io/paginas-web/pagina-personal.zip</code> y descomprimido, y Chrome o Edge.</p><ol class="steps"><li><span>Abre <code>cap03_html_semantico/index.html</code> con doble clic y abre las DevTools con F12. En el panel Elementos, haz clic en la etiqueta <code>&lt;nav&gt;</code> del árbol.</span></li><li><span>En la barra lateral del panel (donde está la pestaña Estilos), busca la pestaña Accesibilidad (<i>Accessibility</i>). Si no la ves, está detrás del botón ». Mira las propiedades calculadas (<i>Computed Properties</i>): el rol (<i>Role</i>) y el nombre (<i>Name</i>).</span></li><li><span>Haz lo mismo con <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>, un <code>&lt;h2&gt;</code>, un <code>&lt;article&gt;</code> y una <code>&lt;section&gt;</code>. Anota el rol de cada una.</span></li><li><span>Abre <code>cap03_html_semantico/errores/todo-con-div.html</code> y repite con <code>&lt;div class="menu"&gt;</code> y con <code>&lt;div class="titulo-2"&gt;</code>.</span></li><li><span>Opcional: en la pestaña Accesibilidad, activa el interruptor que muestra el árbol de accesibilidad completo (<i>Show accessibility tree</i>; en algunas versiones, <i>Enable full-page accessibility tree</i>). El panel Elementos cambia el árbol del DOM por el de accesibilidad, y puedes compararlo con la figura de arriba.</span></li></ol><p><b>Qué observar:</b> un <code>div</code> no tiene rol (aparece como <code>generic</code>) y un <code>nav</code> sí (<code>navigation</code>). El <code>header</code> recibe el rol <code>banner</code>, el <code>main</code> el rol <code>main</code> y el <code>footer</code> el rol <code>contentinfo</code>. Un <code>h2</code> aparece como <code>heading</code> con su nivel, y el <code>article</code>, como <code>article</code>. La sorpresa es la <code>section</code>: aparece como <code>generic</code>, porque todavía no tiene nombre. En la versión con <code>div</code>, el menú y los títulos son <code>generic</code> y sin nombre, aunque en la pantalla se vean igual. Los nombres de las pestañas pueden cambiar un poco entre versiones de Chrome; en Firefox, el árbol está en su propio panel, Accesibilidad.</p></div><div class="prose"><h3>Los buscadores</h3><p>Un buscador como Google o Bing manda un programa, el <b>rastreador</b> (<i>crawler</i>), que descarga tu HTML, lo lee y sigue sus enlaces para encontrar más páginas. El rastreador no ve tu página como tú: lee el código. Por eso le sirve que el título de la página esté en un <code>h1</code>, que el contenido principal esté en <code>main</code> y que los enlaces sean enlaces de verdad. La guía de Google para quienes publican sitios lo dice sin rodeos: Google solo puede seguir con seguridad los enlaces que son un elemento <code>a</code> con un atributo <code>href</code>. Un texto con aspecto de enlace, hecho con un <code>span</code>, para Google no lleva a ninguna parte.</p><p>La semántica no es un truco para salir primero en los resultados. Es lo que permite que el buscador entienda de qué trata la página y cómo está organizada. Lo demás (el título, la descripción, la tarjeta que aparece al compartir) llega en el capítulo 11.</p><h3>La vista de lectura</h3><p>Firefox, Safari, Edge y Chrome tienen una <b>vista de lectura</b> (<i>reader view</i>) que muestra solo el texto principal de una página, sin menús, anuncios ni barras laterales, con letra cómoda. Para saber qué es «el texto principal», el navegador adivina con reglas: la de Firefox es un programa de código abierto, Readability, que puntúa cada bloque según su contenido y sus etiquetas. Un <code>main</code> o un <code>article</code> con sus encabezados le facilitan el trabajo; una página de <code>div</code> lo obliga a adivinar, y a veces adivina mal. Los mismos principios usan las aplicaciones de «leer después», los relojes inteligentes y los asistentes que leen una página en voz alta.</p><h3>Tú, dentro de seis meses</h3><p>El cuarto lector eres tú, o quien mantenga la página después. Buscar <code>&lt;footer&gt;</code> en un archivo de 300 líneas toma un segundo. Encontrar cuál de los veinte <code>&lt;/div&gt;</code> cierra el pie, no. Las etiquetas semánticas son también comentarios que el navegador entiende.</p></div></section>
+<section><h2><code>div</code> y <code>span</code>: cuándo sí</h2><div class="prose"><p>Después de todo esto, parece que <code>div</code> y <code>span</code> son el enemigo. No lo son. Son las etiquetas correctas cuando <b>no hay ninguna otra que diga qué es el contenido</b> y solo hace falta agruparlo, casi siempre para darle estilo.</p><ul><li><b><code>div</code></b> (<i>division</i>) agrupa <b>bloques</b>: empieza en una línea nueva y ocupa todo el ancho.</li><li><b><code>span</code></b> agrupa un pedazo <b>dentro de una línea</b> de texto, sin cortarla.</li></ul><p>La página de Rocío tiene dos <code>div</code>, y los dos están bien puestos. Uno envuelve el título, el oficio y el botón de la presentación, para que en el capítulo 6 queden a la derecha del retrato. El otro envuelve «Habilidades» y «Formación», para que en pantallas anchas queden en dos columnas. Ninguno de esos grupos tiene significado propio: no es una sección, ni un artículo, ni una lista. Es un grupo para la maquetación, y para eso existe <code>div</code>.</p><p>Lo que no conviene es usar <code>div</code> donde existe una etiqueta con significado. Un título hecho con <code>&lt;div class="titulo"&gt;</code> se ve igual que un <code>h2</code> si le pones el mismo CSS, pero no aparece en la lista de encabezados. Un menú de <code>div</code> no es una navegación. Un botón hecho con un <code>div</code> no recibe el foco del teclado (eso es tema del capítulo 8, y de <a href="https://aaramirez.github.io/frontend/09-accesibilidad.html" target="_blank" rel="noopener">«Frontend»</a> cuando el botón es parte de una aplicación). La página <code>errores/todo-con-div.html</code> del proyecto es exactamente eso: la página de inicio entera hecha con <code>div</code> y <code>span</code>. Tiene un pequeño <code>&lt;style&gt;</code> que imita los tamaños de los títulos, para que se vea casi igual que la buena. Es la que usaste en el laboratorio y en la práctica.</p></div><figure class="fig fig-esquema" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:760px" role="img" aria-label="Cómo elegir la etiqueta, como un árbol de preguntas que se lee de arriba abajo. Primera pregunta: ¿es el contenido principal de la página? Si sí, main. Si no: ¿son los enlaces para moverse por el sitio? Si sí, nav. Si no: ¿se entiende solo, se podría publicar aparte? Si sí, article. Si no: ¿es un tema con su propio título? Si sí, section. Si no: ¿es complementario, se entiende la página sin él? Si sí, aside. Si no: ¿existe una etiqueta que diga qué es, como p, ul, figure, time o blockquote? Si sí, úsala. Si no, y solo hace falta agrupar para dar estilo: div si es un bloque, span si va dentro de una línea de texto.">
+<defs>
+<marker id="f03d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<g class="t t-s">
+<rect x="20" y="14" width="470" height="40" rx="8" class="caja"/>
+<text x="34" y="39">① ¿Es el contenido principal de la página?</text>
+<rect x="20" y="74" width="470" height="40" rx="8" class="caja"/>
+<text x="34" y="99">② ¿Son los enlaces para moverse por el sitio?</text>
+<rect x="20" y="134" width="470" height="40" rx="8" class="caja"/>
+<text x="34" y="159">③ ¿Se entiende solo, se podría publicar aparte?</text>
+<rect x="20" y="194" width="470" height="40" rx="8" class="caja"/>
+<text x="34" y="219">④ ¿Es un tema con su propio título?</text>
+<rect x="20" y="254" width="470" height="40" rx="8" class="caja"/>
+<text x="34" y="279">⑤ ¿Es complementario? ¿Se entiende la página sin él?</text>
+<rect x="20" y="314" width="470" height="40" rx="8" class="caja"/>
+<text x="34" y="339">⑥ ¿Hay una etiqueta que diga qué es? (p, ul, time…)</text>
+</g>
+<g class="t t-s t-m">
+<text x="44" y="68">no</text><text x="44" y="128">no</text><text x="44" y="188">no</text><text x="44" y="248">no</text><text x="44" y="308">no</text><text x="44" y="368">no</text>
+</g>
+<path d="M36 54V72M36 114V132M36 174V192M36 234V252M36 294V312M36 354V384" class="ln" marker-end="url(#f03d6-a)"/>
+<g class="t t-s t-m"><text x="500" y="32">sí</text><text x="500" y="92">sí</text><text x="500" y="152">sí</text><text x="500" y="212">sí</text><text x="500" y="272">sí</text><text x="500" y="332">sí</text></g>
+<path d="M492 34H548M492 94H548M492 154H548M492 214H548M492 274H548M492 334H548" class="ln" marker-end="url(#f03d6-a)"/>
+<rect x="550" y="16" width="330" height="36" rx="8" class="c-enl"/>
+<text x="564" y="39" class="t t-s"><tspan class="t-mono t-b k-enl">main</tspan>  una sola vez por página</text>
+<rect x="550" y="76" width="330" height="36" rx="8" class="c-tra"/>
+<text x="564" y="99" class="t t-s"><tspan class="t-mono t-b k-tra">nav</tspan>  el menú de Rocío</text>
+<rect x="550" y="136" width="330" height="36" rx="8" class="c-apl"/>
+<text x="564" y="159" class="t t-s"><tspan class="t-mono t-b k-apl">article</tspan>  cada trabajo, cada proyecto</text>
+<rect x="550" y="196" width="330" height="36" rx="8" class="caja"/>
+<text x="564" y="219" class="t t-s"><tspan class="t-mono t-b">section</tspan>  Experiencia, Habilidades…</text>
+<rect x="550" y="256" width="330" height="36" rx="8" class="caja"/>
+<text x="564" y="279" class="t t-s"><tspan class="t-mono t-b">aside</tspan>  un recuadro al margen</text>
+<rect x="550" y="316" width="330" height="36" rx="8" class="c-fis"/>
+<text x="564" y="339" class="t t-s">úsala: <tspan class="t-mono t-b k-fis">p ul ol dl figure time blockquote</tspan></text>
+<rect x="20" y="386" width="860" height="38" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="34" y="410" class="t t-s">Solo para agrupar y dar estilo: <tspan class="t-mono t-b">div</tspan> si es un bloque, <tspan class="t-mono t-b">span</tspan> si va dentro de una línea de texto. No significan nada, y está bien.</text>
+</svg></div><figcaption><b>Cómo elegir la etiqueta.</b> Un árbol de seis preguntas que se lee de arriba abajo. ¿Es el contenido principal? <code>main</code>. ¿Son los enlaces para moverse por el sitio? <code>nav</code>. ¿Se entiende solo, se podría publicar aparte? <code>article</code>. ¿Es un tema con su propio título? <code>section</code>. ¿Es complementario? <code>aside</code>. ¿Hay una etiqueta que diga qué es, como <code>p</code>, <code>ul</code>, <code>figure</code>, <code>time</code> o <code>blockquote</code>? Úsala. Si la respuesta a todo es «no» y solo hace falta agrupar para dar estilo, la franja de abajo da la salida: <code>div</code> si es un bloque, <code>span</code> si va dentro de una línea.</figcaption></figure><div class="prose"><p>Hay una herramienta más, y conviene saber que existe aunque no se use todavía: <b>ARIA</b> (<i>Accessible Rich Internet Applications</i>), un conjunto de atributos que agregan o cambian roles y nombres en el árbol de accesibilidad. Su primera regla, escrita por el propio W3C, es no usarla si existe una etiqueta de HTML que ya hace lo que necesitas. Por eso la página de Rocío no tiene ARIA en este capítulo: primero, las etiquetas correctas. Lo justo de ARIA llega en el capítulo 8.</p></div><div class="ml"><b>En la práctica</b><p>Antes de publicar, muchos equipos pasan su HTML por el validador del W3C, el Nu Html Checker (<code>validator.w3.org/nu</code>), que es gratuito y no pide cuenta. Además de los errores de escritura (una etiqueta mal cerrada, un atributo que no existe), tiene una opción para mostrar el esquema de la página: la lista de encabezados con sus niveles, la misma que oye un lector de pantalla. Las extensiones de auditoría, como axe DevTools, y el panel Lighthouse de Chrome revisan también las regiones y el orden de los encabezados. Ninguna herramienta sabe si «Experiencia» es de verdad el tema de la sección: eso lo decides tú al elegir la etiqueta.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Elegir la etiqueta por lo que significa el contenido.</b> HTML no dice cómo se ve una página: dice qué es cada parte. Un solo <code>h1</code> con el título, y debajo los <code>h2</code> y <code>h3</code> en orden, sin saltos, como el índice de un libro. Las regiones dibujan el plano: <code>header</code> con el <code>nav</code>, un solo <code>main</code>, las <code>section</code> con su título, los <code>article</code> que se entienden solos, el <code>aside</code> cuando hay algo al margen y el <code>footer</code>. Dentro del texto, <code>em</code> y <code>strong</code>, las citas, <code>time</code> para las fechas, <code>dl</code> para los pares de nombre y descripción, las tablas solo para datos y <code>figure</code> con su <code>figcaption</code>. Con eso, el navegador arma un árbol de accesibilidad con roles y nombres que el lector de pantalla recorre por encabezados y regiones, y el buscador y la vista de lectura entienden la página. <code>div</code> y <code>span</code> quedan para lo que no tiene significado: agrupar para el estilo. La página de Rocío se ve igual que antes; en el capítulo siguiente empieza a verse distinta, con su primera hoja de estilos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el título «Experiencia» va en un <code>h2</code> y no en un <code>h4</code>, aunque un <code>h4</code> se vea del tamaño que quieres?</summary><p>Porque el nivel lo decide la jerarquía: «Experiencia» cuelga directamente del <code>h1</code> de la página. El tamaño se cambia con CSS. Con un <code>h4</code>, el índice que oye un lector de pantalla saltaría del nivel 1 al 4 y parecería que faltan secciones.</p></details><details><summary>¿Qué diferencia hay entre <code>article</code> y <code>section</code>?</summary><p>Un <code>article</code> se entiende solo y se podría publicar aparte (un trabajo de la experiencia, una tarjeta de proyecto, una entrada de blog). Una <code>section</code> es una parte de algo mayor, con un tema y su título (la sección «Experiencia» de la página).</p></details><details><summary>La página de Rocío tiene un <code>header</code> arriba y, si un <code>article</code> tuviera su propio <code>header</code>, ¿los dos serían la cabecera del sitio?</summary><p>No. Solo el <code>header</code> que está directamente en el <code>body</code> es la cabecera del sitio y recibe el rol <code>banner</code>. El que está dentro de un <code>article</code> es la cabecera de ese artículo y no cuenta como región.</p></details><details><summary>¿Qué ve un lector de pantalla en un título hecho con <code>&lt;div class="titulo"&gt;</code>?</summary><p>Un grupo genérico con texto. No aparece en la lista de encabezados ni se puede alcanzar con la tecla de ir al siguiente encabezado, aunque en la pantalla se vea igual que un <code>h2</code>.</p></details><details><summary>¿Para qué sirve el atributo <code>datetime</code> en <code>&lt;time datetime="2022-03"&gt;marzo de 2022&lt;/time&gt;</code>?</summary><p>Da la fecha en un formato estándar que un programa entiende (año y mes), mientras el texto queda escrito como lo lee una persona.</p></details><details><summary>¿En qué caso está bien usar un <code>div</code>?</summary><p>Cuando solo hace falta agrupar elementos para darles estilo o acomodarlos, y ninguna etiqueta con significado describe ese grupo. Por ejemplo, el <code>div</code> que junta «Habilidades» y «Formación» para ponerlas en dos columnas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la Ley de Accesibilidad Europea (<i>European Accessibility Act</i>) o la norma equivalente de tu país, y qué sitios obliga a ser accesibles?<small>Pista: busca «European Accessibility Act 2025» o «ley de accesibilidad web» con el nombre de tu país.</small></li><li>¿Qué es una línea braille y cómo convierte el texto de la pantalla en puntos que se leen con los dedos?<small>Pista: busca «línea braille» o «braille display».</small></li><li>¿Cómo eran las primeras páginas web, antes de que existiera CSS, y qué etiquetas de apariencia, como <code>font</code> o <code>center</code>, se dejaron de usar?<small>Pista: busca «etiquetas HTML obsoletas» o «HTML font center deprecated».</small></li><li>¿Qué son los microdatos y cómo se relacionan con la semántica de las etiquetas?<small>Pista: busca «microdata HTML schema.org».</small></li><li>¿Cómo hace un lector de pantalla para pronunciar bien una página en español y no con las reglas del inglés?<small>Pista: busca «atributo lang lector de pantalla pronunciación».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://html.spec.whatwg.org/multipage/sections.html" target="_blank" rel="noopener">HTML: Sections <small>la especificación de WHATWG con <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code> y los encabezados, en inglés</small></a><a class="vid" href="https://web.dev/learn/html/semantic-html" target="_blank" rel="noopener">Semantic HTML <small>el capítulo de web.dev sobre etiquetas semánticas y el árbol de accesibilidad, en inglés</small></a><a class="vid" href="https://web.dev/learn/html/headings-and-sections" target="_blank" rel="noopener">Headings and sections <small>web.dev sobre encabezados, secciones y por qué no hay que saltar niveles, en inglés</small></a><a class="vid" href="https://developer.chrome.com/docs/devtools/accessibility/reference" target="_blank" rel="noopener">Accessibility features reference <small>la pestaña Accesibilidad de las DevTools de Chrome y el árbol completo, en inglés</small></a><a class="vid" href="https://webaim.org/projects/screenreadersurvey10/" target="_blank" rel="noopener">Screen Reader User Survey #10 <small>la encuesta de WebAIM con las cifras del capítulo, en inglés</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/HTML/Element/time" target="_blank" rel="noopener"><code>&lt;time&gt;</code> <small>la referencia de MDN, con los formatos de <code>datetime</code></small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="03-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const TEXTOS={
+    'Rocío Andrade':'Ilustradora y diseñadora gráfica en Medellín.',
+    'Experiencia':'',
+    'Ilustradora independiente':'marzo de 2022 a hoy',
+    'Diseñadora gráfica en un estudio de diseño':'febrero de 2019 a febrero de 2022',
+    'Asistente de ilustración en una editorial':'julio de 2017 a enero de 2019',
+    'Habilidades':'Ilustración digital, acuarela, tipografía…',
+    'Formación':'Diseño gráfico, 2012 a 2017. Diplomado, 2020.',
+    'Un proyecto destacado':'«Cuentos del río», libro infantil (2024).'
+  };
+  const BIEN=[['Rocío Andrade',1],['Experiencia',2],['Ilustradora independiente',3],['Diseñadora gráfica en un estudio de diseño',3],['Asistente de ilustración en una editorial',3],['Habilidades',2],['Formación',2],['Un proyecto destacado',2]];
+  const PRE={
+    bien:BIEN.map(x=>x[1]),
+    tamano:[2,3,5,5,5,4,4,4],
+    sinh1:[2,2,3,3,3,2,2,2],
+    todoh2:[2,2,2,2,2,2,2,2]
+  };
+  let filas=BIEN.map(x=>({t:x[0],n:x[1]}));
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function analizar(){
+    const prob=[],mal=new Set();
+    const h1=filas.filter(f=>f.n===1).length;
+    if(h1===0)prob.push('No hay <code>h1</code>: la página no dice de qué trata.');
+    if(h1>1)prob.push('Hay '+h1+' <code>h1</code>: conviene uno solo, el título de la página.');
+    if(filas[0].n!==1){mal.add(0);prob.push('El primer encabezado no es <code>h1</code>.');}
+    for(let i=1;i<filas.length;i++){
+      if(filas[i].n>filas[i-1].n+1){mal.add(i);prob.push('De <code>h'+filas[i-1].n+'</code> a <code>h'+filas[i].n+'</code> en «'+esc(filas[i].t)+'»: se saltó un nivel.');}
+    }
+    const t=filas.map(f=>f.t),orden=BIEN.map(x=>x[0]);
+    const iH1=t.indexOf('Rocío Andrade');
+    if(iH1>0&&filas[iH1].n===1)prob.push('El nombre ya no está primero: lo que va antes del título queda colgando.');
+    const exp=t.indexOf('Experiencia');
+    ['Ilustradora independiente','Diseñadora gráfica en un estudio de diseño','Asistente de ilustración en una editorial'].forEach(n=>{
+      const i=t.indexOf(n);
+      let padre=-1;for(let j=i-1;j>=0;j--){if(filas[j].n<filas[i].n){padre=j;break;}}
+      if(padre!==exp&&filas[i].n>1){mal.add(i);prob.push('«'+esc(n)+'» ya no cuelga de «Experiencia»: el índice dice que es parte de «'+(padre>=0?esc(filas[padre].t):'nada')+'».');}
+    });
+    return {prob,mal,cambio:t.join('|')!==orden.join('|')};
+  }
+  function pintar(){
+    const A=analizar();
+    $('#c03b-filas').innerHTML=filas.map((f,i)=>'<li><select data-i="'+i+'" aria-label="Nivel de '+esc(f.t)+'">'+[1,2,3,4,5,6].map(n=>'<option value="'+n+'"'+(n===f.n?' selected':'')+'>h'+n+'</option>').join('')+'</select><span>'+esc(f.t)+'</span><button type="button" data-sube="'+i+'" aria-label="Subir '+esc(f.t)+'">↑</button><button type="button" data-baja="'+i+'" aria-label="Bajar '+esc(f.t)+'">↓</button></li>').join('');
+    const min=Math.min(...filas.map(f=>f.n));
+    $('#c03b-indice').innerHTML=filas.map((f,i)=>'<li'+(A.mal.has(i)?' class="c03b-mal"':'')+' style="margin-left:'+((f.n-min)*16)+'px"><b>h'+f.n+'</b>'+esc(f.t)+'</li>').join('');
+    const out=$('#c03b-out');
+    if(!A.prob.length)out.innerHTML='<span class="ok">El índice tiene sentido.</span> Un <code>h1</code> con el nombre, cuatro secciones en <code>h2</code> y los tres trabajos en <code>h3</code> dentro de «Experiencia». Quien usa un lector puede pedir la lista de encabezados, o saltar de un <code>h2</code> a otro, y entender la página sin leerla entera.';
+    else out.innerHTML='<span class="warn">'+A.prob.length+(A.prob.length===1?' problema':' problemas')+'.</span> '+A.prob.join(' ')+' Mira la vista de abajo: el tamaño cambia con el nivel, pero eso se corrige con CSS (capítulo 5); el nivel se elige por la jerarquía.';
+    const cuerpo=filas.map(f=>'<h'+f.n+'>'+esc(f.t)+'</h'+f.n+'>'+(TEXTOS[f.t]?'<p>'+esc(TEXTOS[f.t])+'</p>':'')).join('');
+    $('#c03b-vista').srcdoc='<!doctype html><html lang="es"><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;margin:12px;color:#2b2522;background:#fffaf5}p{margin:.3em 0 .8em}</style></head><body>'+cuerpo+'<\/body><\/html>';
+  }
+  function marcar(p){raiz.querySelectorAll('#c03b-pre button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));}
+  $('#c03b-pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;filas=BIEN.map((x,i)=>({t:x[0],n:PRE[p][i]}));marcar(p);pintar();});
+  $('#c03b-filas').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;filas[+s.dataset.i].n=+s.value;marcar('');pintar();const nuevo=raiz.querySelector('select[data-i="'+s.dataset.i+'"]');if(nuevo)nuevo.focus();});
+  $('#c03b-filas').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    let i,j;
+    if(b.dataset.sube!==undefined){i=+b.dataset.sube;j=i-1;}else{i=+b.dataset.baja;j=i+1;}
+    if(j<0||j>=filas.length)return;
+    const tmp=filas[i];filas[i]=filas[j];filas[j]=tmp;marcar('');pintar();
+    const nuevo=raiz.querySelector('button['+(b.dataset.sube!==undefined?'data-sube':'data-baja')+'="'+j+'"]');if(nuevo)nuevo.focus();
+  });
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="03-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const REGIONES={banner:'cabecera',navigation:'navegación',main:'principal',contentinfo:'información del sitio',complementary:'complementario'};
+  const INLINE=new Set(['a','img','time','span','em','strong','b','i','abbr','q','cite','small']);
+  const texto=el=>el.textContent.replace(/\s+/g,' ').trim();
+  const dentro=(el,tags)=>{for(let p=el.parentElement;p;p=p.parentElement){if(tags.includes(p.tagName.toLowerCase()))return true;}return false;};
+  // Rol según las reglas del navegador (HTML-AAM), solo para las etiquetas de esta página.
+  function rol(el){
+    const t=el.tagName.toLowerCase();
+    if(t==='header')return dentro(el,['article','aside','main','nav','section'])?'generic':'banner';
+    if(t==='footer')return dentro(el,['article','aside','main','nav','section'])?'generic':'contentinfo';
+    if(t==='nav')return 'navigation';
+    if(t==='main')return 'main';
+    if(t==='aside')return 'complementary';
+    if(t==='article')return 'article';
+    if(t==='section')return (el.hasAttribute('aria-label')||el.hasAttribute('aria-labelledby'))?'region':'generic';
+    if(/^h[1-6]$/.test(t))return 'heading';
+    if(t==='ul'||t==='ol')return 'list';
+    if(t==='li')return 'listitem';
+    if(t==='dl')return 'DescriptionList';
+    if(t==='dt')return 'term';
+    if(t==='dd')return 'definition';
+    if(t==='a'&&el.hasAttribute('href'))return 'link';
+    if(t==='img')return 'image';
+    if(t==='figure')return 'figure';
+    if(t==='figcaption')return 'Figcaption';
+    if(t==='time')return 'time';
+    if(t==='p')return 'paragraph';
+    return 'generic';
+  }
+  function nombre(el,r){
+    if(r==='image')return el.getAttribute('alt')||'';
+    if(r==='heading'||r==='link'||r==='term')return texto(el);
+    return '';
+  }
+  function etiqueta(el){
+    const m=el.outerHTML.match(/^<[^>]+>/);
+    return m?m[0].replace(/\s*data-c03a-arbol="\d+"/,''):'';
+  }
+  // Construye el árbol (para la vista) y la lista de lo que el lector recorre con «Siguiente».
+  function analizar(tpl){
+    const caja=document.createElement('div');
+    caja.appendChild(tpl.content.cloneNode(true));
+    const arbol=[],items=[];
+    let cuenta={reg:0,enc:0,lis:0};
+    function nodoArbol(el,d){
+      const r=rol(el),n=nombre(el,r);
+      const idx=arbol.length;
+      arbol.push({r,n,d,el});
+      if(REGIONES[r])cuenta.reg++;
+      if(r==='heading')cuenta.enc++;
+      if(r==='list'||r==='DescriptionList')cuenta.lis++;
+      for(const h of el.children){if(h.tagName.toLowerCase()!=='time')nodoArbol(h,d+1);}
+      el.dataset.c03aArbol=idx;
+    }
+    for(const h of caja.children)nodoArbol(h,0);
+    function anunciar(el,r){
+      if(REGIONES[r])return REGIONES[r]+', región';
+      if(r==='list'){const k=el.querySelectorAll(':scope > li').length;return 'lista, '+k+' elementos';}
+      if(r==='DescriptionList')return 'lista de descripciones';
+      if(r==='article')return 'artículo';
+      if(r==='figure')return 'figura';
+      return '';
+    }
+    function recorrer(el){
+      let buf='';
+      const vaciar=(ref)=>{const s=buf.replace(/\s+/g,' ').trim();if(s&&s!=='•'&&s!=='.')items.push({k:'texto',say:s.replace(/^•\s*/,''),el:ref});buf='';};
+      for(const n of el.childNodes){
+        if(n.nodeType===3){buf+=n.textContent;continue;}
+        if(n.nodeType!==1)continue;
+        const t=n.tagName.toLowerCase(),r=rol(n);
+        if(r==='link'){vaciar(el);items.push({k:'link',say:'enlace, '+texto(n),el:n});continue;}
+        if(r==='image'){vaciar(el);items.push({k:'image',say:'gráfico, '+(n.getAttribute('alt')||'sin nombre'),el:n});continue;}
+        if(INLINE.has(t)){buf+=n.textContent;continue;}
+        vaciar(el);
+        if(r==='heading'){const lv=t.charAt(1);items.push({k:'heading',lv:+lv,say:'encabezado nivel '+lv+', '+texto(n),el:n});continue;}
+        const a=anunciar(n,r);
+        if(a)items.push({k:REGIONES[r]?'region':r,say:a,el:n});
+        recorrer(n);
+        if(REGIONES[r])items.push({k:'fin',say:'fuera de '+REGIONES[r],el:n});
+      }
+      vaciar(el);
+    }
+    recorrer(caja);
+    return {arbol,items,cuenta};
+  }
+  const DATOS={div:analizar($('#c03a-src-div')),sem:analizar($('#c03a-src-sem'))};
+  let ver='div',pos=-1,voz=[];
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function hablar(s){
+    try{
+      if(!$('#c03a-hablar').checked||!('speechSynthesis' in window))return;
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(s);u.lang='es-ES';u.rate=1.1;speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function decir(s,aviso){
+    voz.push({s,aviso:!!aviso});if(voz.length>8)voz.shift();
+    $('#c03a-voz').innerHTML=voz.map(v=>'<li'+(v.aviso?' class="c03a-aviso"':'')+'>'+(v.aviso?'':'«')+esc(v.s)+(v.aviso?'':'»')+'</li>').join('');
+    $('#c03a-voz').scrollTop=1e6;
+    hablar(s);
+  }
+  function pintarArbol(){
+    const D=DATOS[ver],act=pos>=0?D.items[pos]:null;
+    let marca=-1;
+    if(act){for(let p=act.el;p;p=p.parentElement){if(p.dataset&&p.dataset.c03aArbol!==undefined){marca=+p.dataset.c03aArbol;break;}}}
+    $('#c03a-arbol').innerHTML=D.arbol.map((x,i)=>{
+      const cls=x.r==='generic'?'c03a-gen':(REGIONES[x.r]?'c03a-reg':'c03a-rol');
+      return '<li'+(i===marca?' class="c03a-act"':'')+' style="padding-left:'+(4+x.d*12)+'px"><span class="'+cls+'">'+x.r+'</span>'+(x.n?' "'+esc(x.n.length>34?x.n.slice(0,33)+'…':x.n)+'"':'')+'</li>';
+    }).join('');
+    const li=$('#c03a-arbol li.c03a-act');
+    if(li){const a=$('#c03a-arbol');a.scrollTop=Math.max(0,li.offsetTop-a.offsetTop-120);}
+    $('#c03a-cod').textContent=act?etiqueta(act.el):'(elige «Siguiente» para empezar)';
+    const c=D.cuenta,celda=(v,t)=>'<div'+(v?'':' class="c03a-cero"')+'><b>'+v+'</b><span>'+t+'</span></div>';
+    $('#c03a-cuenta').innerHTML=celda(c.reg,'regiones')+celda(c.enc,'encabezados')+celda(c.lis,'listas');
+  }
+  function ir(i){
+    const D=DATOS[ver];
+    pos=i;decir(D.items[i].say);pintarArbol();explicar();
+  }
+  function buscar(pred,falta){
+    const D=DATOS[ver];
+    for(let i=pos+1;i<D.items.length;i++){if(pred(D.items[i])){ir(i);return;}}
+    const hay=D.items.some(pred);
+    decir(hay?'No hay más '+falta+' después de este punto':'No hay '+falta+' en esta página',true);
+    explicar(hay?'':'falta');
+  }
+  function explicar(falta){
+    const D=DATOS[ver];
+    let m='';
+    if(ver==='div'){
+      m='<b>Versión con div y span.</b> El árbol tiene '+D.arbol.filter(x=>x.r==='generic').length+' nodos <code>generic</code>: el navegador no sabe qué es título, menú ni lista. ';
+      m+=falta==='falta'?'<span class="warn">El lector no puede saltar: la persona tiene que escuchar la página entera, de arriba abajo.</span>':'Con «Siguiente» se oye el texto, pero nada dice que «Experiencia» es un título ni que los tres enlaces son el menú.';
+    }else{
+      m='<b>Versión semántica.</b> '+D.cuenta.reg+' regiones, '+D.cuenta.enc+' encabezados y '+D.cuenta.lis+' listas. Prueba «Siguiente encabezado»: así recorre una página la mayoría de quienes usan un lector de pantalla. ';
+      m+='Las <code>section</code> salen como <code>generic</code> porque todavía no tienen nombre; el capítulo 8 se lo da.';
+    }
+    $('#c03a-out').innerHTML=m;
+  }
+  function cambiar(v){
+    ver=v;pos=-1;voz=[];
+    raiz.querySelectorAll('#c03a-ver button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===ver)));
+    $('#c03a-voz').innerHTML='';
+    pintarArbol();explicar();
+  }
+  $('#c03a-ver').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cambiar(b.dataset.v);});
+  $('#c03a-ini').addEventListener('click',()=>{pos=-1;voz=[];decir('Rocío Andrade, documento',true);pintarArbol();explicar();});
+  $('#c03a-sig').addEventListener('click',()=>{const D=DATOS[ver];if(pos<D.items.length-1)ir(pos+1);else decir('Fin de la página',true);});
+  $('#c03a-ant').addEventListener('click',()=>{if(pos>0)ir(pos-1);else decir('Principio de la página',true);});
+  $('#c03a-enc').addEventListener('click',()=>buscar(x=>x.k==='heading','encabezados'));
+  $('#c03a-regb').addEventListener('click',()=>buscar(x=>x.k==='region','regiones'));
+  $('#c03a-lista').addEventListener('click',()=>{
+    const enc=DATOS[ver].items.filter(x=>x.k==='heading');
+    if(!enc.length){decir('Lista de encabezados: vacía',true);explicar('falta');return;}
+    decir('Lista de encabezados, '+enc.length+' elementos: '+enc.map(x=>'nivel '+x.lv+', '+x.el.textContent.trim()).join('; '));
+  });
+  $('#c03a-hablar').addEventListener('change',()=>{if(!$('#c03a-hablar').checked){try{speechSynthesis.cancel();}catch(e){}}});
+  cambiar('div');
+})();
+</script>
+</body>
+</html>

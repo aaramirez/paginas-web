@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diseño adaptable · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="diseno-adaptable">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 11</span><h1>Diseño adaptable y unidades</h1><p class="lede">Tu página personal ya tiene columnas, una cuadrícula de proyectos y una línea de tiempo. En una pantalla grande se ve bien. En un teléfono, el retrato y el texto se aprietan en dos columnas angostas y el título no cabe. Este capítulo hace que una sola página se vea bien en cualquier ancho: la etiqueta que le dice al teléfono que no finja ser una computadora, las unidades que crecen con la letra del lector, el CSS que empieza por el teléfono y agrega columnas cuando sobra espacio, los títulos que crecen solos con clamp y las tarjetas de proyectos que se acomodan según su propio ancho.</p></header>
+<section><div class="prose"><p>Al terminar el <a href="06-flexbox-y-grid.html">capítulo 6</a>, la página de Rocío Andrade tiene la presentación en dos columnas (el retrato a la izquierda y el texto a la derecha), la experiencia como una línea de tiempo y los proyectos en una cuadrícula. En la pantalla de una computadora se ve ordenada. Ábrela en un teléfono y el problema salta a la vista: las dos columnas siguen ahí, cada una más angosta que un dedo, y el nombre «Rocío Andrade» se sale por el borde.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el agua y los recipientes. El agua no tiene una forma propia: toma la del vaso, la de la jarra o la de la botella donde la sirvas. Una página adaptable se parece al agua. No se diseña una página para el teléfono y otra para la computadora: se escribe una sola, con reglas que le dicen cómo acomodarse al recipiente que le toque.</p></div><div class="prose"><p>Esa idea se llama <b>diseño adaptable</b> (<i>responsive web design</i>, a veces traducido como diseño web responsivo): una sola página, con un solo HTML, que cambia su maquetación según el espacio disponible. El nombre lo puso Ethan Marcotte en un artículo de 2010 en la revista <i>A List Apart</i>. Sus tres ingredientes siguen vigentes: medidas flexibles, imágenes flexibles y consultas de medios. Las imágenes flexibles ya las tienes desde el <a href="05-texto-color-e-imagenes.html">capítulo 5</a> (<code>img { max-width: 100%; }</code> y <code>srcset</code>). Este capítulo agrega lo demás, en la carpeta <code>cap07_diseno_adaptable/</code> del proyecto.</p></div></section>
+<section><h2>La etiqueta <code>viewport</code></h2><div class="prose"><p>Cuando salieron los primeros teléfonos con navegador completo, casi ninguna página estaba hecha para una pantalla de 320 píxeles. Si el teléfono dibujaba esas páginas con su ancho real, todo se rompía. La solución de los fabricantes fue fingir: el navegador del teléfono dibuja la página como si la pantalla midiera unos 980 píxeles de ancho y después la encoge entera para que quepa. Las páginas viejas se veían completas, aunque diminutas, y la persona hacía zoom con los dedos para leer.</p><p>Ese ancho fingido es el <b>viewport de diseño</b> (<i>layout viewport</i>, la ventana sobre la que el navegador maqueta la página). El truco que salvó a las páginas viejas arruina a las nuevas: si el navegador maqueta a 980 píxeles, tu CSS cree que está en una pantalla grande y nunca activa lo que preparaste para el teléfono.</p><p>Para apagar el truco basta una línea en el <code>head</code> de cada página:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>width=device-width</code> le pide al navegador que el viewport mida lo que mide la pantalla, en píxeles de CSS. <code>initial-scale=1</code> dice que la página empiece sin zoom. Es la única etiqueta nueva de este capítulo en el HTML: está en <code>index.html</code>, <code>proyectos.html</code> y <code>contacto.html</code>.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:720px" role="img" aria-label="Sin viewport y con viewport. Dos teléfonos de 390 píxeles de ancho. A la izquierda, sin la etiqueta: el navegador maqueta la página de Rocío a 980 píxeles, el recuadro punteado de ese ancho, y la encoge al 40 por ciento; cabe entera pero la letra de 17 píxeles se ve de unos 7 y hay que hacer zoom. A la derecha, con width igual a device-width: el viewport mide 390 píxeles, la página se maqueta en una columna, la letra se ve de su tamaño y se activa el CSS del teléfono. Abajo, la etiqueta completa.">
+<defs>
+<marker id="f07d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="225" y="26" class="t t-b" text-anchor="middle">Sin la etiqueta viewport</text>
+<text x="675" y="26" class="t t-b" text-anchor="middle">Con width=device-width</text>
+
+<rect x="130" y="42" width="190" height="340" rx="22" class="caja"/>
+<rect x="142" y="66" width="166" height="292" rx="4" class="c-apl" style="opacity:.25"/>
+<rect x="142" y="66" width="166" height="140" class="caja"/>
+
+<circle cx="168" cy="98" r="16" class="c-tra"/>
+<rect x="194" y="86" width="90" height="8" class="c-apl"/>
+<rect x="194" y="100" width="100" height="4" class="c-red"/>
+<rect x="194" y="108" width="96" height="4" class="c-red"/>
+<rect x="194" y="116" width="80" height="4" class="c-red"/>
+<rect x="150" y="132" width="70" height="4" class="c-red"/>
+<rect x="150" y="140" width="66" height="4" class="c-red"/>
+<rect x="230" y="132" width="70" height="4" class="c-red"/>
+<rect x="230" y="140" width="62" height="4" class="c-red"/>
+<rect x="150" y="156" width="150" height="40" class="c-enl"/>
+<rect x="60" y="66" width="330" height="140" class="ln ln-d" fill="none"/>
+<text x="225" y="226" class="t t-s k-warm" text-anchor="middle">maqueta a 980 px y encoge al 40 %</text>
+<text x="225" y="246" class="t t-s" text-anchor="middle">el texto de 17 px se ve de ~7 px</text>
+<text x="225" y="266" class="t t-s" text-anchor="middle">la consulta de 48rem se activa</text>
+<text x="225" y="286" class="t t-s" text-anchor="middle">(cree que es una pantalla grande)</text>
+<text x="225" y="318" class="t t-s t-m" text-anchor="middle">hay que hacer zoom</text>
+<text x="225" y="336" class="t t-s t-m" text-anchor="middle">con los dedos para leer</text>
+<text x="70" y="60" class="t t-xs t-m">980 PX</text>
+
+<rect x="580" y="42" width="190" height="340" rx="22" class="caja"/>
+<rect x="592" y="66" width="166" height="292" rx="4" class="caja"/>
+<circle cx="675" cy="104" r="28" class="c-tra"/>
+<text x="675" y="152" class="t t-b" text-anchor="middle">Rocío Andrade</text>
+<text x="675" y="170" class="t t-s t-m" text-anchor="middle">Ilustradora y diseñadora</text>
+<text x="604" y="194" class="t t-s">Dibujo para que una idea</text>
+<text x="604" y="210" class="t t-s">se entienda de un vistazo:</text>
+<text x="604" y="226" class="t t-s">libros infantiles, carteles</text>
+<rect x="604" y="240" width="120" height="26" rx="6" class="c-apl"/>
+<text x="664" y="257" class="t t-s k-apl" text-anchor="middle">Escríbeme</text>
+<text x="604" y="292" class="t t-s t-b">Experiencia</text>
+<text x="604" y="310" class="t t-s">Ilustradora independiente</text>
+<text x="604" y="328" class="t t-s t-m">marzo de 2022 a hoy</text>
+<path d="M592 372H758" class="ln" marker-start="url(#f07d1-a)" marker-end="url(#f07d1-a)"/>
+<text x="675" y="400" class="t t-s" text-anchor="middle">viewport de 390 px: una columna</text>
+<text x="225" y="400" class="t t-s" text-anchor="middle">pantalla de 390 px</text>
+
+<rect x="140" y="420" width="620" height="38" rx="8" class="c-tra"/>
+<text x="450" y="444" class="t t-mono k-tra" text-anchor="middle">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</text>
+</svg></div><figcaption><b>Sin <code>viewport</code> y con <code>viewport</code>.</b> Dos teléfonos de 390 px de ancho, lado a lado. En el de la izquierda, sin la etiqueta, el navegador maqueta la página de Rocío a 980 px (se ve el recuadro punteado de ese ancho) y la encoge al 40 %: la página entera cabe, pero la letra de 17 px se ve de unos 7 px y hay que hacer zoom para leer. En el de la derecha, con <code>width=device-width</code>, el viewport mide 390 px: la página se maqueta en una columna, la letra se ve de su tamaño y el CSS del teléfono se activa. Abajo, la etiqueta completa.</figcaption></figure><div class="prose"><p>Un <b>píxel de CSS</b> (<i>CSS pixel</i>) no es un punto de la pantalla. Un teléfono de 390 píxeles de CSS tiene en realidad más de 1.000 puntos físicos de ancho: cada píxel de CSS se dibuja con varios. Por eso el texto se ve nítido. Para escribir CSS, solo importan los píxeles de CSS.</p><p>Hay una trampa que conviene conocer porque aparece en muchas páginas copiadas: agregar <code>maximum-scale=1</code> o <code>user-scalable=no</code> a esa etiqueta. Las dos impiden que la persona agrande la página con los dedos. Quien ve poco depende de ese zoom, y las pautas de accesibilidad piden que el texto se pueda agrandar al doble sin perder contenido (lo verás en el <a href="08-accesibilidad-del-marcado.html">capítulo 8</a>). Por eso la etiqueta de Rocío no las lleva.</p></div></section>
+<section><h2>Unidades: <code>px</code>, <code>%</code>, <code>em</code>, <code>rem</code>, <code>vw</code>, <code>vh</code> y <code>ch</code></h2><div class="prose"><p>Una medida en CSS es un número con su <b>unidad</b> (<i>unit</i>). Hasta ahora usaste sobre todo <code>px</code> y <code>rem</code>. Hay más, y elegir bien la unidad es la mitad del diseño adaptable, porque cada una se mide contra algo distinto.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como dar una distancia. «Doscientos metros» es fijo. «Dos cuadras» depende de cómo sean las cuadras del barrio. «La mitad del camino» depende de adónde vas. Ninguna es mejor: sirven para cosas distintas. Las unidades de CSS son lo mismo, cada una con su punto de referencia.</p></div><div class="prose"><p>Las unidades se dividen en dos familias. Las <b>absolutas</b> valen siempre lo mismo; en pantalla, la única que se usa es <code>px</code>. Las <b>relativas</b> se calculan a partir de otra cosa:</p><ul><li><b><code>px</code></b>: un píxel de CSS. Fijo. Sirve para bordes y detalles finos: <code>border: 1px solid</code>.</li><li><b><code>%</code></b>: un porcentaje de algo del elemento que lo contiene, casi siempre su ancho. <code>width: 50%</code> es la mitad del ancho del contenedor.</li><li><b><code>em</code></b>: el tamaño de letra del propio elemento. Si el elemento tiene letra de 20 px, <code>1em</code> son 20 px. Usado en <code>font-size</code>, se mide contra la letra del padre, y por eso se acumula: un <code>1.5em</code> dentro de otro <code>1.5em</code> da 2,25 veces la letra original.</li><li><b><code>rem</code></b> (<i>root em</i>, em de la raíz): el tamaño de letra del elemento <code>html</code>, la raíz de la página. No se acumula. Si nadie lo cambia, es el tamaño que eligió la persona en su navegador: 16 px de fábrica.</li><li><b><code>vw</code></b> y <b><code>vh</code></b> (<i>viewport width</i> y <i>viewport height</i>): un 1 % del ancho y del alto del viewport. <code>50vw</code> es media pantalla de ancho.</li><li><b><code>ch</code></b>: el ancho del carácter «0» en la letra del elemento. Sirve para medir líneas de texto en caracteres.</li></ul></div><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 450" style="min-width:740px" role="img" aria-label="Cada unidad y contra qué se mide. En el centro, una caja de texto de la página de Rocío. Alrededor, flechas hacia su punto de referencia: rem hacia el elemento html, la letra que eligió la persona, 16 píxeles de fábrica; em hacia la letra del propio elemento o de su padre; porcentaje hacia el ancho del contenedor; vw y vh hacia la ventana del navegador; ch hacia el ancho del cero en la letra del texto; px, fijo, sin flecha. Debajo, tres ejemplos del CSS de Rocío: p con max-width 65ch, la variable espacio de 1rem y el retrato con width min de 16rem y 60vw.">
+<defs>
+<marker id="f07d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+
+<rect x="340" y="140" width="220" height="110" rx="10" class="c-apl"/>
+<text x="450" y="166" class="t t-b k-apl" text-anchor="middle">un párrafo de Rocío</text>
+<text x="450" y="190" class="t t-s t-mono" text-anchor="middle">font-size: 1.0625rem</text>
+<text x="450" y="210" class="t t-s t-mono" text-anchor="middle">max-width: 65ch</text>
+<text x="450" y="232" class="t t-s t-m" text-anchor="middle">«Dibujo para que una idea…»</text>
+
+<rect x="30" y="30" width="230" height="74" rx="8" class="c-tra"/>
+<text x="46" y="54" class="t t-b t-mono k-tra">rem</text>
+<text x="46" y="74" class="t t-s">la letra de &lt;html&gt;: la que eligió</text>
+<text x="46" y="91" class="t t-s">la persona (16 px de fábrica)</text>
+<path d="M260 90L340 150" class="ln" marker-end="url(#f07d2-a)"/>
+
+<rect x="30" y="160" width="230" height="74" rx="8" class="c-tra"/>
+<text x="46" y="184" class="t t-b t-mono k-tra">em</text>
+<text x="46" y="204" class="t t-s">la letra del propio elemento</text>
+<text x="46" y="221" class="t t-s">(en font-size, la del padre)</text>
+<path d="M260 196H338" class="ln" marker-end="url(#f07d2-a)"/>
+
+<rect x="30" y="290" width="230" height="74" rx="8" class="c-red"/>
+<text x="46" y="314" class="t t-b t-mono k-red">%</text>
+<text x="46" y="334" class="t t-s">casi siempre, el ancho</text>
+<text x="46" y="351" class="t t-s">del elemento que lo contiene</text>
+<path d="M260 300L340 240" class="ln" marker-end="url(#f07d2-a)"/>
+
+<rect x="640" y="30" width="230" height="74" rx="8" class="c-enl"/>
+<text x="656" y="54" class="t t-b t-mono k-enl">vw · vh</text>
+<text x="656" y="74" class="t t-s">1 % del ancho o del alto</text>
+<text x="656" y="91" class="t t-s">de la ventana (el viewport)</text>
+<path d="M640 90L560 150" class="ln" marker-end="url(#f07d2-a)"/>
+
+<rect x="640" y="160" width="230" height="74" rx="8" class="c-enl"/>
+<text x="656" y="184" class="t t-b t-mono k-enl">ch</text>
+<text x="656" y="204" class="t t-s">el ancho del «0» en la</text>
+<text x="656" y="221" class="t t-s">letra del propio texto</text>
+<path d="M640 196H562" class="ln" marker-end="url(#f07d2-a)"/>
+
+<rect x="640" y="290" width="230" height="74" rx="8" class="caja"/>
+<text x="656" y="314" class="t t-b t-mono">px</text>
+<text x="656" y="334" class="t t-s">fijo: no depende de nada</text>
+<text x="656" y="351" class="t t-s t-m">(sirve para bordes finos)</text>
+
+<text x="450" y="300" class="t t-xs t-m" text-anchor="middle">EN EL CSS DE ROCÍO</text>
+<text x="450" y="322" class="t t-s t-mono" text-anchor="middle">p { max-width: 65ch; }</text>
+<text x="450" y="342" class="t t-s t-mono" text-anchor="middle">--espacio: 1rem;</text>
+<text x="450" y="362" class="t t-s t-mono" text-anchor="middle">width: min(16rem, 60vw);</text>
+<rect x="30" y="392" width="840" height="44" rx="8" class="caja"/>
+<text x="450" y="419" class="t t-s" text-anchor="middle">Letras y espacios en rem · bordes en px · líneas de texto en ch · lo que sigue al espacio disponible, en % o vw</text>
+</svg></div><figcaption><b>Cada unidad y contra qué se mide.</b> En el centro, una caja de texto de la página de Rocío. Alrededor, seis flechas hacia su punto de referencia: <code>rem</code> hacia el elemento <code>html</code> (la letra que eligió la persona, 16 px de fábrica); <code>em</code> hacia la letra del propio elemento o de su padre; <code>%</code> hacia el ancho del contenedor; <code>vw</code> y <code>vh</code> hacia la ventana del navegador; <code>ch</code> hacia el ancho del «0» en la letra del texto; <code>px</code> sin flecha, en una esquina: «fijo». Debajo, tres ejemplos del CSS de Rocío: <code>p { max-width: 65ch; }</code>, <code>--espacio: 1rem</code> y <code>width: min(16rem, 60vw)</code>.</figcaption></figure><div class="prose"><p>¿Cuál usar? La regla que sigue la página de Rocío es simple. Los <b>tamaños de letra y los espacios van en <code>rem</code></b>, para que crezcan si la persona agranda la letra de su navegador. Los <b>bordes van en <code>px</code></b>. El <b>ancho de los párrafos va en <code>ch</code></b>: <code>p { max-width: 65ch; }</code> deja líneas de unos 65 caracteres, cómodas de leer. Los <b>porcentajes y <code>vw</code></b> quedan para lo que debe seguir al espacio disponible.</p><p>¿Por qué no todo en <code>px</code>? Porque una persona que ve poco puede subir la letra del navegador de 16 a 24 px en la configuración. Un texto en <code>rem</code> crece con esa elección. Un texto en <code>px</code> la ignora: se queda en 17 px, decida lo que decida la persona.</p><p>El alto de la pantalla tiene un detalle propio. En los teléfonos, la barra de direcciones aparece y desaparece al desplazarse, y <code>100vh</code> puede quedar más alto que lo visible. Para eso existen <code>svh</code>, <code>lvh</code> y <code>dvh</code> (el alto más chico, el más grande y el que cambia en cada momento). La página de Rocío no usa altos de pantalla, pero los verás en muchas portadas.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calculadora de unidades</h3></div><p class="hint">Mueve el tamaño de letra del navegador, la letra de una tarjeta y el ancho y el alto de la ventana. La tabla calcula cuántos píxeles vale cada medida y la dibuja como una barra. Prueba subir la letra del navegador a 24 px y mira qué medidas crecen, cuáles se quedan quietas y dónde cae el punto de quiebre de <code>48rem</code>.</p><style>
+[id="07-lab-2"] .c72-ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 16px;align-items:end}
+[id="07-lab-2"] .c72-tbl{overflow-x:auto;margin-top:12px}
+[id="07-lab-2"] .c72-tbl table{border-collapse:collapse;width:100%;font:500 .82rem var(--f-body)}
+[id="07-lab-2"] .c72-tbl th,[id="07-lab-2"] .c72-tbl td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:middle}
+[id="07-lab-2"] .c72-tbl thead th{font:700 .68rem var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+[id="07-lab-2"] .c72-tbl code{font:500 .78rem var(--f-mono);white-space:nowrap}
+[id="07-lab-2"] .c72-px{font:600 .82rem var(--f-mono);text-align:right!important;white-space:nowrap}
+[id="07-lab-2"] .c72-ref{color:var(--muted);font-size:.76rem}
+[id="07-lab-2"] .c72-barra{height:10px;border-radius:4px;background:var(--accent);min-width:2px;transition:width .2s}
+[id="07-lab-2"] tr.c72-fijo .c72-barra{background:var(--muted)}
+[id="07-lab-2"] tr.c72-cambio .c72-barra{background:var(--warm)}
+[id="07-lab-2"] .c72-celda{width:38%;min-width:90px}
+[id="07-lab-2"] .c72-medida{position:absolute;visibility:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap}
+[id="07-lab-2"] .readout.texto{display:block;line-height:1.55}
+@media (prefers-reduced-motion:reduce){[id="07-lab-2"] .c72-barra{transition:none}}
+</style>
+<p class="hint">Cuentas con las reglas de CSS; el ancho de <code>ch</code> lo mide tu navegador con la letra de la página de Rocío (<code>system-ui</code>). Las barras naranjas son las que cambiaron con tu último movimiento.</p>
+<div class="c72-ctls">
+  <label class="ctl">Letra del navegador <output id="c72-bo">16 px</output><input type="range" id="c72-b" min="12" max="32" step="1" value="16"></label>
+  <label class="ctl">Letra de la tarjeta <output id="c72-eo">1em</output><input type="range" id="c72-e" min="0.75" max="2" step="0.05" value="1"></label>
+  <label class="ctl">Ancho de la ventana <output id="c72-wo">390 px</output><input type="range" id="c72-w" min="320" max="1600" step="10" value="390"></label>
+  <label class="ctl">Alto de la ventana <output id="c72-ho">844 px</output><input type="range" id="c72-h" min="480" max="1100" step="4" value="844"></label>
+</div>
+<div class="c72-tbl"><table>
+  <thead><tr><th scope="col">Medida</th><th scope="col">Se mide contra</th><th scope="col" class="c72-px">Vale</th><th scope="col" class="c72-celda">Tamaño</th></tr></thead>
+  <tbody id="c72-filas"></tbody>
+</table></div>
+<span class="c72-medida" id="c72-cero" aria-hidden="true">0000000000</span>
+<div class="readout texto" id="c72-out" aria-live="polite" style="margin-top:10px"></div></div></section>
+<section><h2>Primero el móvil (<i>mobile first</i>)</h2><div class="prose"><p>Ya tienes la etiqueta y las unidades. Falta decidir <b>en qué orden</b> se escribe el CSS. Hay dos caminos. El primero es diseñar para la pantalla grande y después quitar y apretar para el teléfono. El segundo es al revés: empezar por el teléfono y agregar cuando sobra espacio. El segundo se llama <b>primero el móvil</b> (<i>mobile first</i>), y es el que sigue la página de Rocío.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como armar una maleta de mano antes que una maleta grande. Si empiezas por la de mano, eliges lo esencial: lo que no cabe, no hacía falta. Pasar después a la maleta grande es fácil: agregas. Al revés, empezar por la grande y después intentar meter todo en la de mano es una pelea con cada prenda.</p></div><div class="prose"><p>En CSS, primero el móvil quiere decir esto: <b>el CSS sin condiciones es el del teléfono</b>. Una columna, todo apilado, de arriba abajo. Esa es la base que reciben todos. Después, para las pantallas anchas, se <b>agregan</b> columnas con una condición. Mira la presentación de Rocío:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">/* Base: para todos. En el teléfono, el retrato arriba y el texto abajo. */</span>
+<span class="ln">.presentacion {</span>
+<span class="ln">  display: grid;</span>
+<span class="ln">  gap: calc(var(--espacio) * 2);</span>
+<span class="ln">  align-items: center;</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">/* Desde 48rem de ancho, se agrega una columna. */</span>
+<span class="ln">@media (min-width: 48rem) {</span>
+<span class="ln">  .presentacion { grid-template-columns: auto 1fr; }</span>
+<span class="ln">  .dos-columnas { grid-template-columns: 1fr 1fr; }</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Fíjate en lo que no hay. No hay una regla que diga «en el teléfono, una columna»: una cuadrícula sin <code>grid-template-columns</code> ya tiene una sola columna. El teléfono recibe el CSS más corto y más simple. La complejidad aparece solo donde hay espacio para ella.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:740px" role="img" aria-label="Primero el móvil: la base y lo que se agrega. A la izquierda, el CSS en dos capas. Abajo, la base para todos: la presentación sin columnas, las etiquetas con flex-wrap y la cuadrícula de proyectos. Arriba, la capa desde 48rem: grid-template-columns auto 1fr para la presentación y 1fr 1fr para Habilidades y Formación. A la derecha, el resultado: un teléfono de 390 píxeles recibe solo la base y muestra una columna con retrato, texto, experiencia, habilidades y formación; una pantalla de 1.280 píxeles recibe la base más la capa de arriba y muestra retrato y texto lado a lado y Habilidades y Formación lado a lado. Se agrega, no se quita.">
+<defs>
+<marker id="f07d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="30" y="26" class="t t-xs t-m">EL CSS, EN DOS CAPAS</text>
+<rect x="20" y="40" width="375" height="120" rx="8" class="c-tra"/>
+<text x="32" y="64" class="t t-b k-tra">② Desde 48rem (768 px): se agrega</text>
+<text x="32" y="90" class="t t-s t-mono">@media (min-width: 48rem) {</text>
+<text x="32" y="108" class="t t-s t-mono">  .presentacion { grid-template-columns: auto 1fr; }</text>
+<text x="32" y="126" class="t t-s t-mono">  .dos-columnas { grid-template-columns: 1fr 1fr; }</text>
+<text x="32" y="144" class="t t-s t-mono">}</text>
+<rect x="20" y="176" width="375" height="140" rx="8" class="c-apl"/>
+<text x="32" y="200" class="t t-b k-apl">① Base, para todos (sin condiciones)</text>
+<text x="32" y="226" class="t t-s t-mono">.presentacion { display: grid; gap: 2rem; }</text>
+<text x="32" y="244" class="t t-s t-mono">.dos-columnas { display: grid; }</text>
+<text x="32" y="262" class="t t-s t-mono">.etiquetas { display: flex; flex-wrap: wrap; }</text>
+<text x="32" y="280" class="t t-s t-mono">.proyectos { grid-template-columns:</text>
+<text x="32" y="298" class="t t-s t-mono">  repeat(auto-fit, minmax(…)); }</text>
+
+<text x="470" y="26" class="t t-xs t-m" text-anchor="middle">TELÉFONO, 390 PX</text>
+<rect x="410" y="40" width="120" height="290" rx="14" class="caja"/>
+<circle cx="470" cy="76" r="20" class="c-tra"/>
+<rect x="424" y="106" width="92" height="10" class="c-apl"/>
+<rect x="424" y="122" width="92" height="22" class="c-red"/>
+<rect x="424" y="152" width="92" height="44" class="c-enl"/>
+<text x="470" y="178" class="t t-s" text-anchor="middle">Experiencia</text>
+<rect x="424" y="204" width="92" height="44" class="c-red"/>
+<text x="470" y="230" class="t t-s" text-anchor="middle">Habilidades</text>
+<rect x="424" y="256" width="92" height="44" class="c-red"/>
+<text x="470" y="282" class="t t-s" text-anchor="middle">Formación</text>
+<text x="470" y="352" class="t t-s" text-anchor="middle">recibe ①</text>
+<text x="470" y="370" class="t t-s t-m" text-anchor="middle">una columna</text>
+
+<text x="730" y="26" class="t t-xs t-m" text-anchor="middle">PANTALLA, 1.280 PX</text>
+<rect x="590" y="40" width="280" height="230" rx="8" class="caja"/>
+<circle cx="636" cy="96" r="26" class="c-tra"/>
+<rect x="680" y="76" width="170" height="12" class="c-apl"/>
+<rect x="680" y="96" width="170" height="26" class="c-red"/>
+<rect x="606" y="138" width="248" height="46" class="c-enl"/>
+<text x="730" y="166" class="t t-s" text-anchor="middle">Experiencia</text>
+<rect x="606" y="194" width="118" height="56" class="c-red"/>
+<text x="665" y="226" class="t t-s" text-anchor="middle">Habilidades</text>
+<rect x="736" y="194" width="118" height="56" class="c-red"/>
+<text x="795" y="226" class="t t-s" text-anchor="middle">Formación</text>
+<text x="730" y="292" class="t t-s" text-anchor="middle">recibe ① + ②</text>
+<text x="730" y="310" class="t t-s t-m" text-anchor="middle">retrato y texto lado a lado;</text>
+<text x="730" y="326" class="t t-s t-m" text-anchor="middle">Habilidades y Formación lado a lado</text>
+<path d="M540 180H580" class="ln" marker-end="url(#f07d3-a)"/>
+<rect x="30" y="384" width="840" height="34" rx="8" class="caja"/>
+<text x="450" y="406" class="t t-s" text-anchor="middle">Se agrega, no se quita: el teléfono recibe el CSS más corto, y la complejidad aparece solo donde hay espacio para ella.</text>
+</svg></div><figcaption><b>Primero el móvil: la base y lo que se agrega.</b> A la izquierda, el CSS en dos capas. Abajo, la capa «base, para todos»: la presentación sin columnas, las etiquetas con <code>flex-wrap</code>, la cuadrícula de proyectos. Arriba, la capa «desde 48rem»: <code>grid-template-columns: auto 1fr</code> para la presentación y <code>1fr 1fr</code> para Habilidades y Formación. A la derecha, el resultado: un teléfono de 390 px que recibe solo la base (una columna: retrato, texto, experiencia, habilidades, formación) y una pantalla de 1.280 px que recibe la base más la capa de arriba (retrato y texto lado a lado, Habilidades y Formación lado a lado). Una flecha entre las dos dice «se agrega, no se quita».</figcaption></figure><div class="prose"><p>Hay una segunda ventaja, menos visible. Los teléfonos suelen tener procesadores más lentos y conexiones peores. Si el teléfono recibe la versión más simple y la pantalla grande la más elaborada, cada uno hace el trabajo que puede.</p></div></section>
+<section><h2>Consultas de medios (<code>@media</code>) y puntos de quiebre</h2><div class="prose"><p>Una <b>consulta de medios</b> (<i>media query</i>) es una regla de CSS con una condición: «aplica esto solo si…». Se escribe con <code>@media</code>, la condición entre paréntesis y las reglas entre llaves:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">@media (min-width: 48rem) {</span>
+<span class="ln">  /* estas reglas valen solo si el viewport mide 48rem o más */</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>min-width: 48rem</code> se lee «ancho mínimo de 48rem»: la condición se cumple de ese ancho para arriba. Su par es <code>max-width</code>, que se cumple de ese ancho para abajo. Con primero el móvil casi siempre se usa <code>min-width</code>, porque se agrega hacia arriba. Desde 2023, los navegadores principales también entienden la forma con signos, <code>@media (width &gt;= 48rem)</code>, que dice lo mismo.</p><p>El ancho donde cambia la maquetación se llama <b>punto de quiebre</b> (<i>breakpoint</i>). La página de Rocío tiene uno: 48rem. Con la letra de fábrica del navegador son 768 px. Un detalle: dentro de una consulta de medios, <code>rem</code> vale la letra que eligió la persona en el navegador, no la que pongas en <code>html</code>. Si la persona sube la letra a 24 px, el punto de quiebre se corre a 1.152 px. Es justo lo que conviene: con letra grande, dos columnas dejarían muy pocas palabras por línea, y la página se queda en una columna más tiempo.</p><p>¿Cómo se eligen los puntos de quiebre? La tentación es usar los anchos de los teléfonos de moda. Es una mala idea: hay cientos de tamaños y cambian cada año. Lo que funciona es mirar el <b>contenido</b>. Se abre la página, se ensancha la ventana poco a poco y se agrega un punto de quiebre donde el diseño empieza a verse mal: líneas demasiado largas, columnas vacías, cajas que se estiran sin sentido. En la página de Rocío, por debajo de unos 768 px el retrato y el texto lado a lado dejan muy pocas palabras por renglón. Por eso el quiebre está ahí.</p></div><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Los puntos de quiebre de la página de Rocío. Una regla horizontal de 320 a 1.280 píxeles. Sobre la regla, miniaturas de la página en cuatro anchos: 390 píxeles, una columna; 540 píxeles, una columna y en Proyectos la tarjeta con la imagen al lado del texto; 768 píxeles, retrato y texto lado a lado; 1.280 píxeles, el contenido detenido en 960 píxeles y centrado. Debajo, marcas donde algo cambia: 320, el título llega a su mínimo de 32 píxeles; 427, el retrato llega a 16rem; 568, los proyectos pasan a dos columnas; 768, 48rem, la única consulta de medios; 848, tres columnas de proyectos; 987, el título llega a su máximo; 992, el contenido deja de crecer. Una sola consulta de medios; lo demás cambia solo, con clamp, min y auto-fit.">
+
+
+<g transform="translate(13,0)">
+<rect x="68" y="30" width="44" height="120" rx="6" class="caja"/>
+<circle cx="90" cy="50" r="9" class="c-tra"/>
+<rect x="74" y="64" width="32" height="6" class="c-apl"/>
+<rect x="74" y="76" width="32" height="14" class="c-red"/>
+<rect x="74" y="96" width="32" height="20" class="c-enl"/>
+<rect x="74" y="122" width="32" height="20" class="c-red"/>
+<text x="90" y="166" class="t t-s" text-anchor="middle">390 px</text>
+</g>
+<g transform="translate(47,0)">
+<rect x="160" y="30" width="62" height="120" rx="6" class="caja"/>
+<rect x="166" y="40" width="50" height="34" class="c-enl"/>
+<rect x="168" y="44" width="22" height="26" class="c-tra"/>
+<rect x="193" y="48" width="20" height="5" class="c-red"/>
+<rect x="193" y="58" width="20" height="5" class="c-red"/>
+<rect x="166" y="80" width="50" height="34" class="c-enl"/>
+<rect x="166" y="120" width="50" height="22" class="c-enl"/>
+<text x="191" y="166" class="t t-s" text-anchor="middle">540 px</text>
+<text x="191" y="182" class="t t-s t-m" text-anchor="middle">Proyectos</text>
+</g>
+<g transform="translate(43,0)">
+<rect x="352" y="30" width="96" height="120" rx="6" class="caja"/>
+<circle cx="372" cy="54" r="12" class="c-tra"/>
+<rect x="390" y="46" width="50" height="6" class="c-apl"/>
+<rect x="390" y="58" width="50" height="10" class="c-red"/>
+<rect x="358" y="78" width="84" height="26" class="c-enl"/>
+<rect x="358" y="110" width="40" height="32" class="c-red"/>
+<rect x="402" y="110" width="40" height="32" class="c-red"/>
+<text x="400" y="166" class="t t-s" text-anchor="middle">768 px</text>
+</g>
+<g>
+<rect x="720" y="30" width="190" height="120" rx="6" class="caja"/>
+<rect x="745" y="36" width="140" height="108" class="apagado c-apl"/>
+<circle cx="768" cy="58" r="14" class="c-tra"/>
+<rect x="790" y="50" width="88" height="7" class="c-apl"/>
+<rect x="790" y="62" width="88" height="10" class="c-red"/>
+<rect x="752" y="82" width="126" height="24" class="c-enl"/>
+<rect x="752" y="112" width="60" height="28" class="c-red"/>
+<rect x="818" y="112" width="60" height="28" class="c-red"/>
+<text x="815" y="166" class="t t-s" text-anchor="middle">1.280 px (contenido de 960)</text>
+</g>
+
+<path d="M40 220H904" class="ln" style="stroke-width:2"/>
+<text x="40" y="208" class="t t-xs t-m">320</text>
+<text x="904" y="208" class="t t-xs t-m" text-anchor="end">1.280 PX</text>
+
+<g class="t t-s">
+<path d="M40 214V232" class="ln"/>
+<text x="40" y="250">320</text><text x="40" y="266" class="t t-s t-m">h1 en su mínimo</text><text x="40" y="282" class="t t-s t-m">(32 px)</text>
+<path d="M136 214V300" class="ln"/>
+<text x="136" y="316">427</text><text x="136" y="332" class="t t-s t-m">retrato</text><text x="136" y="348" class="t t-s t-m">llega a 16rem</text>
+<path d="M263 214V232" class="ln"/>
+<text x="263" y="250">568</text><text x="263" y="266" class="t t-s t-m">proyectos en</text><text x="263" y="282" class="t t-s t-m">2 columnas</text>
+<path d="M443 210V300" class="s-tra" style="stroke-width:3"/>
+<text x="443" y="316" class="t t-b k-tra">768 · 48rem</text><text x="443" y="332" class="t t-s k-tra">la única</text><text x="443" y="348" class="t t-s k-tra">consulta de medios</text>
+<path d="M515 214V232" class="ln"/>
+<text x="515" y="250">848</text><text x="515" y="266" class="t t-s t-m">proyectos en</text><text x="515" y="282" class="t t-s t-m">3 columnas</text>
+<path d="M640 214V300" class="ln"/>
+<text x="640" y="316">987</text><text x="640" y="332" class="t t-s t-m">h1 en su</text><text x="640" y="348" class="t t-s t-m">máximo (52 px)</text>
+<path d="M645 214V232" class="ln"/>
+<text x="650" y="250">992</text><text x="650" y="266" class="t t-s t-m">el contenido deja</text><text x="650" y="282" class="t t-s t-m">de crecer (960 px)</text>
+</g>
+<rect x="40" y="378" width="864" height="36" rx="8" class="caja"/>
+<text x="472" y="401" class="t t-s" text-anchor="middle">Una sola consulta de medios. Lo demás cambia solo, con clamp, min y auto-fit (anchos sin barra de desplazamiento).</text>
+</svg></div><figcaption><b>Los puntos de quiebre de la página de Rocío.</b> Una regla horizontal de 320 a 1.280 px. Sobre la regla, miniaturas de la página en cuatro anchos: 390 px (una columna), 540 px (una columna, y en Proyectos la tarjeta con la imagen al lado del texto), 768 px (retrato y texto lado a lado) y 1.280 px (el contenido detenido en 960 px, centrado). Debajo, marcas en cada ancho donde algo cambia: 320 px, el título llega a su mínimo de 32 px; 427 px, el retrato llega a 16rem; 568 px, los proyectos pasan a dos columnas; 768 px (48rem), la única consulta de medios; 848 px, tres columnas de proyectos; 987 px, el título llega a su máximo; 992 px, el contenido deja de crecer. Al pie: «una sola consulta de medios; lo demás cambia solo, con <code>clamp</code>, <code>min</code> y <code>auto-fit</code>».</figcaption></figure><div class="prose"><p>Las consultas de medios preguntan por más cosas que el ancho. Algunas que ya conoces o que vas a usar:</p><ul><li><code>(prefers-color-scheme: dark)</code>: la persona eligió el tema oscuro en su sistema. Rocío lo usa desde el capítulo 5.</li><li><code>(prefers-reduced-motion: reduce)</code>: la persona pidió menos movimiento, porque las animaciones la marean o la distraen. La página de Rocío apaga transiciones y animaciones.</li><li><code>print</code>: la página se está imprimiendo. Rocío esconde el menú y el botón, y pone el texto negro sobre blanco.</li></ul><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">@media (prefers-reduced-motion: reduce) {</span>
+<span class="ln">  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">@media print {</span>
+<span class="ln">  .cabecera nav, .boton { display: none; }</span>
+<span class="ln">  body { background: #fff; color: #000; }</span>
+<span class="ln">  a { color: #000; }</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La página a distintos anchos</h3></div><p class="hint">La página de Rocío dentro de un marco cuyo ancho controlas, con su HTML y su CSS reales (las fotos van como recuadros de color). Arrastra el ancho de 320 a 1.280 px y lee lo que mide el navegador: qué consulta de medios está activa, cuántas columnas tiene la presentación, cuánto mide el título y si aparece desborde horizontal. Cambia a «Columnas fijas» para ver la versión sin <code>@media</code> romperse, y quita la etiqueta <code>viewport</code> para ver cómo la dibujaría un teléfono.</p><style>
+[id="07-lab-1"] .c71-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 16px;align-items:end}
+[id="07-lab-1"] .c71-rot{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+[id="07-lab-1"] .c71-chk{display:flex;gap:8px;align-items:center;font:500 .86rem var(--f-display)}
+[id="07-lab-1"] .c71-escenario{position:relative;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+[id="07-lab-1"] .c71-marco{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+[id="07-lab-1"] .c71-borde{position:absolute;top:0;bottom:0;border-right:3px solid var(--accent);pointer-events:none}
+[id="07-lab-1"] .c71-borde span{position:absolute;right:4px;top:4px;font:600 .72rem var(--f-mono);color:var(--accent);background:var(--card);padding:1px 5px;border-radius:4px;white-space:nowrap}
+[id="07-lab-1"] .c71-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:8px}
+[id="07-lab-1"] .c71-datos div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);min-width:0}
+[id="07-lab-1"] .c71-datos b{display:block;font:700 1.05rem var(--f-display)}
+[id="07-lab-1"] .c71-datos span{font:500 .74rem var(--f-body);color:var(--muted)}
+[id="07-lab-1"] .c71-datos div.c71-mal b{color:var(--warm)}
+[id="07-lab-1"] .c71-datos div.c71-bien b{color:var(--good)}
+[id="07-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">El HTML y el CSS son los de <code>cap07_diseno_adaptable/</code>; las fotos se reemplazan por recuadros de color. Las cifras de abajo las mide tu navegador dentro del marco.</p>
+<div class="c71-fila">
+  <label class="ctl">Ancho de la ventana <output id="c71-wo">390 px</output><input type="range" id="c71-w" min="320" max="1280" step="10" value="390"></label>
+  <div><span class="c71-rot">Página</span><div class="btns" id="c71-pag" role="group" aria-label="Página"><button type="button" data-v="inicio" aria-pressed="true">Inicio</button><button type="button" data-v="proyectos" aria-pressed="false">Proyectos</button></div></div>
+  <div><span class="c71-rot">CSS</span><div class="btns" id="c71-css" role="group" aria-label="Versión del CSS"><button type="button" data-v="css7" aria-pressed="true">Adaptable (cap. 7)</button><button type="button" data-v="fijo" aria-pressed="false">Columnas fijas</button></div></div>
+  <label class="c71-chk"><input type="checkbox" id="c71-sinvp"> Quitar la etiqueta viewport</label>
+</div>
+<div class="c71-escenario" id="c71-esc"><iframe class="c71-marco" id="c71-f" title="Página de Rocío en el ancho elegido" tabindex="-1"></iframe><div class="c71-borde" id="c71-borde"><span id="c71-bt">390 px</span></div></div>
+<div class="c71-datos" id="c71-datos" aria-hidden="true"></div>
+<div class="readout texto" id="c71-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>La página personal en el modo de dispositivo</h3></div><p>Vas a mirar la página en varios tamaños de teléfono sin tener los teléfonos. Necesitas Chrome o Edge y las carpetas <code>cap06_flexbox_y_grid/</code> y <code>cap07_diseno_adaptable/</code> del proyecto (<a href="https://aaramirez.github.io/paginas-web/pagina-personal.zip" target="_blank" rel="noopener">descárgalo aquí</a> si todavía no lo tienes).</p><ol class="steps"><li><span>Abre <code>cap06_flexbox_y_grid/index.html</code> con doble clic. Abre las herramientas del desarrollador con F12 (en macOS, Cmd+Opción+I) y activa el <b>modo de dispositivo</b> (<i>Device toolbar</i>) con el botón del teléfono y la tableta, arriba a la izquierda, o con Ctrl+Mayús+M (en macOS, Cmd+Mayús+M).</span></li><li><span>En la lista de dispositivos, arriba, elige un teléfono (por ejemplo, un iPhone). Mira el tamaño de la letra y del retrato. Después elige «Dimensions: Responsive» y arrastra el borde derecho de la página hacia la izquierda, despacio, mirando el ancho en el campo de arriba.</span></li><li><span>Haz lo mismo con <code>cap07_diseno_adaptable/index.html</code>, hasta 320 px.</span></li><li><span>En el menú de tres puntos del modo de dispositivo, elige «Mostrar consultas de medios» (<i>Show media queries</i>). Aparece una barra de colores sobre la página: haz clic en el tramo de <code>min-width: 48rem</code> y mira cómo salta el ancho.</span></li><li><span>Elige dos teléfonos de la lista (por ejemplo, un iPhone y un Pixel) y compara.</span></li></ol><p><b>Qué observar:</b> la versión del capítulo 6 no tiene la etiqueta <code>viewport</code>, así que el teléfono simulado la dibuja como si midiera 980 px y después la encoge entera para que quepa: la letra queda diminuta y hay que hacer zoom para leer. No se rompe, pero no se puede leer. La del capítulo 7 llega a 320 px sin desplazamiento horizontal: a ese ancho el título mide 32 px, el mínimo de su <code>clamp</code>. La barra de consultas de medios muestra una sola consulta, la de 48rem, y la presentación pasa de una a dos columnas justo al cruzarla. El modo de dispositivo cambia el tamaño y simula el tacto, pero no el procesador ni la red del teléfono: es una aproximación.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>La regla <code>@media</code> que se activa en cada ancho</h3></div><p>Vas a ver en el panel Estilos cómo aparece y desaparece la regla de la consulta de medios. Usa <code>cap07_diseno_adaptable/index.html</code> con el modo de dispositivo de la práctica anterior.</p><ol class="steps"><li><span>En el panel <b>Elementos</b> (<i>Elements</i>), elige con el selector (la flecha de arriba a la izquierda) la presentación: el bloque con el retrato y el nombre. En el HTML queda marcado <code>&lt;section class="presentacion"&gt;</code>.</span></li><li><span>Pon el ancho en 700 px. Mira el panel <b>Estilos</b> (<i>Styles</i>), a la derecha o abajo: busca las reglas de <code>.presentacion</code>.</span></li><li><span>Cambia el ancho a 800 px y vuelve a mirar.</span></li><li><span>Al lado de <code>&lt;section class="presentacion"&gt;</code> hay una insignia <code>grid</code>. Actívala para ver las columnas dibujadas sobre la página en los dos anchos.</span></li></ol><p><b>Qué observar:</b> a 700 px, el panel Estilos muestra una sola regla <code>.presentacion</code>, con <code>display: grid</code>. A 800 px aparece otra encima, con el rótulo <code>@media (min-width: 48rem)</code> y <code>grid-template-columns: auto 1fr</code>. El panel solo lista las reglas que se cumplen. La superposición de la cuadrícula muestra una columna a 700 px y dos a 800 px.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Una pantalla de impresión y menos movimiento</h3></div><p>Vas a emular dos preferencias desde la pestaña Renderizado, sin imprimir nada ni cambiar la configuración de tu sistema. Usa <code>cap07_diseno_adaptable/index.html</code>, ahora sin el modo de dispositivo.</p><ol class="steps"><li><span>En las herramientas del desarrollador, abre el menú de tres puntos y elige «Más herramientas» y después <b>Renderizado</b> (<i>Rendering</i>). Se abre una pestaña abajo.</span></li><li><span>Busca «Emular el tipo de medio CSS» (<i>Emulate CSS media type</i>) y elige <code>print</code>.</span></li><li><span>Vuelve a poner «Sin emulación». Busca ahora la preferencia <code>prefers-reduced-motion</code> (<i>Emulate CSS media feature prefers-reduced-motion</i>) y elige <code>reduce</code>.</span></li><li><span>Con esa emulación activa, elige cualquier elemento en Elementos y busca en Estilos la regla <code>@media (prefers-reduced-motion: reduce)</code>.</span></li></ol><p><b>Qué observar:</b> con <code>print</code>, el menú y el botón «Escríbeme para un encargo» desaparecen, el fondo queda blanco y los enlaces negros: es lo que saldría en papel. Con <code>reduce</code>, a la vista no cambia nada, porque la página de Rocío no tiene animaciones. Lo que cambia es que la regla con <code>transition: none</code> y <code>animation: none</code> aparece activa en Estilos: si mañana Rocío agrega una animación, quien pidió menos movimiento no la verá. Las emulaciones se apagan al cerrar las herramientas.</p></div></section>
+<section><h2>Tamaños fluidos con <code>clamp</code>, <code>min</code> y <code>max</code></h2><div class="prose"><p>Las consultas de medios cambian el diseño a saltos: de una columna a dos en 768 px. Para muchas medidas no hace falta un salto. Conviene que crezcan poco a poco con la pantalla, pero sin pasarse. Para eso hay tres funciones de CSS que hacen cuentas.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el termostato de un aire acondicionado con un mínimo y un máximo. Dentro del rango, la temperatura sigue a lo que pidas. Pero nunca baja de 18 grados ni sube de 26, por mucho que muevas la perilla. <code>clamp</code> es ese termostato para las medidas.</p></div><div class="prose"><ul><li><b><code>min(a, b)</code></b> usa el más chico de los dos valores.</li><li><b><code>max(a, b)</code></b> usa el más grande.</li><li><b><code>clamp(mínimo, preferido, máximo)</code></b> usa el preferido, pero nunca menos que el mínimo ni más que el máximo.</li></ul><p>El título de Rocío usa <code>clamp</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); }</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El valor preferido, <code>1.4rem + 3vw</code>, mezcla una parte fija y una parte que sigue la pantalla. Haz la cuenta con la letra de fábrica (1rem = 16 px). En un teléfono de 390 px: 22,4 + 11,7 = 34,1 px. En una pantalla de 1.280 px daría 60,8 px, pero el máximo lo frena en 3.25rem, 52 px. Y el mínimo, 2rem (32 px), se alcanza en 320 px de ancho: más angosto que eso, el título no se achica más.</p></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:740px" role="img" aria-label="El título de Rocío con clamp. Gráfica con el ancho de la pantalla de 320 a 1.280 píxeles en el eje horizontal y el tamaño del título en píxeles en el vertical. Una línea gris punteada muestra el valor preferido, 1.4rem más 3vw, que sube sin parar hasta 60,8 píxeles. La línea de color, el resultado de clamp, vale 32 píxeles en 320, sube en diagonal hasta 52 píxeles en 987 y desde ahí es plana. Marcas: 390 píxeles da 34,1; 768 da 45,4; 1.280 da 52. A la derecha, la misma idea para h2: clamp de 1.4rem, 1.1rem más 1.2vw y 1.9rem, de 22,4 a 30,4 píxeles.">
+
+<path d="M80 340H630" class="ln"/>
+<path d="M80 340V90" class="ln"/>
+<g class="t t-s t-m">
+<text x="72" y="344" text-anchor="end">20</text>
+<text x="72" y="288" text-anchor="end">30</text>
+<text x="72" y="232" text-anchor="end">40</text>
+<text x="72" y="176" text-anchor="end">50</text>
+<text x="72" y="120" text-anchor="end">60</text>
+<text x="80" y="360" text-anchor="middle">320</text>
+<text x="170" y="360" text-anchor="middle">480</text>
+<text x="260" y="360" text-anchor="middle">640</text>
+<text x="350" y="360" text-anchor="middle">800</text>
+<text x="440" y="360" text-anchor="middle">960</text>
+<text x="530" y="360" text-anchor="middle">1.120</text>
+<text x="620" y="360" text-anchor="middle">1.280</text>
+</g>
+<path d="M80 284H630M80 228H630M80 172H630M80 116H630" class="ln ln-d" style="opacity:.35"/>
+<text x="355" y="388" class="t t-s" text-anchor="middle">ancho de la pantalla (px)</text>
+<text x="24" y="80" class="t t-s">tamaño del h1 (px)</text>
+
+<path d="M80 272.8L620 111.5" class="ln ln-d"/>
+<text x="560" y="118" class="t t-s t-m" text-anchor="end">1.4rem + 3vw (sin tope)</text>
+
+<path d="M80 272.8L455 160.8L620 160.8" class="s-tra" style="stroke-width:3;fill:none"/>
+<path d="M80 160.8H455" class="s-warm ln-d" style="stroke-width:1.2"/>
+<text x="90" y="154" class="t t-s k-warm">máximo 3.25rem = 52 px</text>
+<text x="90" y="326" class="t t-s k-warm">mínimo 2rem = 32 px (en 320 px)</text>
+
+<circle cx="119.4" cy="261" r="5" class="c-tra"/>
+<text x="132" y="284" class="t t-s">390 → 34,1 px</text>
+<circle cx="332" cy="197.5" r="5" class="c-tra"/>
+<text x="340" y="214" class="t t-s">768 → 45,4 px</text>
+<circle cx="455" cy="160.8" r="5" class="c-tra"/>
+<text x="448" y="150" class="t t-s" text-anchor="end">987 px: llega al tope</text>
+<circle cx="620" cy="160.8" r="5" class="c-tra"/>
+<text x="620" y="182" class="t t-s" text-anchor="end">1.280 → 52 px</text>
+
+<rect x="660" y="90" width="220" height="200" rx="10" class="caja"/>
+<text x="676" y="116" class="t t-b">El h2, igual</text>
+<text x="676" y="140" class="t t-s t-mono">clamp(1.4rem,</text>
+<text x="676" y="156" class="t t-s t-mono">  1.1rem + 1.2vw,</text>
+<text x="676" y="172" class="t t-s t-mono">  1.9rem)</text>
+<text x="676" y="200" class="t t-s">mínimo 22,4 px hasta 400 px</text>
+<text x="676" y="220" class="t t-s">máximo 30,4 px desde 1.067 px</text>
+<text x="676" y="250" class="t t-s t-m">la parte en rem hace que crezca</text>
+<text x="676" y="266" class="t t-s t-m">con el zoom y con la letra</text>
+<text x="676" y="282" class="t t-s t-m">del navegador</text>
+</svg></div><figcaption><b>El título de Rocío con <code>clamp</code>.</b> Una gráfica: en el eje horizontal, el ancho de la pantalla de 320 a 1.280 px; en el vertical, el tamaño del título en píxeles. Una línea gris punteada muestra el valor preferido, <code>1.4rem + 3vw</code>, que sube sin parar. La línea de color, el resultado de <code>clamp</code>, es plana en 32 px hasta 320 px, sube en diagonal entre 320 y 987 px y vuelve a ser plana en 52 px desde ahí. Marcas: 390 px → 34,1 px; 768 px → 45,4 px; 1.280 px → 52 px. A la derecha, la misma idea para <code>h2</code>: <code>clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem)</code>, de 22,4 a 30,4 px.</figcaption></figure><div class="prose"><p>¿Por qué no usar solo <code>5vw</code>? Porque un tamaño hecho solo con <code>vw</code> no responde al zoom: si la persona hace zoom en la computadora, la ventana medida en píxeles de CSS se achica y el texto en <code>vw</code> se achica con ella. La parte en <code>rem</code> del valor preferido asegura que el texto siempre crezca con el zoom y con la letra del navegador.</p><p><code>min</code> aparece dos veces en la página de Rocío. El ancho del contenido:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.cabecera, main, .pie {</span>
+<span class="ln">  width: min(100% - 2 * var(--espacio), var(--ancho-maximo));</span>
+<span class="ln">  margin-inline: auto;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En un teléfono de 390 px, el primer valor es 358 px (todo el ancho menos 1rem de cada lado) y gana, porque es el más chico. En una pantalla de 1.280 px, el segundo, 60rem (960 px), es el más chico y gana. Una sola línea reemplaza a una consulta de medios. La segunda vez es el retrato, <code>width: min(16rem, 60vw)</code>: en un teléfono de 390 px mide 234 px; desde unos 427 px de ancho llega a 16rem y se queda ahí.</p></div></section>
+<section><h2>Consultas de contenedor (<code>@container</code>)</h2><div class="prose"><p>Una consulta de medios pregunta por la ventana. Pero muchas veces lo que importa no es cuánto mide la ventana, sino cuánto espacio tiene <b>la caja</b> donde está el componente. Las tarjetas de proyectos de Rocío son el ejemplo: la misma tarjeta puede estar sola en una fila ancha o apretada en una cuadrícula de tres.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un mueble no pregunta cuánto mide la casa: pregunta cuánto mide la pared donde lo vas a poner. Una cómoda que en la sala cabe de frente, en el pasillo va de lado, aunque la casa sea la misma. Las tarjetas también deberían mirar su pared, no la casa.</p></div><div class="prose"><p>Una <b>consulta de contenedor</b> (<i>container query</i>) hace eso: aplica reglas según el ancho de un elemento contenedor, no de la ventana. Son dos pasos. Primero, se declara qué elemento es el contenedor, con <code>container-type</code>. Después, se escribe la consulta con <code>@container</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">/* Cada tarjeta se acomoda según su propio ancho, no el de la pantalla. */</span>
+<span class="ln">.tarjeta {</span>
+<span class="ln">  container-type: inline-size;</span>
+<span class="ln">  /* … */</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">@container (min-width: 30rem) {</span>
+<span class="ln">  .tarjeta article { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>container-type: inline-size</code> dice: «esta tarjeta es un contenedor, y se puede preguntar por su ancho». La consulta dice: si la tarjeta mide 30rem (480 px) o más, la imagen y el texto se ponen lado a lado; si mide menos, la imagen va arriba y el texto abajo.</p><p>Ahora mira lo curioso, medido en el navegador con la página real. A 540 px de ancho de ventana, la cuadrícula de proyectos tiene una sola columna, la tarjeta mide unos 500 px y la imagen se pone al lado del texto. A 600 px caben dos columnas, cada tarjeta mide unos 270 px y la imagen vuelve arriba. <b>Una ventana más ancha da tarjetas más angostas.</b> Ninguna consulta de medios podría expresar eso, porque la tarjeta no depende de la ventana, sino del lugar que le tocó.</p></div><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:740px" role="img" aria-label="Consulta de medios o consulta de contenedor. Dos ventanas de la página Proyectos. Izquierda, 540 píxeles: una columna; la tarjeta Cuentos del río mide unos 500 píxeles, cruza el umbral de 30rem, 480 píxeles, y pone la imagen al lado del texto. Derecha, 600 píxeles: dos columnas; cada tarjeta mide unos 270 píxeles, no llega al umbral y apila la imagen arriba. Abajo, dos preguntas: media pregunta cuánto mide la ventana y container pregunta cuánto mide mi caja. La ventana creció; la tarjeta se achicó.">
+<defs>
+<marker id="f07d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+
+<text x="200" y="26" class="t t-b" text-anchor="middle">Ventana de 540 px · una columna</text>
+<rect x="40" y="40" width="320" height="250" rx="8" class="caja"/>
+<rect x="56" y="64" width="288" height="110" rx="6" class="c-apl"/>
+<rect x="66" y="74" width="134" height="90" class="c-enl"/>
+<text x="133" y="124" class="t t-s" text-anchor="middle">imagen</text>
+<text x="212" y="100" class="t t-b">Cuentos del río</text>
+<text x="212" y="120" class="t t-s t-m">2024 · Libro infantil</text>
+<text x="212" y="140" class="t t-s">Doce ilustraciones…</text>
+<path d="M56 186H344" class="ln" marker-start="url(#f07d6-a)" marker-end="url(#f07d6-a)"/>
+<text x="200" y="204" class="t t-s" text-anchor="middle">la tarjeta mide ~500 px</text>
+<path d="M56 56H326" class="s-warm" style="stroke-width:2"/>
+<text x="326" y="52" class="t t-xs k-warm" text-anchor="end">30REM = 480 PX</text>
+<rect x="56" y="218" width="288" height="56" rx="6" class="c-apl apagado"/>
+<text x="200" y="314" class="t t-s k-tra" text-anchor="middle">supera 30rem: imagen al lado del texto</text>
+
+<text x="660" y="26" class="t t-b" text-anchor="middle">Ventana de 600 px · dos columnas</text>
+<rect x="480" y="40" width="360" height="250" rx="8" class="caja"/>
+<rect x="496" y="64" width="160" height="200" rx="6" class="c-apl"/>
+<rect x="506" y="74" width="140" height="80" class="c-enl"/>
+<text x="576" y="118" class="t t-s" text-anchor="middle">imagen</text>
+<text x="506" y="178" class="t t-b">Cuentos del río</text>
+<text x="506" y="198" class="t t-s t-m">2024 · Libro infantil</text>
+<text x="506" y="218" class="t t-s">Doce ilustraciones…</text>
+<rect x="664" y="64" width="160" height="200" rx="6" class="c-apl apagado"/>
+<path d="M496 276H656" class="ln" marker-start="url(#f07d6-a)" marker-end="url(#f07d6-a)"/>
+<text x="576" y="306" class="t t-s" text-anchor="middle">cada tarjeta ~270 px</text>
+<text x="660" y="326" class="t t-s k-tra" text-anchor="middle">no llega a 30rem: imagen arriba</text>
+
+<rect x="40" y="346" width="390" height="40" rx="8" class="c-tra"/>
+<text x="235" y="371" class="t t-s k-tra" text-anchor="middle">@media → «¿cuánto mide la ventana?»</text>
+<rect x="470" y="346" width="390" height="40" rx="8" class="c-red"/>
+<text x="665" y="371" class="t t-s k-red" text-anchor="middle">@container → «¿cuánto mide mi caja?»</text>
+<text x="450" y="414" class="t t-b" text-anchor="middle">La ventana creció; la tarjeta se achicó.</text>
+</svg></div><figcaption><b>Consulta de medios o consulta de contenedor.</b> Dos ventanas de la página Proyectos. Izquierda, 540 px: una columna; la tarjeta «Cuentos del río» mide unos 500 px, cruza el umbral de 30rem (480 px, una línea de color sobre la tarjeta) y pone la imagen al lado del texto. Derecha, 600 px: dos columnas; cada tarjeta mide unos 270 px, no llega al umbral y apila la imagen arriba. Abajo, dos preguntas: <code>@media</code> «¿cuánto mide la ventana?» y <code>@container</code> «¿cuánto mide mi caja?». Al pie: «la ventana creció; la tarjeta se achicó».</figcaption></figure><div class="prose"><p>Las consultas de contenedor de tamaño funcionan en Chrome, Edge y Safari desde 2022, y en Firefox desde febrero de 2023. Se combinan bien con la cuadrícula <code>auto-fit</code> del capítulo 6: la cuadrícula decide cuántas columnas caben y cada tarjeta decide cómo acomodarse en su columna. Ninguna de las dos necesita saber cuánto mide la pantalla.</p></div><div class="ml"><b>En la práctica</b><p>Los sistemas de componentes grandes empiezan por el móvil y definen pocos puntos de quiebre con nombre. Bootstrap, uno de los más usados, define cinco a partir de 576, 768, 992, 1.200 y 1.400 px, todos con <code>min-width</code>. Las tarjetas, los menús y las fichas de producto pasan cada vez más a consultas de contenedor, porque el mismo componente aparece en una columna lateral angosta y en el centro de la página. Para probar, los equipos usan el modo de dispositivo de las herramientas del navegador mientras escriben, y antes de publicar revisan en dos o tres teléfonos reales, porque la emulación no muestra el tacto ni la barra de direcciones que aparece y desaparece. Cómo se organizan los estilos de una aplicación entera, con tokens de diseño, está en <a href="https://aaramirez.github.io/frontend/08-estilos.html" target="_blank" rel="noopener">Frontend</a>.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Diseñar para el teléfono primero y agregar espacio después.</b> La etiqueta <code>viewport</code> le dice al teléfono que no finja una pantalla de 980 px, y sin ella nada de lo demás funciona. Las letras y los espacios van en <code>rem</code>, para respetar la letra que eligió la persona; los bordes en <code>px</code>; las líneas de texto en <code>ch</code>. El CSS sin condiciones es el del teléfono, una columna, y las consultas de medios con <code>min-width</code> agregan columnas donde el contenido lo pide: en la página de Rocío, una sola, en 48rem. Lo que puede crecer poco a poco crece con <code>clamp</code>, <code>min</code> y <code>max</code>, sin saltos. Y lo que depende de su caja y no de la pantalla, como las tarjetas de proyectos, se acomoda con una consulta de contenedor. En el capítulo siguiente, la misma página para quien no ve bien, no usa ratón o escucha la página con un lector de pantalla.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hace el navegador de un teléfono con una página que no tiene la etiqueta <code>viewport</code>?</summary><p>La maqueta como si la pantalla midiera unos 980 px y después la encoge para que quepa. La letra se ve diminuta y las consultas de medios pensadas para el teléfono no se activan.</p></details><details><summary>Un párrafo tiene <code>font-size: 1.5em</code> y está dentro de una caja con <code>font-size: 1.5em</code>, en una página con la letra de fábrica. ¿Cuánto mide su letra? ¿Y si fueran <code>1.5rem</code>?</summary><p>Con <code>em</code> se acumula: 16 × 1,5 × 1,5 = 36 px. Con <code>rem</code> no se acumula: 16 × 1,5 = 24 px, porque <code>rem</code> siempre mira la letra del elemento <code>html</code>.</p></details><details><summary>¿Por qué la página de Rocío no tiene una regla que diga «en el teléfono, una columna»?</summary><p>Porque sigue primero el móvil: el CSS sin condiciones ya es el del teléfono, y una cuadrícula sin <code>grid-template-columns</code> tiene una sola columna. La consulta de medios de 48rem solo agrega columnas.</p></details><details><summary>¿Cuánto mide el título de Rocío, <code>clamp(2rem, 1.4rem + 3vw, 3.25rem)</code>, en una pantalla de 1.280 px, y por qué?</summary><p>52 px. El valor preferido daría 22,4 + 38,4 = 60,8 px, pero el máximo, 3.25rem, lo frena en 52 px.</p></details><details><summary>A 540 px de ventana, la tarjeta de proyecto pone la imagen al lado del texto, y a 600 px la pone arriba. ¿Por qué una ventana más ancha da una tarjeta más angosta?</summary><p>Porque a 600 px la cuadrícula <code>auto-fit</code> ya tiene espacio para dos columnas, y cada tarjeta queda de unos 270 px, por debajo del umbral de 30rem de su consulta de contenedor. La tarjeta mira su propio ancho, no el de la ventana.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la relación de píxeles del dispositivo (<i>device pixel ratio</i>) y cuánto vale en tu teléfono?<small>Pista: busca «window.devicePixelRatio» y prueba la Consola en tu propio teléfono o en el modo de dispositivo.</small></li><li>¿Por qué el viewport fingido de los primeros teléfonos medía justo unos 980 píxeles?<small>Pista: busca la historia de la etiqueta viewport en el Safari del primer iPhone, de 2007.</small></li><li>¿Qué preguntan las consultas de medios <code>(hover: hover)</code> y <code>(pointer: coarse)</code>, y para qué servirían en una página que se usa con el dedo y con el ratón?<small>Pista: busca «media query pointer coarse hover».</small></li><li>¿Qué son las unidades de contenedor como <code>cqi</code> y para qué servirían en las tarjetas de Rocío?<small>Pista: busca «container query length units».</small></li><li>¿Qué pasa con el diseño cuando la persona pone su teléfono de lado? ¿Hay consultas de medios para la orientación?<small>Pista: busca «media query orientation landscape».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" rel="noopener">Diseño web adaptable <small>la guía de MDN, con la historia, la etiqueta viewport y las consultas de medios</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank" rel="noopener"><code>clamp()</code> <small>la referencia de MDN, con ejemplos de letra fluida, en inglés</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" target="_blank" rel="noopener">Container queries <small>cómo declarar un contenedor y escribir sus consultas, en inglés</small></a><a class="vid" href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">Simular dispositivos móviles con el modo de dispositivo <small>la documentación de las herramientas de Chrome que usaste en las prácticas, en inglés</small></a><a class="vid" href="https://web.dev/blog/cq-stable" target="_blank" rel="noopener">Container queries land in stable browsers <small>el anuncio de web.dev con las versiones de cada navegador, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const n=(v,d)=>(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('es-ES',{maximumFractionDigits:d});
+  let previo={};
+  function anchoCh(px){const s=$('#c72-cero');s.style.fontSize=px+'px';return s.getBoundingClientRect().width/10;}
+  function calc(){
+    const b=+$('#c72-b').value,e=+$('#c72-e').value,w=+$('#c72-w').value,h=+$('#c72-h').value;
+    $('#c72-bo').textContent=b+' px';$('#c72-eo').textContent=n(e,2)+'em';$('#c72-wo').textContent=w+' px';$('#c72-ho').textContent=h+' px';
+    const main=Math.min(w-2*b,60*b);           // width: min(100% - 2 * 1rem, 60rem)
+    const letraP=1.0625*b;                     // body: font-size 1.0625rem
+    const tarjeta=e*b;                         // la tarjeta tiene font-size: <e>em sobre la raíz
+    const h1=Math.min(Math.max(2*b,1.4*b+0.03*w),3.25*b);
+    const filas=[
+      ['f','<code>border: 1px</code>','nada: fijo',1,true],
+      ['f','<code>font-size: 17px</code>','nada: fijo',17,true],
+      ['r','<code>1rem</code>','la letra de <code>html</code>',b],
+      ['r','<code>1.0625rem</code> (texto de Rocío)','la letra de <code>html</code>',letraP],
+      ['e','<code>1.5em</code> dentro de la tarjeta','la letra de la tarjeta',1.5*tarjeta],
+      ['e','<code>1.5em</code> dentro de otro <code>1.5em</code>','la letra del padre, que ya es 1.5em',2.25*tarjeta],
+      ['p','<code>50%</code> del contenido','el ancho de <code>main</code> ('+n(main,0)+' px)',main/2],
+      ['v','<code>50vw</code>','el ancho de la ventana',w/2],
+      ['v','<code>100vh</code>','el alto de la ventana',h],
+      ['c','<code>65ch</code> (ancho de un párrafo)','el «0» de la letra del texto',Math.min(65*anchoCh(letraP),main)],
+      ['k','<code>clamp(2rem, 1.4rem + 3vw, 3.25rem)</code>','letra y ventana, con tope',h1],
+      ['q','<code>@media (min-width: 48rem)</code>','la letra del navegador',48*b]
+    ];
+    const max=Math.max(...filas.map(x=>x[3]));
+    $('#c72-filas').innerHTML=filas.map((x,i)=>{
+      const cambio=previo[i]!==undefined&&Math.abs(previo[i]-x[3])>0.05;
+      const cls=x[4]?'c72-fijo':(cambio?'c72-cambio':'');
+      return '<tr class="'+cls+'"><th scope="row" style="font-weight:500">'+x[1]+'</th><td class="c72-ref">'+x[2]+'</td><td class="c72-px">'+n(x[3],1)+' px</td><td class="c72-celda"><div class="c72-barra" style="width:'+Math.max(1,x[3]/max*100)+'%"></div></td></tr>';
+    }).join('');
+    filas.forEach((x,i)=>previo[i]=x[3]);
+    const quiebre=48*b,dos=w>=quiebre;
+    let msg='Con la letra del navegador en <b>'+b+' px</b>, <code>1rem</code> vale '+b+' px y el texto de Rocío mide '+n(letraP,1)+' px. ';
+    msg+=b===16?'Es la letra de fábrica. ':(b>16?'<span class="warn">La persona agrandó la letra:</span> todo lo que está en <code>rem</code> y <code>em</code> creció; las dos medidas en <code>px</code> se quedaron igual. ':'La persona achicó la letra: lo que está en <code>rem</code> se achicó con ella. ');
+    if(e!==1)msg+='La tarjeta tiene <code>font-size: '+n(e,2)+'em</code>: un <code>1.5em</code> adentro vale '+n(1.5*tarjeta,1)+' px y, anidado dos veces, '+n(2.25*tarjeta,1)+' px, porque <code>em</code> se acumula. ';
+    msg+='El punto de quiebre de <code>48rem</code> cae en <b>'+n(quiebre,0)+' px</b>: en una ventana de '+w+' px la presentación tiene '+(dos?'dos columnas.':'una columna.')+' ';
+    msg+='El título mide '+n(h1,1)+' px'+(h1<=2*b+0.01?', su mínimo.':(h1>=3.25*b-0.01?', su máximo.':'.'));
+    $('#c72-out').innerHTML=msg;
+  }
+  ['#c72-b','#c72-e','#c72-w','#c72-h'].forEach(id=>$(id).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const D={"css7": ":root {\n  color-scheme: light dark;\n  --color-fondo: #fffaf5;\n  --color-superficie: #ffffff;\n  --color-texto: #2b2522;\n  --color-suave: #9a8d85;\n  --color-acento: #b4472f;        \n  --color-acento-texto: #ffffff;\n  --color-borde: #eadfd6;\n  --fuente-texto: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  --fuente-titulos: Georgia, \"Times New Roman\", serif;\n  --espacio: 1rem;\n  --radio: 0.75rem;\n  --ancho-maximo: 60rem;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --color-fondo: #1d1a18;\n    --color-superficie: #29241f;\n    --color-texto: #f3ebe4;\n    --color-suave: #c3b5aa;\n    --color-acento: #f08a6c;\n    --color-acento-texto: #1d1a18;\n    --color-borde: #3d3530;\n  }\n}\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\nbody {\n  margin: 0;\n  font-family: var(--fuente-texto);\n  font-size: 1.0625rem;\n  line-height: 1.6;\n  color: var(--color-texto);\n  background: var(--color-fondo);\n}\nh1,\nh2,\nh3 {\n  font-family: var(--fuente-titulos);\n  line-height: 1.2;\n}\nh1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); margin: 0 0 0.25em; }\nh2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); margin: 2em 0 0.6em; }\nh3 { font-size: 1.15rem; margin: 0 0 0.25em; }\np { max-width: 65ch; }\na { color: var(--color-acento); text-underline-offset: 0.2em; }\nimg { max-width: 100%; height: auto; display: block; }\n.cabecera,\nmain,\n.pie {\n  width: min(100% - 2 * var(--espacio), var(--ancho-maximo));\n  margin-inline: auto;\n}\n.cabecera {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--espacio);\n  padding-block: var(--espacio);\n  border-bottom: 1px solid var(--color-borde);\n}\n.marca {\n  font-family: var(--fuente-titulos);\n  font-size: 1.25rem;\n  font-weight: 700;\n  color: var(--color-texto);\n  text-decoration: none;\n}\n.menu {\n  display: flex;\n  gap: 0.25rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.menu a {\n  display: block;\n  padding: 0.5rem 0.75rem;     \n  border-radius: var(--radio);\n  text-decoration: none;\n}\nmain { padding-block: calc(var(--espacio) * 2); }\n.pie {\n  padding-block: calc(var(--espacio) * 2);\n  border-top: 1px solid var(--color-borde);\n  color: var(--color-suave);\n  font-size: 0.9rem;\n}\n.presentacion {\n  display: grid;\n  gap: calc(var(--espacio) * 2);\n  align-items: center;\n}\n.retrato {\n  width: min(16rem, 60vw);\n  border-radius: 50%;\n  border: 4px solid var(--color-superficie);\n  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);\n}\n.oficio {\n  margin-top: 0;\n  font-size: 1.2rem;\n  color: var(--color-suave);\n}\n.boton {\n  display: inline-block;\n  padding: 0.75rem 1.25rem;\n  border: 0;\n  border-radius: var(--radio);\n  background: var(--color-acento);\n  color: var(--color-acento-texto);\n  font: inherit;\n  font-weight: 600;\n  text-decoration: none;\n  cursor: pointer;\n}\n.linea-de-tiempo {\n  margin: 0;\n  padding: 0 0 0 1.25rem;\n  list-style: none;\n  border-left: 3px solid var(--color-borde);\n}\n.linea-de-tiempo li { position: relative; padding-bottom: 1.5rem; }\n.linea-de-tiempo li::before {\n  content: \"\";\n  position: absolute;\n  left: calc(-1.25rem - 9px);\n  top: 0.4rem;\n  width: 15px;\n  height: 15px;\n  border-radius: 50%;\n  background: var(--color-acento);\n}\n.fechas { margin: 0; color: var(--color-suave); font-size: 0.95rem; }\n.dos-columnas {\n  display: grid;\n  gap: 0 calc(var(--espacio) * 2);\n}\n.etiquetas {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.etiquetas li {\n  padding: 0.25rem 0.75rem;\n  border: 1px solid var(--color-borde);\n  border-radius: 999px;\n  background: var(--color-superficie);\n}\n.formacion dt { font-weight: 600; }\n.formacion dd { margin: 0 0 0.75rem; color: var(--color-suave); }\n.destacado { margin: 0; }\n.destacado img { border-radius: var(--radio); }\n.destacado figcaption { margin-top: 0.5rem; color: var(--color-suave); }\n.proyectos {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n  gap: calc(var(--espacio) * 1.5);\n  margin: calc(var(--espacio) * 2) 0 0;\n  padding: 0;\n  list-style: none;\n}\n.tarjeta {\n  container-type: inline-size;\n  background: var(--color-superficie);\n  border: 1px solid var(--color-borde);\n  border-radius: var(--radio);\n  overflow: hidden;\n}\n.tarjeta h2 { margin: 0 0 0.25em; font-size: 1.3rem; }\n.tarjeta-texto { padding: var(--espacio); }\n@container (min-width: 30rem) {\n  .tarjeta article { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }\n}\n@media (min-width: 48rem) {\n  .presentacion { grid-template-columns: auto 1fr; }\n  .dos-columnas { grid-template-columns: 1fr 1fr; }\n}\n@media (prefers-reduced-motion: reduce) {\n  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }\n}\n@media print {\n  .cabecera nav, .boton { display: none; }\n  body { background: #fff; color: #000; }\n  a { color: #000; }\n}", "fijo": ":root {\n  color-scheme: light dark;\n  --color-fondo: #fffaf5;\n  --color-superficie: #ffffff;\n  --color-texto: #2b2522;\n  --color-suave: #9a8d85;\n  --color-acento: #b4472f;        \n  --color-acento-texto: #ffffff;\n  --color-borde: #eadfd6;\n  --fuente-texto: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  --fuente-titulos: Georgia, \"Times New Roman\", serif;\n  --espacio: 1rem;\n  --radio: 0.75rem;\n  --ancho-maximo: 60rem;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --color-fondo: #1d1a18;\n    --color-superficie: #29241f;\n    --color-texto: #f3ebe4;\n    --color-suave: #c3b5aa;\n    --color-acento: #f08a6c;\n    --color-acento-texto: #1d1a18;\n    --color-borde: #3d3530;\n  }\n}\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\nbody {\n  margin: 0;\n  font-family: var(--fuente-texto);\n  font-size: 1.0625rem;\n  line-height: 1.6;\n  color: var(--color-texto);\n  background: var(--color-fondo);\n}\nh1,\nh2,\nh3 {\n  font-family: var(--fuente-titulos);\n  line-height: 1.2;\n}\nh1 { font-size: 3.25rem; margin: 0 0 0.25em; }\nh2 { font-size: 1.9rem; margin: 2em 0 0.6em; }\nh3 { font-size: 1.15rem; margin: 0 0 0.25em; }\np { max-width: 65ch; }\na { color: var(--color-acento); text-underline-offset: 0.2em; }\nimg { max-width: 100%; height: auto; display: block; }\n.cabecera,\nmain,\n.pie {\n  width: min(100% - 2 * var(--espacio), var(--ancho-maximo));\n  margin-inline: auto;\n}\n.cabecera {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--espacio);\n  padding-block: var(--espacio);\n  border-bottom: 1px solid var(--color-borde);\n}\n.marca {\n  font-family: var(--fuente-titulos);\n  font-size: 1.25rem;\n  font-weight: 700;\n  color: var(--color-texto);\n  text-decoration: none;\n}\n.menu {\n  display: flex;\n  gap: 0.25rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.menu a {\n  display: block;\n  padding: 0.5rem 0.75rem;     \n  border-radius: var(--radio);\n  text-decoration: none;\n}\nmain { padding-block: calc(var(--espacio) * 2); }\n.pie {\n  padding-block: calc(var(--espacio) * 2);\n  border-top: 1px solid var(--color-borde);\n  color: var(--color-suave);\n  font-size: 0.9rem;\n}\n.presentacion {\n  display: grid;\n  gap: calc(var(--espacio) * 2);\n  align-items: center;\n}\n.retrato {\n  width: 16rem;\n  border-radius: 50%;\n  border: 4px solid var(--color-superficie);\n  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);\n}\n.oficio {\n  margin-top: 0;\n  font-size: 1.2rem;\n  color: var(--color-suave);\n}\n.boton {\n  display: inline-block;\n  padding: 0.75rem 1.25rem;\n  border: 0;\n  border-radius: var(--radio);\n  background: var(--color-acento);\n  color: var(--color-acento-texto);\n  font: inherit;\n  font-weight: 600;\n  text-decoration: none;\n  cursor: pointer;\n}\n.linea-de-tiempo {\n  margin: 0;\n  padding: 0 0 0 1.25rem;\n  list-style: none;\n  border-left: 3px solid var(--color-borde);\n}\n.linea-de-tiempo li { position: relative; padding-bottom: 1.5rem; }\n.linea-de-tiempo li::before {\n  content: \"\";\n  position: absolute;\n  left: calc(-1.25rem - 9px);\n  top: 0.4rem;\n  width: 15px;\n  height: 15px;\n  border-radius: 50%;\n  background: var(--color-acento);\n}\n.fechas { margin: 0; color: var(--color-suave); font-size: 0.95rem; }\n.dos-columnas {\n  display: grid;\n  gap: 0 calc(var(--espacio) * 2);\n}\n.etiquetas {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.etiquetas li {\n  padding: 0.25rem 0.75rem;\n  border: 1px solid var(--color-borde);\n  border-radius: 999px;\n  background: var(--color-superficie);\n}\n.formacion dt { font-weight: 600; }\n.formacion dd { margin: 0 0 0.75rem; color: var(--color-suave); }\n.destacado { margin: 0; }\n.destacado img { border-radius: var(--radio); }\n.destacado figcaption { margin-top: 0.5rem; color: var(--color-suave); }\n.proyectos {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: calc(var(--espacio) * 1.5);\n  margin: calc(var(--espacio) * 2) 0 0;\n  padding: 0;\n  list-style: none;\n}\n.tarjeta {\n  \n  background: var(--color-superficie);\n  border: 1px solid var(--color-borde);\n  border-radius: var(--radio);\n  overflow: hidden;\n}\n.tarjeta h2 { margin: 0 0 0.25em; font-size: 1.3rem; }\n.tarjeta-texto { padding: var(--espacio); }\n\n\n@media (prefers-reduced-motion: reduce) {\n  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }\n}\n@media print {\n  .cabecera nav, .boton { display: none; }\n  body { background: #fff; color: #000; }\n  a { color: #000; }\n}\n.presentacion { grid-template-columns: 16rem 1fr; }\n.dos-columnas { grid-template-columns: 1fr 1fr; }", "inicio": "<header class=\"cabecera\">\n    <a class=\"marca\" href=\"#\">Rocío Andrade</a>\n    <nav>\n      <ul class=\"menu\">\n        <li><a href=\"#\">Inicio</a></li>\n        <li><a href=\"#\">Proyectos</a></li>\n        <li><a href=\"#\">Contacto</a></li>\n      </ul>\n    </nav>\n  </header>\n  <main>\n    <section class=\"presentacion\">\n      <picture>\n        <img class=\"retrato\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23f4d35e'/%3E%3Ccircle cx='200' cy='170' r='80' fill='%233a2e2a'/%3E%3Crect x='90' y='260' width='220' height='140' rx='60' fill='%232a5d9f'/%3E%3C/svg%3E\" width=\"400\" height=\"400\"\n             alt=\"Retrato de Rocío Andrade\">\n      </picture>\n      <div>\n        <h1>Rocío Andrade</h1>\n        <p class=\"oficio\">Ilustradora y diseñadora gráfica en Medellín</p>\n        <p>Dibujo para que una idea se entienda de un vistazo: libros infantiles, carteles y la identidad de marcas pequeñas. Llevo ocho años convirtiendo encargos en imágenes.</p>\n        <p><a class=\"boton\" href=\"#\">Escríbeme para un encargo</a></p>\n      </div>\n    </section>\n    <section>\n      <h2>Experiencia</h2>\n      <ol class=\"linea-de-tiempo\">\n        <li>\n          <article>\n            <h3>Ilustradora independiente</h3>\n            <p class=\"fechas\"><time datetime=\"2022-03\">marzo de 2022</time> a hoy</p>\n            <p>Encargos para editoriales, festivales y negocios de barrio. Ilustré tres libros infantiles y la identidad de doce marcas.</p>\n          </article>\n        </li>\n        <li>\n          <article>\n            <h3>Diseñadora gráfica en un estudio de diseño</h3>\n            <p class=\"fechas\"><time datetime=\"2019-02\">febrero de 2019</time> a <time datetime=\"2022-02\">febrero de 2022</time></p>\n            <p>Carteles, empaques y redes sociales para clientes de comida y cultura.</p>\n          </article>\n        </li>\n        <li>\n          <article>\n            <h3>Asistente de ilustración en una editorial</h3>\n            <p class=\"fechas\"><time datetime=\"2017-07\">julio de 2017</time> a <time datetime=\"2019-01\">enero de 2019</time></p>\n            <p>Color y limpieza de ilustraciones para libros de texto.</p>\n          </article>\n        </li>\n      </ol>\n    </section>\n    <div class=\"dos-columnas\">\n      <section>\n        <h2>Habilidades</h2>\n        <ul class=\"etiquetas\">\n          <li>Ilustración digital</li>\n          <li>Acuarela</li>\n          <li>Tipografía</li>\n          <li>Identidad de marca</li>\n          <li>Maquetación editorial</li>\n        </ul>\n      </section>\n      <section>\n        <h2>Formación</h2>\n        <dl class=\"formacion\">\n          <dt>Diseño gráfico</dt>\n          <dd>Carrera profesional, 2012 a 2017</dd>\n          <dt>Ilustración para libros infantiles</dt>\n          <dd>Diplomado, 2020</dd>\n        </dl>\n      </section>\n    </div>\n    <section>\n      <h2>Un proyecto destacado</h2>\n      <figure class=\"destacado\">\n        <picture>\n          <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%232a6f97'/%3E%3Cellipse cx='300' cy='300' rx='260' ry='60' fill='%2361a5c2'/%3E%3Ccircle cx='180' cy='300' r='40' fill='%23468faf'/%3E%3Ccircle cx='420' cy='290' r='30' fill='%2352b788'/%3E%3C/svg%3E\" width=\"600\" height=\"400\" loading=\"lazy\"\n               alt=\"Portada de «Cuentos del río»\">\n        </picture>\n        <figcaption>«Cuentos del río», libro infantil de 32 páginas (2024). <a href=\"#\">Ver todos los proyectos</a>.</figcaption>\n      </figure>\n    </section>\n  </main>\n  <footer class=\"pie\">\n    <p>© 2026 Rocío Andrade. Página hecha a mano con HTML y CSS.</p>\n  </footer>", "proyectos": "<header class=\"cabecera\">\n    <a class=\"marca\" href=\"#\">Rocío Andrade</a>\n    <nav>\n      <ul class=\"menu\">\n        <li><a href=\"#\">Inicio</a></li>\n        <li><a href=\"#\">Proyectos</a></li>\n        <li><a href=\"#\">Contacto</a></li>\n      </ul>\n    </nav>\n  </header>\n  <main>\n    <h1>Proyectos</h1>\n    <p>Tres encargos recientes, con lo que pedía el cliente y lo que entregué.</p>\n    <ul class=\"proyectos\">\n      <li class=\"tarjeta\">\n        <article>\n          <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%232a6f97'/%3E%3Cellipse cx='300' cy='300' rx='260' ry='60' fill='%2361a5c2'/%3E%3Ccircle cx='180' cy='300' r='40' fill='%23468faf'/%3E%3Ccircle cx='420' cy='290' r='30' fill='%2352b788'/%3E%3C/svg%3E\" width=\"600\" height=\"400\" loading=\"lazy\"\n               alt=\"Portada de «Cuentos del río»\">\n          <div class=\"tarjeta-texto\">\n            <h2>Cuentos del río</h2>\n            <p class=\"fechas\"><time datetime=\"2024\">2024</time> · Libro infantil</p>\n            <p>Doce ilustraciones a doble página para un libro de cuentos sobre un río y los animales que viven en él.</p>\n          </div>\n        </article>\n      </li>\n      <li class=\"tarjeta\">\n        <article>\n          <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23ffe8d6'/%3E%3Cpolygon points='120,320 220,120 320,320' fill='%23f77f00'/%3E%3Ccircle cx='420' cy='200' r='90' fill='%23d62f7f'/%3E%3C/svg%3E\" width=\"600\" height=\"400\" loading=\"lazy\"\n               alt=\"Cartel del mercado de flores\">\n          <div class=\"tarjeta-texto\">\n            <h2>Mercado de flores</h2>\n            <p class=\"fechas\"><time datetime=\"2025\">2025</time> · Cartel</p>\n            <p>El cartel de un mercado de flores de barrio, impreso en gran formato y adaptado a redes sociales.</p>\n          </div>\n        </article>\n      </li>\n      <li class=\"tarjeta\">\n        <article>\n          <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23ede0d4'/%3E%3Crect x='120' y='110' width='160' height='200' fill='%237f5539'/%3E%3Crect x='320' y='150' width='160' height='160' fill='%23b08968'/%3E%3C/svg%3E\" width=\"600\" height=\"400\" loading=\"lazy\"\n               alt=\"Identidad del café de la esquina\">\n          <div class=\"tarjeta-texto\">\n            <h2>El café de la esquina</h2>\n            <p class=\"fechas\"><time datetime=\"2025\">2025</time> · Identidad de marca</p>\n            <p>Logotipo, paleta de color y vasos para una cafetería que abría su primer local.</p>\n          </div>\n        </article>\n      </li>\n    </ul>\n  </main>\n  <footer class=\"pie\">\n    <p>© 2026 Rocío Andrade. Página hecha a mano con HTML y CSS.</p>\n  </footer>"};
+  const ALTO=440;
+  let pag='inicio',css='css7',sinVp=false,listo=false;
+  const f=$('#c71-f'),esc=$('#c71-esc');
+  const num=(v,d)=>(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',',');
+  function cargar(){
+    listo=false;
+    f.srcdoc='<!doctype html><html lang="es"><head><meta charset="utf-8"><style>'+D[css]+
+      '\nhtml{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style></head><body>'+D[pag]+'</body></html>';
+  }
+  f.addEventListener('load',()=>{listo=true;
+    try{f.contentDocument.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});}catch(e){}
+    medir();});
+  function medir(){
+    const w=+$('#c71-w').value;
+    $('#c71-wo').textContent=w+' px';
+    const L=(sinVp&&w<980)?980:w;           // ancho en que el navegador maqueta
+    const anchoEsc=Math.max(200,esc.clientWidth);
+    const visible=Math.min(w,anchoEsc);      // lo que ocupa en pantalla
+    const s=visible/L;
+    f.style.width=L+'px';f.style.height=Math.round(ALTO/s)+'px';
+    f.style.transform='scale('+s+')';
+    esc.style.height=ALTO+'px';
+    $('#c71-borde').style.left='0';$('#c71-borde').style.width=visible+'px';
+    $('#c71-bt').textContent=w+' px'+(L!==w?' (maqueta a 980)':'');
+    if(!listo)return;
+    let d,win;
+    try{d=f.contentDocument;win=f.contentWindow;}catch(e){return;}
+    if(!d||!d.body)return;
+    const e=d.documentElement,cw=e.clientWidth,sw=e.scrollWidth,des=sw-cw;
+    const med=win.matchMedia('(min-width: 48rem)').matches;
+    const h1=d.querySelector('h1'),fs=h1?parseFloat(win.getComputedStyle(h1).fontSize):0;
+    const datos=[];
+    datos.push(['c71-'+(des>1?'mal':'bien'),des>1?('+'+Math.round(des)+' px'):'no','desborde horizontal']);
+    datos.push(['',med?'activa':'inactiva','@media (min-width: 48rem)']);
+    datos.push(['',num(fs,1)+' px','tamaño del h1'+(L!==w?' (se ve de '+num(fs*w/980,1)+' px)':'')]);
+    let extra='';
+    if(pag==='inicio'){
+      const p=d.querySelector('.presentacion');
+      const cols=p?win.getComputedStyle(p).gridTemplateColumns.trim().split(/\s+/).length:0;
+      datos.push(['',cols===1?'1 columna':cols+' columnas','presentación']);
+      const r=d.querySelector('.retrato');
+      if(r)datos.push(['',Math.round(r.getBoundingClientRect().width)+' px','ancho del retrato']);
+      extra='La presentación tiene '+(cols===1?'una columna: retrato arriba y texto abajo.':cols+' columnas: retrato y texto lado a lado.');
+    }else{
+      const g=d.querySelector('.proyectos'),t=d.querySelector('.tarjeta');
+      const cols=g?win.getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length:0;
+      const tw=t?t.getBoundingClientRect().width:0;
+      const lado=t?win.getComputedStyle(t.querySelector('article')).display==='grid':false;
+      datos.push(['',cols+(cols===1?' columna':' columnas'),'cuadrícula de proyectos']);
+      datos.push([lado?'c71-bien':'',Math.round(tw)+' px','ancho de cada tarjeta']);
+      extra='Cada tarjeta mide '+Math.round(tw)+' px'+(css==='css7'?(lado?', supera los 30rem (480 px) de su consulta de contenedor y pone la imagen al lado del texto.':', no llega a los 30rem (480 px) de su consulta de contenedor y apila la imagen arriba del texto.'):' (en esta versión no hay consulta de contenedor).');
+    }
+    $('#c71-datos').innerHTML=datos.map(x=>'<div class="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></div>').join('');
+    let msg='<b>'+w+' px'+(L!==w?', sin viewport':'')+', '+(css==='css7'?'CSS adaptable':'columnas fijas')+'.</b> ';
+    if(L!==w)msg+='Sin la etiqueta, el teléfono maqueta la página a 980 px y la encoge al '+Math.round(w/980*100)+' %: el CSS cree que está en una pantalla grande, la consulta de 48rem se activa y el texto de 17 px se ve de unos '+num(17*w/980,1)+' px. ';
+    msg+='La consulta de medios de 48rem está '+(med?'activa':'inactiva')+'. '+extra+' ';
+    msg+=des>1?'<span class="warn">Hay desborde: la página mide '+sw+' px en una ventana de '+cw+' px y aparece desplazamiento horizontal.</span>':'Nada se sale por el borde.';
+    if(css==='fijo'&&des<=1&&w<768)msg+=' Las columnas fijas caben a este ancho, pero mira qué apretado queda el texto.';
+    $('#c71-out').innerHTML=msg;
+  }
+  function grupo(id,fn){$(id).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset.v);});}
+  grupo('#c71-pag',v=>{pag=v;cargar();});
+  grupo('#c71-css',v=>{css=v;cargar();});
+  $('#c71-w').addEventListener('input',medir);
+  $('#c71-sinvp').addEventListener('change',()=>{sinVp=$('#c71-sinvp').checked;medir();});
+  window.addEventListener('resize',medir);
+  cargar();medir();
+})();
+</script>
+</body>
+</html>

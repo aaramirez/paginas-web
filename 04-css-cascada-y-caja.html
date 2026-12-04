@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cascada y caja · Páginas web · Páginas web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="css-cascada-y-caja">
+<header class="topbar"><a class="brand" href="index.html">Páginas <b>web</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 11</span><h1>CSS: cascada, especificidad y modelo de caja</h1><p class="lede">Tu página personal ya dice qué es cada parte; ahora le toca verse como tú quieres. En este capítulo escribes tu primera hoja de estilos, en un archivo aparte que comparten las tres páginas, y aprendes las reglas del juego del CSS: cómo se escribe una regla, a qué elementos apunta cada selector, qué pasa cuando dos reglas piden cosas distintas para el mismo elemento, qué se hereda de padres a hijos y cómo mide el navegador cada caja. Las herramientas del navegador te muestran todo eso en vivo: la regla tachada que perdió, el valor final de cada propiedad y el diagrama de la caja.</p></header>
+<section><h2>Una regla: selector, propiedad y valor</h2><div class="prose"><p>En el capítulo 3, la página de Rocío Andrade quedó bien escrita: cada parte con su etiqueta. Pero se ve con los estilos que trae el navegador de fábrica: letra con serifa, texto de borde a borde, enlaces azules subrayados. Para cambiar eso está <b>CSS</b> (<i>Cascading Style Sheets</i>, hojas de estilo en cascada), el lenguaje que dice cómo se ve cada cosa. Håkon Wium Lie lo propuso en octubre de 1994, cuando trabajaba en el CERN, y el W3C publicó la primera versión como recomendación en diciembre de 1996.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en las instrucciones que le dejas a quien pinta tu casa. No le dices «pinta esta pared, y esta otra, y aquella» una por una. Le dices: «todas las paredes de los cuartos, color crema; la puerta de entrada, rojo ladrillo; los marcos de las ventanas, blanco». Cada instrucción tiene tres partes: a qué se aplica, qué cosa cambia y cómo queda. Una regla de CSS es exactamente eso.</p></div><div class="prose"><p>Una <b>regla</b> (<i>rule</i>) de CSS tiene un <b>selector</b> (<i>selector</i>), que dice a qué elementos se aplica, y entre llaves una o más <b>declaraciones</b> (<i>declarations</i>). Cada declaración tiene una <b>propiedad</b> (<i>property</i>), lo que cambia, y un <b>valor</b> (<i>value</i>), cómo queda, separados por dos puntos y terminados en punto y coma. Esta es la regla del botón de Rocío:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.boton {</span>
+<span class="ln">  display: inline-block;</span>
+<span class="ln">  padding: 0.75rem 1.25rem;</span>
+<span class="ln">  border: 0;</span>
+<span class="ln">  background: #b4472f;</span>
+<span class="ln">  color: #ffffff;</span>
+<span class="ln">  font-weight: 600;</span>
+<span class="ln">  text-decoration: none;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee así: «a todo elemento con la clase <code>boton</code>, ponle un relleno de 0,75 rem arriba y abajo y 1,25 rem a los lados, sin borde, fondo rojizo, letra blanca, seminegrita y sin subrayado». El enlace «Escríbeme para un encargo» tiene esa clase, y se convierte en un botón.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:740px" role="img" aria-label="Anatomía de una regla de CSS, con la regla del botón de Rocío. El selector punto boton dice a quién se aplica: a todo elemento con class boton. Entre llaves, el bloque de declaraciones. Cada declaración tiene una propiedad, como background, dos puntos, un valor, como el numeral b4472f, y termina en punto y coma. Debajo, el resultado: el enlace Escríbeme para un encargo convertido en un botón de fondo rojizo y letra blanca, y la frase que resume la regla: a quién, qué cosa y cómo.">
+<defs>
+<marker id="f04d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="250" y="40" width="400" height="160" rx="8" class="caja"/>
+<text x="270" y="74" class="t t-mono t-b k-apl">.boton</text>
+<text x="330" y="74" class="t t-mono">{</text>
+<text x="300" y="104" class="t t-mono"><tspan class="k-red t-b">background</tspan>: <tspan class="k-tra t-b">#b4472f</tspan>;</text>
+<text x="300" y="130" class="t t-mono"><tspan class="k-red t-b">color</tspan>: <tspan class="k-tra t-b">#ffffff</tspan>;</text>
+<text x="300" y="156" class="t t-mono"><tspan class="k-red t-b">padding</tspan>: <tspan class="k-tra t-b">0.75rem 1.25rem</tspan>;</text>
+<text x="270" y="184" class="t t-mono">}</text>
+<rect x="20" y="40" width="190" height="62" rx="8" class="c-apl"/>
+<text x="34" y="62" class="t t-s t-b k-apl">selector</text>
+<text x="34" y="80" class="t t-s">a quién: todo elemento</text>
+<text x="34" y="96" class="t t-s">con <tspan class="t-mono">class="boton"</tspan></text>
+<path d="M212 70H262" class="ln" marker-end="url(#f04d1-a)"/>
+<rect x="20" y="122" width="190" height="62" rx="8" class="c-red"/>
+<text x="34" y="144" class="t t-s t-b k-red">propiedad</text>
+<text x="34" y="162" class="t t-s">qué cosa cambia: el</text>
+<text x="34" y="178" class="t t-s">fondo, el color, el relleno</text>
+<path d="M212 140C250 140 270 110 296 104" class="ln" marker-end="url(#f04d1-a)"/>
+<rect x="690" y="80" width="190" height="62" rx="8" class="c-tra"/>
+<text x="704" y="102" class="t t-s t-b k-tra">valor</text>
+<text x="704" y="120" class="t t-s">cómo: un color, una</text>
+<text x="704" y="136" class="t t-s">medida, una palabra</text>
+<path d="M688 104C640 104 610 100 572 102" class="ln" marker-end="url(#f04d1-a)"/>
+<rect x="690" y="156" width="190" height="44" rx="8" class="caja"/>
+<text x="704" y="176" class="t t-s"><tspan class="t-b">declaración</tspan>: propiedad,</text>
+<text x="704" y="192" class="t t-s">dos puntos, valor y <tspan class="t-mono">;</tspan></text>
+<path d="M688 176H600" class="ln ln-d"/>
+<text x="20" y="246" class="t t-xs t-m">EL RESULTADO</text>
+<rect x="20" y="258" width="210" height="44" rx="2" style="fill:var(--warm)"/>
+<text x="125" y="285" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">Escríbeme para un encargo</text>
+<text x="260" y="276" class="t t-s">Una regla responde tres preguntas: <tspan class="t-b">a quién</tspan> (el selector),</text>
+<text x="260" y="296" class="t t-s"><tspan class="t-b">qué cosa</tspan> (la propiedad) y <tspan class="t-b">cómo</tspan> (el valor).</text>
+</svg></div><figcaption><b>Anatomía de una regla.</b> En el centro, la regla <code>.boton</code> con tres de sus declaraciones. A la izquierda, el selector, «a quién»: todo elemento con <code>class="boton"</code>. Debajo, la propiedad, «qué cosa»: el fondo, el color, el relleno. A la derecha, el valor, «cómo»: un color, una medida, una palabra. Más abajo, la declaración completa: propiedad, dos puntos, valor y punto y coma. Al pie, el resultado: el enlace convertido en botón.</figcaption></figure><div class="prose"><p>Dos detalles de los valores. Los colores van en <b>hexadecimal</b>: <code>#b4472f</code> son tres pares de cifras, para el rojo, el verde y el azul (el capítulo 5 explica los otros formatos). Las medidas usan unidades: <code>px</code> (píxeles) y <code>rem</code>, que es el tamaño de la letra base de la página, normalmente 16 píxeles. Así, <code>0.75rem</code> son 12 píxeles y <code>1.25rem</code>, 20. En CSS el decimal se escribe con punto. El capítulo 7 cuenta por qué <code>rem</code> es mejor que <code>px</code> para casi todo.</p><p>Si el navegador no entiende una declaración (una propiedad mal escrita, un valor que no existe), la ignora y sigue con la siguiente. No hay mensaje de error en la página: simplemente, eso no se aplica. Por eso, cuando un estilo «no funciona», lo primero es mirar si el navegador lo entendió. Las DevTools marcan esas declaraciones con un aviso, como verás en las prácticas.</p></div></section>
+<section><h2>Dónde va el CSS: en línea, en <code>style</code> o en un archivo aparte</h2><div class="prose"><p>Hay tres lugares donde se puede escribir CSS. Los tres funcionan, pero no valen lo mismo.</p><ol class="steps"><li><span><b>En línea</b> (<i>inline</i>), con el atributo <code>style</code> dentro de la etiqueta: <code>&lt;a style="color: #ffffff"&gt;</code>. Afecta solo a ese elemento. Hay que repetirlo en cada etiqueta, mezcla la apariencia con el contenido y, como verás en la cascada, le gana a casi todo, así que después cuesta cambiarlo.</span></li><li><span><b>En un elemento <code>style</code></b> dentro del <code>head</code>. Afecta a toda esa página, pero solo a esa. Si tienes tres páginas, lo copias tres veces, y cada cambio, tres veces.</span></li><li><span><b>En un archivo aparte</b>, con extensión <code>.css</code>, enlazado desde cada página con un elemento <code>link</code> en el <code>head</code>. Un solo archivo para todo el sitio.</span></li></ol><p>La página de Rocío usa el tercero. La carpeta <code>cap04_css_cascada_y_caja/</code> del proyecto tiene una carpeta nueva, <code>css/</code>, con el archivo <code>estilos.css</code>, y las tres páginas lo enlazan con la misma línea:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;link rel="stylesheet" href="css/estilos.css"&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El atributo <code>rel="stylesheet"</code> dice que el archivo es una hoja de estilos, y <code>href</code> es la ruta relativa, como las de las imágenes del capítulo 2. Un archivo aparte tiene tres ventajas: un cambio llega a todas las páginas, el HTML queda limpio, y el navegador lo descarga una vez y lo guarda en su <b>caché</b> (<i>cache</i>), la memoria donde guarda archivos para no volver a pedirlos. Al pasar del inicio a Proyectos, la hoja de estilos ya está.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="Tres lugares para el CSS. Uno, en línea: el atributo style dentro de la etiqueta, que afecta solo a ese elemento y gana casi siempre. Dos, en un elemento style dentro del head: afecta a toda esa página, pero solo a esa. Tres, en un archivo aparte, css/estilos.css, enlazado con link rel stylesheet desde index.html, proyectos.html y contacto.html: un solo cambio llega a las tres páginas, y el navegador lo descarga una vez y lo guarda en caché. La página de Rocío usa el tercero.">
+<defs>
+<marker id="f04d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">① EN LÍNEA</text>
+<rect x="20" y="36" width="270" height="110" rx="8" class="caja"/>
+<text x="32" y="62" class="t t-s t-mono">&lt;a <tspan class="k-warm t-b">style="color: #fff"</tspan></text>
+<text x="32" y="80" class="t t-s t-mono">   href="contacto.html"&gt;</text>
+<text x="32" y="108" class="t t-s">Solo ese elemento. Se repite en</text>
+<text x="32" y="126" class="t t-s">cada etiqueta y gana casi siempre.</text>
+<text x="315" y="24" class="t t-xs t-m">② EN STYLE, DENTRO DEL HEAD</text>
+<rect x="315" y="36" width="270" height="110" rx="8" class="caja"/>
+<text x="327" y="62" class="t t-s t-mono">&lt;style&gt;</text>
+<text x="327" y="80" class="t t-s t-mono">  .boton { color: #fff; }</text>
+<text x="327" y="98" class="t t-s t-mono">&lt;/style&gt;</text>
+<text x="327" y="126" class="t t-s">Toda esa página, y solo esa.</text>
+<text x="610" y="24" class="t t-xs t-m">③ EN UN ARCHIVO APARTE</text>
+<rect x="610" y="36" width="270" height="110" rx="8" class="c-enl"/>
+<text x="622" y="62" class="t t-s t-mono k-enl">&lt;link rel="stylesheet"</text>
+<text x="622" y="80" class="t t-s t-mono k-enl">  href="css/estilos.css"&gt;</text>
+<text x="622" y="108" class="t t-s">Todas las páginas que lo enlazan.</text>
+<text x="622" y="126" class="t t-s t-b k-enl">La página de Rocío usa este.</text>
+<rect x="340" y="200" width="220" height="60" rx="8" class="c-enl"/>
+<text x="450" y="226" class="t t-s t-mono t-b k-enl" text-anchor="middle">css/estilos.css</text>
+<text x="450" y="244" class="t t-s" text-anchor="middle">un solo archivo</text>
+<rect x="40" y="290" width="200" height="44" rx="8" class="caja"/>
+<text x="140" y="317" class="t t-s t-mono" text-anchor="middle">index.html</text>
+<rect x="350" y="290" width="200" height="44" rx="8" class="caja"/>
+<text x="450" y="317" class="t t-s t-mono" text-anchor="middle">proyectos.html</text>
+<rect x="660" y="290" width="200" height="44" rx="8" class="caja"/>
+<text x="760" y="317" class="t t-s t-mono" text-anchor="middle">contacto.html</text>
+<path d="M140 288C140 260 250 240 338 236" class="ln" marker-end="url(#f04d2-a)"/>
+<path d="M450 288V262" class="ln" marker-end="url(#f04d2-a)"/>
+<path d="M760 288C760 260 650 240 562 236" class="ln" marker-end="url(#f04d2-a)"/>
+<text x="600" y="180" class="t t-s t-m">cambias un color una vez y llega a las tres;</text>
+<text x="600" y="196" class="t t-s t-m">el navegador lo descarga una vez y lo guarda</text>
+</svg></div><figcaption><b>Tres lugares para el CSS.</b> Arriba, tres recuadros con su código: en línea, con <code>style</code> en la etiqueta, que afecta a un solo elemento; en un elemento <code>style</code> dentro del <code>head</code>, que afecta a una página; y en un archivo aparte enlazado con <code>link</code>, el que usa Rocío. Abajo, el archivo <code>css/estilos.css</code> en el centro, con flechas desde <code>index.html</code>, <code>proyectos.html</code> y <code>contacto.html</code>: un solo cambio llega a las tres, y el navegador lo descarga una vez.</figcaption></figure><div class="prose"><p>Las etiquetas del HTML de este capítulo no cambian de estructura. Lo que reciben son <b>clases</b>: el atributo <code>class</code>, con un nombre que tú eliges y que el CSS usa para encontrarlas. El <code>header</code> ahora es <code>&lt;header class="cabecera"&gt;</code>, el menú es <code>&lt;ul class="menu"&gt;</code>, las habilidades son <code>&lt;ul class="etiquetas"&gt;</code> y el botón es <code>&lt;a class="boton"&gt;</code>. Los nombres describen qué es cada cosa, no cómo se ve: <code>boton</code> y no <code>rojo</code>, porque si un día el botón es verde, el nombre sigue siendo verdad.</p></div></section>
+<section><h2>Selectores: de tipo, de clase, de id, de atributo, combinadores y pseudoclases</h2><div class="prose"><p>El selector es la mitad de una regla: dice a quién se aplica. Hay muchos tipos, pero con estos seis se escribe casi cualquier página.</p><ul><li><b>De tipo</b> (<i>type selector</i>): el nombre de la etiqueta. <code>a</code> apunta a todos los enlaces; <code>body</code>, al cuerpo de la página. En la hoja de Rocío, <code>a { color: #b4472f; }</code> pone todos los enlaces en su color de acento.</li><li><b>De clase</b> (<i>class selector</i>): un punto y el nombre de la clase. <code>.boton</code> apunta a todo elemento con <code>class="boton"</code>. Un elemento puede tener varias clases separadas por espacios (<code>class="boton grande"</code>) y una clase puede estar en muchos elementos. Es el selector que más vas a usar.</li><li><b>De id</b> (<i>ID selector</i>): un numeral y el valor del atributo <code>id</code>. <code>#contenido</code> apunta al único elemento con <code>id="contenido"</code>. Un <code>id</code> no se repite en una página. Sirve para enlaces internos (el capítulo 8 lo usa para «Saltar al contenido»), pero para dar estilo conviene evitarlo, por una razón que verás en la cascada.</li><li><b>De atributo</b> (<i>attribute selector</i>): entre corchetes. <code>[href]</code> apunta a los elementos que tienen un <code>href</code>; <code>a[href^="mailto:"]</code>, a los enlaces que empiezan con <code>mailto:</code>. El capítulo 8 usa uno para marcar la página actual del menú.</li><li><b>Combinadores</b> (<i>combinators</i>): unen dos selectores para decir dónde está uno respecto del otro. El más usado es el espacio, el <b>combinador descendiente</b>: <code>.etiquetas li</code> apunta a los <code>li</code> que están dentro de algo con la clase <code>etiquetas</code>, y no a los demás <code>li</code> de la página. Hay otros, como <code>&gt;</code> (hijo directo) y <code>+</code> (el hermano que viene justo después).</li><li><b>Pseudoclases</b> (<i>pseudo-classes</i>): dos puntos y una palabra que describe un estado o una posición. <code>.boton:hover</code> apunta al botón cuando el ratón está encima; <code>li:first-child</code>, al primer <code>li</code> de su lista. En la hoja de Rocío, el botón se oscurece al pasar el ratón:</li></ul><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.boton:hover { background: #8f3824; }</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Hay además <b>pseudoelementos</b> (<i>pseudo-elements</i>), que se escriben con dos veces dos puntos (<code>::</code>) y apuntan a una parte de un elemento: <code>::before</code> y <code>::after</code> crean un adorno antes o después del contenido, y <code>::first-line</code> es la primera línea de un párrafo. El capítulo 6 usa <code>::before</code> para los puntos de la línea de tiempo.</p><p>Se pueden escribir varios selectores separados por comas, y la regla se aplica a todos. Así centra Rocío la cabecera, el contenido y el pie con una sola regla:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.cabecera,</span>
+<span class="ln">main,</span>
+<span class="ln">.pie {</span>
+<span class="ln">  width: min(100% - 2rem, 60rem);</span>
+<span class="ln">  margin-inline: auto;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La función <code>min()</code> elige el menor de los dos valores: todo el ancho menos 1 rem por lado, o 60 rem. En una pantalla ancha, gana 60 rem (960 píxeles) y el bloque queda centrado, porque <code>margin-inline: auto</code> reparte el sobrante a la izquierda y a la derecha. En un celular, gana el ancho completo menos el margen.</p></div></section>
+<section><h2>La cascada: origen, especificidad y orden</h2><div class="prose"><p>Tarde o temprano, dos reglas piden cosas distintas para el mismo elemento. Una dice que el enlace es rojizo y otra que es blanco. El elemento no puede ser de los dos colores, así que el navegador tiene que decidir. El mecanismo con el que decide se llama <b>cascada</b> (<i>cascade</i>), y le da nombre al lenguaje.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como un campeonato con desempates. Si dos equipos empatan en puntos, se mira la diferencia de goles; si empatan también ahí, los goles a favor; y si siguen empatados, el resultado entre ellos. Cada criterio solo se usa si el anterior empató. La cascada de CSS funciona igual, con cuatro criterios en orden.</p></div><div class="prose"><ol class="steps"><li><span><b>Origen e importancia.</b> Las reglas vienen de tres lugares: el navegador, que trae sus estilos de fábrica (por eso los enlaces son azules y el <code>body</code> tiene 8 píxeles de margen); quien usa el navegador, que puede pedir, por ejemplo, letra más grande; y tú, la <b>autora</b> o el <b>autor</b> de la página. Tus reglas les ganan a las del navegador. Una declaración con <code>!important</code> al final da vuelta ese orden y gana a casi todo; por eso se usa muy poco, solo como último recurso.</span></li><li><span><b>En línea o no.</b> Una declaración en el atributo <code>style</code> de la etiqueta le gana a cualquier regla de la hoja de estilos, tenga el selector que tenga.</span></li><li><span><b>Especificidad</b> (<i>specificity</i>): qué tan preciso es el selector. Lo explica el apartado siguiente.</span></li><li><span><b>Orden.</b> Si todo lo anterior empató, gana la regla que aparece última. Por eso el orden de los archivos y de las reglas dentro de un archivo importa.</span></li></ol></div><figure class="fig fig-flujo" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:760px" role="img" aria-label="La cascada como una serie de desempates, de arriba abajo. Dos reglas le dan un color distinto al mismo elemento. Paso uno, origen e importancia: los estilos del autor le ganan a los del navegador; una declaración con important da vuelta el orden. Si empatan, paso dos, estilo en línea: un atributo style le gana a cualquier selector. Si empatan, paso tres, especificidad: se comparan los tres números id, clase y tipo, como en un marcador. Si empatan, paso cuatro, orden: gana la que aparece última. A la derecha, el caso del botón de Rocío: punto presentacion a contra punto boton. Las dos son del autor, ninguna está en línea, y en especificidad gana punto presentacion a, cero uno uno contra cero uno cero, aunque punto boton venga después. El orden ni siquiera se mira.">
+<defs>
+<marker id="f04d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">DOS REGLAS CHOCAN: SE DESEMPATA EN ESTE ORDEN</text>
+<rect x="20" y="36" width="480" height="64" rx="8" class="c-red"/>
+<text x="36" y="60" class="t t-s t-b k-red">① Origen e importancia</text>
+<text x="36" y="80" class="t t-s">el autor (tú) le gana al navegador; <tspan class="t-mono">!important</tspan> da vuelta el orden</text>
+<path d="M60 100V122" class="ln" marker-end="url(#f04d3-a)"/><text x="70" y="116" class="t t-s t-m">si empatan</text>
+<rect x="20" y="124" width="480" height="64" rx="8" class="c-tra"/>
+<text x="36" y="148" class="t t-s t-b k-tra">② ¿En línea?</text>
+<text x="36" y="168" class="t t-s">un atributo <tspan class="t-mono">style="…"</tspan> le gana a cualquier selector</text>
+<path d="M60 188V210" class="ln" marker-end="url(#f04d3-a)"/><text x="70" y="204" class="t t-s t-m">si empatan</text>
+<rect x="20" y="212" width="480" height="64" rx="8" class="c-apl"/>
+<text x="36" y="236" class="t t-s t-b k-apl">③ Especificidad</text>
+<text x="36" y="256" class="t t-s">se comparan (id, clase, tipo) como un marcador</text>
+<path d="M60 276V298" class="ln" marker-end="url(#f04d3-a)"/><text x="70" y="292" class="t t-s t-m">si empatan</text>
+<rect x="20" y="300" width="480" height="64" rx="8" class="c-fis"/>
+<text x="36" y="324" class="t t-s t-b k-fis">④ Orden</text>
+<text x="36" y="344" class="t t-s">gana la que aparece última</text>
+<text x="540" y="24" class="t t-xs t-m">EL BOTÓN DE ROCÍO (ERRORES/ESPECIFICIDAD.HTML)</text>
+<rect x="540" y="36" width="340" height="64" rx="8" class="caja"/>
+<text x="554" y="60" class="t t-s t-mono">.presentacion a { color: #b4472f }</text>
+<text x="554" y="82" class="t t-s t-mono">.boton { color: #ffffff }</text>
+<text x="554" y="140" class="t t-s">① las dos son tuyas: empate</text>
+<text x="554" y="164" class="t t-s">② ninguna en línea: empate</text>
+<rect x="540" y="212" width="340" height="64" rx="8" class="c-apl"/>
+<text x="554" y="236" class="t t-s t-b">③ (0, 1, 1) contra (0, 1, 0)</text>
+<text x="554" y="256" class="t t-s">gana <tspan class="t-mono t-b">.presentacion a</tspan></text>
+<text x="554" y="326" class="t t-s t-m">④ no se llega a mirar: no importa que</text>
+<text x="554" y="344" class="t t-s t-m"><tspan class="t-mono">.boton</tspan> venga después</text>
+<text x="20" y="390" class="t t-s t-m">Simplificado: la especificación agrega las capas (@layer) y el ámbito, que este curso no usa.</text>
+</svg></div><figcaption><b>La cascada como una serie de desempates.</b> A la izquierda, cuatro pasos de arriba abajo, unidos por flechas que dicen «si empatan»: ① origen e importancia, ② en línea, ③ especificidad y ④ orden. A la derecha, el caso del botón de Rocío: <code>.presentacion a</code> contra <code>.boton</code>. Las dos son de la autora y ninguna está en línea, así que se empata en ① y ②. En ③ gana <code>.presentacion a</code>, con (0, 1, 1) contra (0, 1, 0), y el paso ④ ni siquiera se mira, aunque <code>.boton</code> venga después. Al pie, la aclaración: la especificación tiene un par de pasos más (las capas <code>@layer</code> y el ámbito) que este curso no usa.</figcaption></figure><div class="prose"><h3>La especificidad, como un marcador</h3><p>El navegador mide la especificidad de un selector con tres números, que se escriben así: (id, clase, tipo).</p><ul><li><b>id</b>: cuántos selectores de id tiene (<code>#contacto</code>).</li><li><b>clase</b>: cuántas clases, atributos y pseudoclases (<code>.boton</code>, <code>[href]</code>, <code>:hover</code>).</li><li><b>tipo</b>: cuántas etiquetas y pseudoelementos (<code>a</code>, <code>li</code>, <code>::before</code>).</li></ul><p>El asterisco <code>*</code>, que apunta a todo, no cuenta. Algunos ejemplos de la hoja de Rocío: <code>a</code> es (0, 0, 1); <code>.boton</code> es (0, 1, 0); <code>.etiquetas li</code> es (0, 1, 1); <code>.boton:hover</code> es (0, 2, 0).</p><p>Para comparar dos selectores, se mira <b>columna por columna, de izquierda a derecha</b>, como un marcador. Gana el que tiene más en la primera columna donde son distintos, y las demás ya no importan. Las columnas <b>no se suman</b>: un selector con un solo id, (1, 0, 0), le gana a uno con once clases, (0, 11, 0). Por eso conviene no dar estilo con ids: una regla con id es muy difícil de vencer, y para cambiarla después terminas escribiendo otra con más ids o con <code>!important</code>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:740px" role="img" aria-label="La especificidad como un marcador de tres columnas: id, clase y tipo. Se compara de izquierda a derecha y gana el que tiene más en la primera columna donde difieren; nunca se suman las columnas. Ejemplos: a, cero cero uno. main a, cero cero dos. punto boton, cero uno cero. punto presentacion a, cero uno uno. punto etiquetas li dos puntos hover, cero dos uno, porque las pseudoclases y los atributos cuentan como clase. numeral contacto, uno cero cero. Un solo id le gana a cualquier cantidad de clases: once clases, cero once cero, pierden contra uno cero cero. Al pie, qué cuenta en cada columna: id cuenta los numerales; clase cuenta clases, atributos entre corchetes y pseudoclases; tipo cuenta etiquetas y pseudoelementos. El asterisco no cuenta.">
+<text x="20" y="24" class="t t-xs t-m">EL MARCADOR (ID, CLASE, TIPO)</text>
+<rect x="20" y="36" width="560" height="34" rx="6" class="caja"/>
+<text x="36" y="58" class="t t-s t-b">selector</text>
+<text x="396" y="58" class="t t-s t-b k-warm" text-anchor="middle">id</text>
+<text x="456" y="58" class="t t-s t-b k-apl" text-anchor="middle">clase</text>
+<text x="516" y="58" class="t t-s t-b k-red" text-anchor="middle">tipo</text>
+<g class="t t-s t-mono">
+<text x="36" y="96">a</text>
+<text x="36" y="126">main a</text>
+<text x="36" y="156">.boton</text>
+<text x="36" y="186">.presentacion a</text>
+<text x="36" y="216">.etiquetas li:hover</text>
+<text x="36" y="246">#contacto</text>
+</g>
+<g class="t t-mono t-b" text-anchor="middle">
+<text x="396" y="96" class="t-m">0</text><text x="456" y="96" class="t-m">0</text><text x="516" y="96" class="k-red">1</text>
+<text x="396" y="126" class="t-m">0</text><text x="456" y="126" class="t-m">0</text><text x="516" y="126" class="k-red">2</text>
+<text x="396" y="156" class="t-m">0</text><text x="456" y="156" class="k-apl">1</text><text x="516" y="156" class="t-m">0</text>
+<text x="396" y="186" class="t-m">0</text><text x="456" y="186" class="k-apl">1</text><text x="516" y="186" class="k-red">1</text>
+<text x="396" y="216" class="t-m">0</text><text x="456" y="216" class="k-apl">2</text><text x="516" y="216" class="k-red">1</text>
+<text x="396" y="246" class="k-warm">1</text><text x="456" y="246" class="t-m">0</text><text x="516" y="246" class="t-m">0</text>
+</g>
+<path d="M20 108H580M20 138H580M20 168H580M20 198H580M20 228H580" class="ln" style="opacity:.5"/>
+<text x="560" y="96" class="t t-s t-m" text-anchor="end">↓</text>
+<text x="600" y="96" class="t t-s t-m">más débil</text>
+<text x="600" y="246" class="t t-s t-m">más fuerte</text>
+<rect x="620" y="120" width="260" height="110" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="634" y="144" class="t t-s t-b k-warm">No se suman las columnas</text>
+<text x="634" y="166" class="t t-s">Se compara de izquierda a</text>
+<text x="634" y="184" class="t t-s">derecha, como un marcador:</text>
+<text x="634" y="206" class="t t-s t-mono">(1, 0, 0) &gt; (0, 11, 0)</text>
+<text x="634" y="222" class="t t-s">un id le gana a once clases</text>
+<text x="20" y="290" class="t t-xs t-m">QUÉ CUENTA EN CADA COLUMNA</text>
+<rect x="20" y="302" width="270" height="62" rx="8" class="caja"/>
+<text x="34" y="324" class="t t-s t-b k-warm">id</text>
+<text x="34" y="344" class="t t-s"><tspan class="t-mono">#contacto</tspan></text>
+<rect x="310" y="302" width="290" height="62" rx="8" class="c-apl"/>
+<text x="324" y="324" class="t t-s t-b k-apl">clase</text>
+<text x="324" y="344" class="t t-s"><tspan class="t-mono">.boton  [href]  :hover</tspan></text>
+<rect x="620" y="302" width="260" height="62" rx="8" class="c-red"/>
+<text x="634" y="324" class="t t-s t-b k-red">tipo</text>
+<text x="634" y="344" class="t t-s"><tspan class="t-mono">a  li  ::before</tspan> · <tspan class="t-mono">*</tspan> no cuenta</text>
+</svg></div><figcaption><b>La especificidad como un marcador de tres columnas.</b> Una tabla con seis selectores, del más débil al más fuerte: <code>a</code> (0, 0, 1), <code>main a</code> (0, 0, 2), <code>.boton</code> (0, 1, 0), <code>.presentacion a</code> (0, 1, 1), <code>.etiquetas li:hover</code> (0, 2, 1) y <code>#contacto</code> (1, 0, 0). A la derecha, el recuadro de la regla de oro: no se suman las columnas, un id le gana a once clases. Abajo, qué cuenta en cada columna.</figcaption></figure><div class="prose"><h3>Un choque real: el botón que desapareció</h3><p>La carpeta del capítulo trae una página rota a propósito, <code>errores/especificidad.html</code>. Es la presentación de Rocío con una regla más, escrita con buena intención: que los enlaces de la presentación vayan en el color de acento.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.presentacion a { color: #b4472f; }   /* (0, 1, 1) */</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El problema es que el botón «Escríbeme para un encargo» también es un enlace dentro de la presentación. Su regla, <code>.boton</code>, le pone letra blanca y fondo rojizo, pero tiene especificidad (0, 1, 0). Las dos empatan en la columna de id; en la de clase, empatan con 1; en la de tipo, <code>.presentacion a</code> tiene 1 y <code>.boton</code> tiene 0. Gana <code>.presentacion a</code>, y el texto del botón queda rojizo sobre fondo rojizo: el botón parece vacío.</p><p>Fíjate en algo más. En esa página, la regla nueva está en un <code>style</code> del <code>head</code>, <b>antes</b> del <code>link</code> a <code>estilos.css</code>. Si decidiera el orden, ganaría <code>.boton</code>, que viene después. Pero el orden es el último desempate, y aquí no se llega a usar.</p><p>¿Cómo se arregla? Hay varias formas, y todas bajan la especificidad o la igualan. La más limpia es no escribir <code>.presentacion a</code>: si los enlaces de la presentación necesitan un color, se les pone una clase propia. Es el patrón de este capítulo: <b>clases y especificidad baja</b>, para que gane la regla que esperas y el orden del archivo se pueda leer de arriba abajo.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inspector de especificidad: escribe dos selectores y mira cuál gana y por qué</h3></div><p class="hint">Dos reglas que le dan color al mismo elemento de la página de Rocío. Escribe cualquier selector en cada una: el laboratorio calcula su especificidad (id, clase, tipo), comprueba si se aplica al elemento elegido y explica, paso a paso, cuál gana. Prueba también <code>!important</code>, cambia el orden de las reglas y elige otro elemento. Abajo, la página de Rocío con las dos reglas puestas de verdad: el color que ves lo eligió tu navegador. Empieza con el caso de la página rota: <code>.presentacion a</code> contra <code>.boton</code>.</p><style>
+[id="04-lab-1"] .c04a-reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:10px}
+[id="04-lab-1"] .c04a-regla{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0;display:grid;gap:6px}
+[id="04-lab-1"] .c04a-regla.c04a-gana{border-color:var(--good);box-shadow:0 0 0 2px var(--good-soft)}
+[id="04-lab-1"] .c04a-regla.c04a-pierde{border-color:var(--warm)}
+[id="04-lab-1"] .c04a-regla h4{margin:0;font:700 .9rem var(--f-display)}
+[id="04-lab-1"] .c04a-regla label{display:grid;gap:3px;font:600 .8rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] .c04a-regla input[type=text],[id="04-lab-1"] .c04a-regla select,[id="04-lab-1"] .c04a-obj select{font:500 .85rem var(--f-mono);padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+[id="04-lab-1"] .c04a-marc{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}
+[id="04-lab-1"] .c04a-marc div{border:1px solid var(--line);border-radius:6px;padding:2px 0;background:var(--paper)}
+[id="04-lab-1"] .c04a-marc b{display:block;font:700 1.25rem var(--f-mono)}
+[id="04-lab-1"] .c04a-marc span{font:600 .66rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="04-lab-1"] .c04a-marc div.c04a-dec{border-color:var(--accent);background:var(--accent-soft)}
+[id="04-lab-1"] .c04a-estado{font:600 .8rem var(--f-body)}
+[id="04-lab-1"] .c04a-estado.c04a-no{color:var(--muted)}
+[id="04-lab-1"] .c04a-estado.c04a-err{color:var(--warm)}
+[id="04-lab-1"] .c04a-obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;align-items:end;margin-top:10px}
+[id="04-lab-1"] .c04a-obj label{display:grid;gap:3px;font:600 .8rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] iframe.c04a-vista{width:100%;height:280px;border:1px solid var(--line);border-radius:8px;background:#fffaf5;margin-top:10px}
+[id="04-lab-1"] .c04a-regla label.c04a-chk{font:500 .82rem var(--f-display);display:flex;gap:6px;align-items:center;color:var(--ink)!important}
+[id="04-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<p class="hint">En esta copia de la página, el botón lleva además <code>id="escribeme"</code>, para que puedas probar un selector de id. Solo estas dos reglas dan color a los textos: si ninguna se aplica, queda el color de fábrica del navegador.</p>
+<div class="c04a-reglas">
+  <div class="c04a-regla" id="c04a-ra">
+    <h4>Regla A (va primero)</h4>
+    <label>Selector<input type="text" id="c04a-sa" value=".presentacion a" spellcheck="false" autocomplete="off"></label>
+    <label>color<select id="c04a-ca"><option value="#b4472f">#b4472f (rojizo)</option><option value="#ffffff">#ffffff (blanco)</option><option value="#1f5fa8">#1f5fa8 (azul)</option><option value="#2e7d32">#2e7d32 (verde)</option></select></label>
+    <label class="c04a-chk"><input type="checkbox" id="c04a-ia"> con <code>!important</code></label>
+    <div class="c04a-marc" id="c04a-ma"></div>
+    <div class="c04a-estado" id="c04a-ea"></div>
+  </div>
+  <div class="c04a-regla" id="c04a-rb">
+    <h4>Regla B (va después)</h4>
+    <label>Selector<input type="text" id="c04a-sb" value=".boton" spellcheck="false" autocomplete="off"></label>
+    <label>color<select id="c04a-cb"><option value="#ffffff">#ffffff (blanco)</option><option value="#b4472f">#b4472f (rojizo)</option><option value="#1f5fa8">#1f5fa8 (azul)</option><option value="#2e7d32">#2e7d32 (verde)</option></select></label>
+    <label class="c04a-chk"><input type="checkbox" id="c04a-ib"> con <code>!important</code></label>
+    <div class="c04a-marc" id="c04a-mb"></div>
+    <div class="c04a-estado" id="c04a-eb"></div>
+  </div>
+</div>
+<div class="c04a-obj">
+  <label>Elemento que miras
+    <select id="c04a-obj">
+      <option value="boton">el botón «Escríbeme para un encargo»</option>
+      <option value="h1">el título «Rocío Andrade»</option>
+      <option value="oficio">el oficio (p.oficio)</option>
+      <option value="menu">el enlace «Proyectos» del menú</option>
+    </select></label>
+  <div class="btns"><button type="button" id="c04a-orden">Cambiar el orden de A y B</button><button type="button" id="c04a-caso">Volver al caso del capítulo</button></div>
+</div>
+<div class="readout texto" id="c04a-out" aria-live="polite"></div>
+<iframe class="c04a-vista" id="c04a-vista" title="La página de Rocío con las dos reglas"></iframe></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Panel Estilos: la regla tachada y la regla que le ganó</h3></div><p>Vas a abrir la página rota del capítulo y a encontrar, en el panel Estilos (<i>Styles</i>), qué regla perdió y por qué. Necesitas la carpeta <code>cap04_css_cascada_y_caja/</code> del proyecto y Chrome o Edge.</p><ol class="steps"><li><span>Abre <code>cap04_css_cascada_y_caja/errores/especificidad.html</code> con doble clic. El botón de la presentación parece un rectángulo vacío.</span></li><li><span>Haz clic derecho sobre el botón y elige «Inspeccionar». Se abren las DevTools con el enlace <code>&lt;a class="boton"&gt;</code> elegido en el panel Elementos.</span></li><li><span>En la pestaña Estilos, busca la propiedad <code>color</code>. Aparece en varias reglas. Anota de qué archivo y línea viene cada una (se ve a la derecha de cada regla) y cuál está tachada.</span></li><li><span>Pasa el ratón sobre el selector <code>.presentacion a</code> y luego sobre <code>.boton</code>. Chrome muestra un recuadro con la especificidad de cada uno.</span></li><li><span>Desmarca la casilla que aparece al pasar el ratón junto a <code>color: #b4472f</code> en la regla <code>.presentacion a</code>. Mira el botón. Vuelve a marcarla.</span></li></ol><p><b>Qué observar:</b> arriba está <code>.presentacion a</code>, que viene de <code>especificidad.html</code> (el <code>style</code> de la línea 16), con <code>color: #b4472f</code> sin tachar. Más abajo, <code>.boton</code>, de <code>estilos.css</code> (línea 68), con <code>color: #ffffff</code> tachado, y más abajo todavía <code>a</code>, de <code>estilos.css</code> (línea 21), también tachado. La última, rotulada <i>user agent stylesheet</i>, es la regla de fábrica del navegador, que también pierde. La especificidad es (0, 1, 1) para la primera y (0, 1, 0) para <code>.boton</code>: gana la más específica, aunque <code>estilos.css</code> se cargue después. Al desmarcar la declaración, gana <code>.boton</code> y el texto aparece en blanco. Ese cambio vive solo en tu navegador: al recargar, vuelve el error.</p></div></section>
+<section><h2>Herencia</h2><div class="prose"><p>Algunas propiedades pasan de padres a hijos sin que nadie lo pida. En la hoja de Rocío, el color del texto se escribe una sola vez, en el <code>body</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">body {</span>
+<span class="ln">  margin: 0;</span>
+<span class="ln">  color: #2b2522;</span>
+<span class="ln">  background: #fffaf5;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y sin embargo, los títulos, los párrafos, las fechas y el pie salen en ese color. Es la <b>herencia</b> (<i>inheritance</i>): si un elemento no tiene ninguna regla para una propiedad heredable, toma el valor de su padre, que a su vez lo tomó del suyo, hasta llegar a alguien que la tenga.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como el apellido. Nadie tiene que anotar el apellido de cada hijo en una lista aparte: se hereda de los padres. Pero no todo se hereda: el corte de pelo de la madre no pasa a los hijos. En CSS es igual: se heredan algunas propiedades, no todas.</p></div><div class="prose"><p>La regla práctica: <b>se heredan las propiedades del texto y no las de la caja</b>. Se heredan <code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>, <code>text-align</code> y <code>list-style</code>, entre otras. No se heredan <code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>, <code>width</code> ni <code>display</code>. Tiene sentido: si el borde se heredara, cada párrafo dentro de una tarjeta con borde tendría su propio borde.</p><p>Dos detalles. Primero, una regla directa siempre le gana a la herencia, por baja que sea su especificidad: los enlaces no salen en el color del <code>body</code> porque el navegador tiene su propia regla para <code>a</code> (los pinta de azul) y la hoja de Rocío los pone rojizos. Segundo, hay cuatro palabras que sirven como valor de cualquier propiedad para forzar el comportamiento: <code>inherit</code> (toma el valor del padre), <code>initial</code> (el valor de fábrica de la propiedad), <code>unset</code> (hereda si la propiedad es de las que se heredan; si no, usa el de fábrica) y <code>revert</code> (vuelve a lo que diría el navegador). El botón de Rocío usa una parecida: <code>font: inherit</code> hace que el botón use la misma letra que el texto que lo rodea.</p></div><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:760px" role="img" aria-label="La herencia en el árbol de la página de Rocío. Arriba, body, con color 2b2522 y un borde de ejemplo. El color baja por las ramas: main, la section Experiencia, el article y el párrafo de las fechas lo heredan, y en la pestaña Calculado aparece como heredado de body. El borde no baja: ningún hijo lo recibe. A la derecha, dos listas. Se heredan, sobre todo, las propiedades del texto: color, font-family, font-size, line-height, text-align y list-style. No se heredan las de la caja: margin, padding, border, background, width y display. Al pie, cuatro palabras para forzar: inherit, initial, unset y revert.">
+<defs>
+<marker id="f04d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="150" y="20" width="240" height="56" rx="8" class="c-red" style="stroke-width:3"/>
+<text x="164" y="42" class="t t-s t-mono t-b k-red">body</text>
+<text x="164" y="62" class="t t-s t-mono">color: #2b2522; <tspan class="k-warm">border…</tspan></text>
+<path d="M270 76V104" class="ln" marker-end="url(#f04d5-a)"/>
+<rect x="190" y="106" width="160" height="34" rx="8" class="caja"/>
+<text x="204" y="128" class="t t-s t-mono">main</text>
+<text x="300" y="128" class="t t-s k-red">color ✓</text>
+<path d="M270 140V160" class="ln" marker-end="url(#f04d5-a)"/>
+<rect x="190" y="162" width="160" height="34" rx="8" class="caja"/>
+<text x="204" y="184" class="t t-s t-mono">section</text>
+<text x="300" y="184" class="t t-s k-red">color ✓</text>
+<path d="M270 196V216" class="ln" marker-end="url(#f04d5-a)"/>
+<rect x="190" y="218" width="160" height="34" rx="8" class="caja"/>
+<text x="204" y="240" class="t t-s t-mono">article</text>
+<text x="300" y="240" class="t t-s k-red">color ✓</text>
+<path d="M270 252V272" class="ln" marker-end="url(#f04d5-a)"/>
+<rect x="150" y="274" width="240" height="40" rx="8" class="c-red"/>
+<text x="164" y="299" class="t t-s t-mono">p.fechas</text>
+<text x="250" y="299" class="t t-s">color heredado de body</text>
+<text x="20" y="128" class="t t-s k-warm">borde ✗</text>
+<text x="20" y="146" class="t t-s t-m">no baja a</text>
+<text x="20" y="162" class="t t-s t-m">ningún hijo</text>
+<path d="M150 50C100 60 80 90 70 110" class="ln ln-d"/>
+<rect x="450" y="20" width="430" height="130" rx="8" class="c-enl"/>
+<text x="464" y="44" class="t t-s t-b k-enl">Se heredan: las del texto</text>
+<text x="464" y="70" class="t t-s t-mono">color  font-family  font-size</text>
+<text x="464" y="92" class="t t-s t-mono">line-height  text-align  list-style</text>
+<text x="464" y="120" class="t t-s">Por eso basta escribirlas una vez en <tspan class="t-mono">body</tspan>.</text>
+<text x="464" y="138" class="t t-s t-m">Excepción: los enlaces traen su propio color del navegador.</text>
+<rect x="450" y="164" width="430" height="110" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="464" y="188" class="t t-s t-b k-warm">No se heredan: las de la caja</text>
+<text x="464" y="214" class="t t-s t-mono">margin  padding  border</text>
+<text x="464" y="236" class="t t-s t-mono">background  width  display</text>
+<text x="464" y="262" class="t t-s">Si se heredaran, cada hijo repetiría el borde del padre.</text>
+<text x="20" y="352" class="t t-s">Para forzar: <tspan class="t-mono t-b">inherit</tspan> (copia del padre), <tspan class="t-mono t-b">initial</tspan> (valor de fábrica), <tspan class="t-mono t-b">unset</tspan> (hereda si es del texto; si no, de fábrica) y <tspan class="t-mono t-b">revert</tspan> (lo del navegador).</text>
+</svg></div><figcaption><b>La herencia en el árbol de la página.</b> A la izquierda, una rama del árbol de la página de Rocío: <code>body</code>, con su <code>color</code>, y debajo <code>main</code>, <code>section</code>, <code>article</code> y el párrafo <code>p.fechas</code>. El color baja por toda la rama, con una marca en cada nivel; un borde de ejemplo en el <code>body</code> no baja a ningún hijo. A la derecha, dos listas: se heredan las propiedades del texto (<code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>, <code>text-align</code>, <code>list-style</code>); no se heredan las de la caja (<code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>, <code>width</code>, <code>display</code>). Al pie, las cuatro palabras para forzar: <code>inherit</code>, <code>initial</code>, <code>unset</code> y <code>revert</code>.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Pestaña Calculado: el valor final de una propiedad heredada y de dónde viene</h3></div><p>Vas a buscar, en la pestaña Calculado (<i>Computed</i>), el color final de un texto que no tiene ninguna regla de color propia, y a seguirlo hasta la regla de donde viene.</p><ol class="steps"><li><span>Abre <code>cap04_css_cascada_y_caja/index.html</code> con doble clic y abre las DevTools con F12.</span></li><li><span>En el panel Elementos, elige el párrafo de fechas del primer trabajo: <code>&lt;p class="fechas"&gt;</code>, el que dice «marzo de 2022 a hoy». Una forma rápida es hacer clic derecho sobre ese texto en la página y elegir «Inspeccionar».</span></li><li><span>En la pestaña Estilos, baja hasta encontrar el bloque «Heredado de body» (<i>Inherited from body</i>). Mira qué propiedades tiene y cuáles se ven en gris.</span></li><li><span>Cambia a la pestaña Calculado. Marca la casilla Mostrar todo (<i>Show all</i>) y escribe <code>color</code> en el filtro. Despliega la propiedad con la flecha.</span></li><li><span>Repite con el párrafo del pie (<code>&lt;footer class="pie"&gt;</code>, el texto «© 2026 Rocío Andrade…») y la propiedad <code>font-size</code>.</span></li></ol><p><b>Qué observar:</b> el párrafo de fechas no tiene ninguna regla de color, y aun así su color calculado es <code>rgb(43, 37, 34)</code>, que es <code>#2b2522</code> escrito de otra forma. Al desplegarlo, Calculado dice que viene de la regla <code>body</code> de <code>estilos.css</code>. En Estilos, dentro de «Heredado de body», <code>color</code> se ve normal, pero <code>margin</code> y <code>background</code> aparecen en gris: están en esa regla, pero no se heredan. En el pie, el párrafo tiene un <code>font-size</code> calculado de <code>14.4px</code>: lo hereda de <code>.pie</code>, que pide <code>0.9rem</code> (0,9 × 16 = 14,4 píxeles).</p></div></section>
+<section><h2>El modelo de caja: contenido, relleno, borde y margen, y <code>box-sizing</code></h2><div class="prose"><p>Para el navegador, <b>cada elemento es una caja</b> rectangular. Un párrafo es una caja, un título es una caja, un enlace es una caja, aunque no se vea su contorno. Y cada caja tiene cuatro capas, de adentro hacia afuera. Es el <b>modelo de caja</b> (<i>box model</i>).</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un cuadro colgado en la pared. Está la lámina, que es lo que importa. Alrededor, el paspartú, el cartón blanco que le da aire. Después, el marco. Y entre ese cuadro y el de al lado, un espacio de pared vacía. Cada elemento de una página tiene esas mismas cuatro capas.</p></div><div class="prose"><ol class="steps"><li><span><b>El contenido</b> (<i>content</i>): el texto o la imagen. Es la lámina.</span></li><li><span><b>El relleno</b> (<i>padding</i>): espacio entre el contenido y el borde, del mismo fondo que la caja. Es el paspartú.</span></li><li><span><b>El borde</b> (<i>border</i>): la línea alrededor, que puede tener grosor, estilo y color, o no existir. Es el marco.</span></li><li><span><b>El margen</b> (<i>margin</i>): espacio transparente por fuera del borde, que separa la caja de sus vecinas. Es la pared entre cuadros.</span></li></ol><p>Las cuatro se pueden fijar por lado: <code>padding-top</code>, <code>padding-right</code>, <code>padding-bottom</code> y <code>padding-left</code>, y lo mismo con <code>margin</code> y <code>border</code>. O todas a la vez, con una propiedad abreviada: <code>padding: 1rem</code> es 1 rem por los cuatro lados; <code>padding: 0.75rem 1.25rem</code> es arriba y abajo, y luego a los lados. Las habilidades de Rocío son cajas pequeñas con las cuatro capas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.etiquetas li {</span>
+<span class="ln">  display: inline-block;</span>
+<span class="ln">  margin: 0 0.5rem 0.5rem 0;    /* arriba, derecha, abajo, izquierda */</span>
+<span class="ln">  padding: 0.25rem 0.75rem;</span>
+<span class="ln">  border: 1px solid #eadfd6;</span>
+<span class="ln">  background: #ffffff;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><h3>¿Cuánto mide una caja?</h3><p>Aquí está la trampa más famosa del CSS. Si escribes <code>width: 256px</code> en una caja con 16 píxeles de relleno y 1 de borde, ¿cuánto mide de ancho? Depende de la propiedad <b><code>box-sizing</code></b>.</p><ul><li>Con <b><code>content-box</code></b>, el valor por omisión, <code>width</code> es solo el contenido. El relleno y el borde se suman por fuera: 256 + 16 + 16 + 1 + 1 = <b>290 píxeles</b>. La caja ocupa más de lo que escribiste.</li><li>Con <b><code>border-box</code></b>, <code>width</code> incluye el relleno y el borde. La caja mide <b>256 píxeles</b>, y al contenido le quedan 256 − 32 − 2 = 222.</li></ul><p>En ninguno de los dos casos el margen entra en la cuenta: siempre va por fuera.</p></div><figure class="fig fig-esquema" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:760px" role="img" aria-label="El modelo de caja de una tarjeta. Cuatro rectángulos uno dentro de otro: en el centro, el contenido; alrededor, el relleno, padding, de 16 píxeles por lado; después, el borde, border, de 1 píxel; y por fuera, el margen, margin, de 24 píxeles, que es espacio transparente entre cajas. A la derecha, la cuenta del ancho con las dos formas de medir. Con box-sizing content-box, el valor por omisión, width de 256 es solo el contenido y la caja ocupa 256 más 32 más 2: 290 píxeles. Con box-sizing border-box, el que usa la página de Rocío, width de 256 incluye relleno y borde: la caja ocupa 256 y al contenido le quedan 222.">
+<text x="20" y="24" class="t t-xs t-m">LAS CUATRO CAPAS (WIDTH 256 PX, PADDING 16, BORDER 1, MARGIN 24)</text>
+<rect x="20" y="40" width="440" height="300" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-dasharray:5 4"/>
+<text x="32" y="58" class="t t-s t-b k-fis">margin 24</text>
+<rect x="64" y="70" width="352" height="240" style="fill:var(--c-apl);stroke:var(--c-apl)"/>
+<text x="414" y="64" class="t t-s t-b k-apl" text-anchor="end">border 1</text>
+<rect x="66" y="72" width="348" height="236" style="fill:var(--c-enl-s);stroke:none"/>
+<text x="76" y="90" class="t t-s t-b k-enl">padding 16</text>
+<rect x="100" y="104" width="280" height="170" style="fill:var(--c-red-s);stroke:var(--c-red)"/>
+<text x="240" y="184" class="t t-b k-red" text-anchor="middle">contenido</text>
+<text x="240" y="204" class="t t-s" text-anchor="middle">el texto y las imágenes</text>
+<path d="M66 290H100" class="ln"/><text x="70" y="302" class="t t-xs k-enl">16</text>
+<path d="M20 350H460" class="ln"/>
+<text x="240" y="370" class="t t-s t-m" text-anchor="middle">el margen es espacio transparente: separa esta caja de las vecinas</text>
+<text x="500" y="24" class="t t-xs t-m">¿CUÁNTO MIDE DE ANCHO?</text>
+<rect x="500" y="40" width="380" height="140" rx="8" class="caja"/>
+<text x="514" y="64" class="t t-s t-b"><tspan class="t-mono">box-sizing: content-box</tspan> (por omisión)</text>
+<text x="514" y="88" class="t t-s"><tspan class="t-mono">width</tspan> = solo el contenido = 256</text>
+<text x="514" y="112" class="t t-s t-mono">256 + 16 + 16 + 1 + 1 = 290 px</text>
+<rect x="514" y="126" width="290" height="14" class="c-apl"/>
+<rect x="514" y="146" width="256" height="14" class="c-red"/>
+<text x="514" y="174" class="t t-s t-m">la caja ocupa más de lo que escribiste</text>
+<rect x="500" y="196" width="380" height="140" rx="8" class="c-enl"/>
+<text x="514" y="220" class="t t-s t-b"><tspan class="t-mono">box-sizing: border-box</tspan> (Rocío)</text>
+<text x="514" y="244" class="t t-s"><tspan class="t-mono">width</tspan> = contenido + relleno + borde</text>
+<text x="514" y="268" class="t t-s t-mono">256 − 32 − 2 = 222 px de contenido</text>
+<rect x="514" y="282" width="256" height="14" class="c-apl"/>
+<rect x="531" y="302" width="222" height="14" class="c-red"/>
+<text x="514" y="330" class="t t-s t-m">la caja ocupa justo lo que escribiste</text>
+<text x="500" y="370" class="t t-s t-m">El margen nunca entra en <tspan class="t-mono">width</tspan>, con ninguna de las dos.</text>
+</svg></div><figcaption><b>El modelo de caja de una tarjeta.</b> A la izquierda, cuatro rectángulos uno dentro de otro: el contenido en el centro; el relleno de 16 píxeles; el borde de 1 píxel; y por fuera, rayado, el margen de 24 píxeles. A la derecha, la cuenta del ancho con <code>width: 256px</code>. Con <code>content-box</code>, la caja visible mide 290 píxeles, con dos barras que muestran la diferencia. Con <code>border-box</code>, mide 256 y el contenido se queda con 222. Al pie: el margen nunca entra en <code>width</code>.</figcaption></figure><div class="prose"><p>Con <code>content-box</code>, cada vez que agregas relleno o borde tienes que restar a mano. Dos columnas de 50 % con un poco de relleno ya no caben una al lado de la otra. Por eso casi todas las páginas modernas empiezan con la misma regla, y la de Rocío también:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">*,</span>
+<span class="ln">*::before,</span>
+<span class="ln">*::after {</span>
+<span class="ln">  box-sizing: border-box;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El selector <code>*</code> apunta a todos los elementos, y <code>*::before</code> y <code>*::after</code>, a sus adornos. Con esta regla, el ancho que escribes es el ancho que ocupa la caja.</p><h3>Márgenes que se juntan</h3><p>Un detalle que sorprende al principio: cuando dos bloques quedan uno encima del otro, <b>sus márgenes verticales no se suman, se juntan</b> (<i>margin collapsing</i>). Si un párrafo tiene 16 píxeles de margen abajo y el siguiente tiene 16 arriba, entre los dos hay 16, no 32. Gana el mayor. Pasa solo con los márgenes de arriba y abajo de los bloques, nunca con los de los lados. Si alguna vez un espacio vertical te parece más chico de lo que pediste, probablemente sea esto.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La caja por dentro: mueve el relleno, el borde y el margen y mira el tamaño final</h3></div><p class="hint">Una tarjeta de proyecto de Rocío dibujada con CSS de verdad: el contenido, el relleno, el borde y el margen, cada uno de su color. Mueve el ancho, el relleno, el borde y el margen, y cambia entre <code>content-box</code> y <code>border-box</code>. Abajo, tres cifras que mide tu navegador sobre la caja dibujada: el ancho del contenido, el de borde a borde y el lugar que ocupa con el margen. Empieza con los valores de la figura (256, 16, 1 y 24) y compara las dos formas de medir.</p><style>
+[id="04-lab-2"] .c04b-esc{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow-x:auto}
+[id="04-lab-2"] .c04b-margen{display:inline-block;vertical-align:top;background:repeating-linear-gradient(45deg,var(--c-fis-s),var(--c-fis-s) 6px,transparent 6px,transparent 12px);outline:1.5px dashed var(--c-fis)}
+[id="04-lab-2"] .c04b-caja{display:block;border-style:solid;border-color:var(--c-apl);background:var(--c-enl-s);background-clip:border-box;color:var(--ink);font:500 .88rem/1.45 var(--f-body)}
+[id="04-lab-2"] .c04b-cont{background:var(--c-red-s);outline:1px dashed var(--c-red);min-height:2.5em}
+[id="04-lab-2"] .c04b-cont h5{margin:0 0 .2em;font:700 1rem var(--f-display)}
+[id="04-lab-2"] .c04b-cont p{margin:0}
+[id="04-lab-2"] .c04b-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .8rem var(--f-display);margin-top:6px}
+[id="04-lab-2"] .c04b-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+[id="04-lab-2"] .c04b-cuenta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}
+[id="04-lab-2"] .c04b-cuenta div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card)}
+[id="04-lab-2"] .c04b-cuenta b{display:block;font:700 1.2rem var(--f-mono)}
+[id="04-lab-2"] .c04b-cuenta span{font:500 .74rem var(--f-body);color:var(--muted)}
+[id="04-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="btns" id="c04b-bs" role="group" aria-label="box-sizing">
+  <button type="button" data-v="content-box" aria-pressed="false">box-sizing: content-box (por omisión)</button>
+  <button type="button" data-v="border-box" aria-pressed="true">box-sizing: border-box (Rocío)</button>
+</div>
+<div class="ctls" style="margin-top:10px">
+  <label class="ctl">width <output id="c04b-ow">256 px</output><input type="range" id="c04b-w" min="120" max="320" step="4" value="256"></label>
+  <label class="ctl">padding <output id="c04b-op">16 px</output><input type="range" id="c04b-p" min="0" max="48" step="1" value="16"></label>
+  <label class="ctl">border <output id="c04b-ob">1 px</output><input type="range" id="c04b-b" min="0" max="20" step="1" value="1"></label>
+  <label class="ctl">margin <output id="c04b-om">24 px</output><input type="range" id="c04b-m" min="0" max="48" step="1" value="24"></label>
+</div>
+<div class="c04b-esc"><div class="c04b-margen" id="c04b-margen"><div class="c04b-caja" id="c04b-caja"><div class="c04b-cont" id="c04b-cont"><h5>Mercado de flores</h5><p>2025 · Cartel. El cartel de un mercado de flores de barrio.</p></div></div></div></div>
+<div class="c04b-ley" aria-hidden="true"><span><i style="background:var(--c-red-s);outline:1px dashed var(--c-red)"></i>contenido</span><span><i style="background:var(--c-enl-s)"></i>relleno (padding)</span><span><i style="background:var(--c-apl)"></i>borde (border)</span><span><i style="background:var(--c-fis-s);outline:1px dashed var(--c-fis)"></i>margen (margin)</span></div>
+<div class="c04b-cuenta" id="c04b-cuenta"></div>
+<div class="readout texto" id="c04b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>El diagrama de caja de las DevTools: cambia el relleno y el margen con el ratón</h3></div><p>Vas a mirar las cuatro capas de una tarjeta real de la página de Rocío y a cambiarlas en vivo, sin tocar el archivo.</p><ol class="steps"><li><span>Abre <code>cap04_css_cascada_y_caja/proyectos.html</code> con doble clic y abre las DevTools con F12.</span></li><li><span>En el panel Elementos, elige el <code>&lt;div class="tarjeta-texto"&gt;</code> de la primera tarjeta («Cuentos del río»). Al pasar el ratón sobre él, la página pinta el contenido en celeste, el relleno en verde y el margen en naranja.</span></li><li><span>Ve a la pestaña Calculado. Arriba está el diagrama de caja, con cuatro rectángulos: <i>margin</i>, <i>border</i>, <i>padding</i> y, en el centro, el ancho por el alto del contenido. Anota los números.</span></li><li><span>Haz doble clic en el número del relleno de la izquierda, escribe <code>32</code> y pulsa Enter. Mira cómo cambian el diagrama y la tarjeta.</span></li><li><span>Elige ahora el <code>&lt;li class="tarjeta"&gt;</code> que la contiene. Mira su borde y su margen de abajo.</span></li></ol><p><b>Qué observar:</b> el <code>div</code> tiene 16 píxeles de relleno por los cuatro lados (<code>1rem</code>), sin borde ni margen. Al subir el relleno izquierdo a 32, el ancho del contenido baja exactamente 16 píxeles y el texto se corre, pero la tarjeta no crece: el <code>div</code> ocupa el ancho disponible y el relleno se lo quita al contenido. El <code>li</code> tiene 1 píxel de borde por lado y 24 píxeles de margen abajo (<code>1.5rem</code>), el espacio entre una tarjeta y la siguiente. El ancho exacto del contenido depende del tamaño de tu ventana. Como en la otra práctica, los cambios desaparecen al recargar.</p></div></section>
+<section><h2><code>display</code>: bloque, en línea y lo que viene después</h2><div class="prose"><p>Todas las cajas tienen las cuatro capas, pero no todas se acomodan igual en la página. Lo decide la propiedad <b><code>display</code></b>. Cada etiqueta trae un valor de fábrica, y CSS lo puede cambiar sin cambiar lo que la etiqueta significa.</p><ul><li><b><code>block</code></b> (de <b>bloque</b>): la caja empieza en una línea nueva y ocupa todo el ancho disponible, como un párrafo. Acepta <code>width</code>, <code>height</code> y márgenes por los cuatro lados. Son de bloque <code>p</code>, <code>h1</code> a <code>h6</code>, <code>ul</code>, <code>section</code>, <code>header</code>, <code>div</code> y casi todas las etiquetas de estructura.</li><li><b><code>inline</code></b> (<b>en línea</b>): la caja va dentro de la línea de texto, como una palabra, y ocupa solo lo que mide su contenido. Ignora <code>width</code> y <code>height</code>, y sus márgenes de arriba y abajo no empujan a nadie. Son en línea <code>a</code>, <code>em</code>, <code>strong</code>, <code>span</code> y <code>time</code>.</li><li><b><code>inline-block</code></b> (<b>en línea y de bloque</b>): va dentro de la línea, como una palabra, pero acepta ancho, relleno y márgenes como un bloque. Es como Rocío pone, en este capítulo, su menú y sus habilidades uno al lado del otro: cada elemento es una caja <code>inline-block</code> que se acomoda como una palabra en un renglón y pasa al siguiente si no cabe.</li><li><b><code>none</code></b>: la caja desaparece y no ocupa lugar. Sirve, por ejemplo, para que el menú no salga al imprimir la página.</li></ul></div><figure class="fig fig-comparacion" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="Los valores de display, cada uno en su columna. block: cada caja ocupa todo el ancho disponible y empieza en una línea nueva, como los párrafos, los títulos y las section; acepta width, height y márgenes en los cuatro lados. inline: la caja va dentro de la línea de texto, como un enlace o un em; ocupa solo lo que mide su contenido e ignora width, height y los márgenes de arriba y abajo. inline-block: va dentro de la línea, como una palabra, pero acepta width, relleno y márgenes como un bloque; así están el menú y las habilidades de Rocío en el capítulo 4. none: la caja desaparece y no ocupa lugar. Al pie, lo que viene después: flex y grid, que reparten el espacio entre los hijos, en el capítulo 6.">
+<text x="20" y="24" class="t t-xs t-m">BLOCK</text>
+<rect x="20" y="36" width="270" height="200" rx="8" class="caja"/>
+<rect x="34" y="50" width="242" height="30" class="c-red"/><text x="44" y="70" class="t t-s t-mono">h2</text>
+<rect x="34" y="88" width="242" height="44" class="c-red"/><text x="44" y="108" class="t t-s t-mono">p</text>
+<rect x="34" y="140" width="242" height="30" class="c-red"/><text x="44" y="160" class="t t-s t-mono">ul</text>
+<text x="34" y="194" class="t t-s">todo el ancho, una debajo</text>
+<text x="34" y="212" class="t t-s">de otra; acepta width y height</text>
+<text x="315" y="24" class="t t-xs t-m">INLINE</text>
+<rect x="315" y="36" width="270" height="200" rx="8" class="caja"/>
+<text x="329" y="62" class="t t-s">Dibujo para que una idea</text>
+<rect x="329" y="70" width="64" height="20" class="c-apl"/>
+<text x="333" y="85" class="t t-s t-mono">em</text>
+<text x="398" y="85" class="t t-s">se entienda de un</text>
+<text x="329" y="108" class="t t-s">vistazo. <tspan class="k-apl t-b" style="text-decoration:underline">Escríbeme</tspan> para un</text>
+<text x="329" y="128" class="t t-s">encargo.</text>
+<text x="329" y="194" class="t t-s">dentro de la línea; ignora width,</text>
+<text x="329" y="212" class="t t-s">height y el margen de arriba y abajo</text>
+<text x="610" y="24" class="t t-xs t-m">INLINE-BLOCK</text>
+<rect x="610" y="36" width="270" height="200" rx="8" class="c-enl"/>
+<rect x="624" y="52" width="70" height="28" class="caja"/><text x="632" y="71" class="t t-s">Inicio</text>
+<rect x="700" y="52" width="86" height="28" class="caja"/><text x="708" y="71" class="t t-s">Proyectos</text>
+<rect x="792" y="52" width="76" height="28" class="caja"/><text x="800" y="71" class="t t-s">Contacto</text>
+<rect x="624" y="96" width="132" height="28" class="caja"/><text x="632" y="115" class="t t-s">Ilustración digital</text>
+<rect x="762" y="96" width="76" height="28" class="caja"/><text x="770" y="115" class="t t-s">Acuarela</text>
+<rect x="624" y="130" width="90" height="28" class="caja"/><text x="632" y="149" class="t t-s">Tipografía</text>
+<text x="624" y="194" class="t t-s">en la línea como palabras, pero</text>
+<text x="624" y="212" class="t t-s">con relleno y borde de caja</text>
+<rect x="20" y="256" width="270" height="46" rx="8" style="fill:none;stroke:var(--muted);stroke-dasharray:5 4"/>
+<text x="34" y="284" class="t t-s"><tspan class="t-mono t-b">none</tspan>: desaparece, no ocupa lugar</text>
+<rect x="315" y="256" width="565" height="46" rx="8" class="c-tra"/>
+<text x="329" y="284" class="t t-s"><tspan class="t-mono t-b k-tra">flex</tspan> y <tspan class="t-mono t-b k-tra">grid</tspan>: la caja reparte el espacio entre sus hijos (capítulo 6)</text>
+<text x="20" y="336" class="t t-s t-m">Cada etiqueta trae su display de fábrica: p, h1, section y ul son block; a, em, span y time son inline. CSS lo cambia sin cambiar el significado.</text>
+</svg></div><figcaption><b>Los valores de <code>display</code>.</b> Tres columnas. En <code>block</code>, tres cajas (<code>h2</code>, <code>p</code> y <code>ul</code>) una debajo de la otra, cada una de todo el ancho. En <code>inline</code>, un párrafo con un <code>em</code> y un enlace que van dentro del renglón. En <code>inline-block</code>, el menú y las habilidades de Rocío como cajas con relleno y borde, una al lado de la otra, que bajan al renglón siguiente cuando no caben. Abajo, <code>none</code> en línea punteada (desaparece) y, en otro color, <code>flex</code> y <code>grid</code>, lo que viene en el capítulo 6. Al pie, el <code>display</code> de fábrica de las etiquetas más comunes.</figcaption></figure><div class="prose"><p>Hay un detalle del menú que muestra por qué el modelo de caja y <code>display</code> van juntos. Un enlace es <code>inline</code>: si le pones relleno arriba y abajo, se pinta, pero no empuja las líneas de alrededor, y el área donde se puede hacer clic queda rara. Con <code>display: inline-block</code>, el relleno cuenta de verdad, y el enlace se vuelve una caja cómoda para tocar con el dedo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.menu li { display: inline-block; }</span>
+<span class="ln"></span>
+<span class="ln">.menu a {</span>
+<span class="ln">  display: inline-block;</span>
+<span class="ln">  padding: 0.5rem 0.75rem;</span>
+<span class="ln">  text-decoration: none;</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>inline-block</code> resuelve lo de hoy, pero tiene límites: no reparte el espacio sobrante, no alinea bien cajas de distinta altura y deja un pequeño espacio entre elementos (el del salto de línea en el HTML). Para eso existen dos valores más de <code>display</code>: <b><code>flex</code></b> y <b><code>grid</code></b>, que convierten a la caja en un contenedor que acomoda a sus hijos en una fila, en una columna o en una cuadrícula. Son el tema del capítulo 6, <a href="06-flexbox-y-grid.html">Maquetación con Flexbox y Grid</a>. La especificación moderna, además, describe <code>display</code> con dos palabras (cómo se acomoda la caja por fuera y cómo acomoda a sus hijos por dentro: <code>display: block flow</code>), pero las formas cortas de este capítulo siguen siendo las de todos los días.</p></div><div class="ml"><b>En la práctica</b><p>Las hojas de estilo de los sitios grandes suelen tener miles de reglas, y la especificidad es lo que más se descontrola. Por eso hay convenciones para nombrar clases, como BEM (bloque, elemento y modificador: <code>tarjeta</code>, <code>tarjeta__titulo</code>, <code>tarjeta--destacada</code>), cuyo objetivo es que casi todos los selectores tengan una sola clase, (0, 1, 0), y que gane siempre el orden del archivo. Los marcos de CSS, como Bootstrap, y las bibliotecas de clases utilitarias, como Tailwind CSS, siguen la misma idea. El CSS moderno agregó dos herramientas para lo mismo: la pseudoclase <code>:where()</code>, que tiene especificidad cero, y las capas de cascada (<code>@layer</code>), que deciden antes que la especificidad. La página de Rocío no necesita nada de eso: con clases simples y un archivo ordenado, la cascada trabaja sola. Cómo se organizan los estilos de una aplicación grande, con tokens de diseño y esas bibliotecas, está en <a href="https://aaramirez.github.io/frontend/08-estilos.html" target="_blank" rel="noopener">«Frontend»</a>.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Estilos con clases y especificidad baja, para que la cascada trabaje a tu favor.</b> Una regla de CSS tiene un selector, que dice a quién se aplica, y declaraciones de propiedad y valor, que dicen qué cambia y cómo. El CSS va en un archivo aparte, enlazado con <code>link</code> desde todas las páginas. Los selectores apuntan por etiqueta, clase, id, atributo, posición o estado. Cuando dos reglas chocan, la cascada desempata en orden: origen e importancia, estilo en línea, especificidad (id, clase, tipo, comparada columna por columna) y, al final, el orden. Las propiedades del texto se heredan de padres a hijos; las de la caja, no. Cada elemento es una caja de contenido, relleno, borde y margen, y con <code>box-sizing: border-box</code> el ancho que escribes es el que ocupa. <code>display</code> decide si la caja es un bloque, va en línea o las dos cosas. Y las DevTools te muestran todo en vivo: la regla tachada, el valor calculado y el diagrama de la caja. En el capítulo siguiente, la página de Rocío recibe su tipografía, sus colores como variables, un tema oscuro e imágenes que pesan poco.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>En la regla <code>.boton { color: #ffffff; }</code>, ¿cuál es el selector, cuál la propiedad y cuál el valor?</summary><p>El selector es <code>.boton</code> (todo elemento con esa clase), la propiedad es <code>color</code> y el valor es <code>#ffffff</code>.</p></details><details><summary>¿Por qué la página de Rocío pone sus estilos en <code>css/estilos.css</code> y no en un <code>style</code> dentro de cada página?</summary><p>Porque un archivo aparte lo comparten las tres páginas: un cambio llega a todas, el HTML queda limpio y el navegador lo descarga una vez y lo guarda en caché.</p></details><details><summary>¿Cuál es la especificidad de <code>.etiquetas li:hover</code> y le gana a <code>#contacto a</code>?</summary><p><code>.etiquetas li:hover</code> es (0, 2, 1): dos en la columna de clase (la clase y la pseudoclase) y uno en la de tipo. <code>#contacto a</code> es (1, 0, 1). Gana <code>#contacto a</code>, porque se decide en la primera columna, la de id.</p></details><details><summary>Dos reglas tienen la misma especificidad y le dan colores distintos al mismo enlace. ¿Cuál gana?</summary><p>La que aparece última, porque el orden es el último desempate de la cascada.</p></details><details><summary>El <code>body</code> de Rocío tiene <code>color: #2b2522</code> y un fondo crema. ¿Por qué los párrafos heredan el color y no repiten el fondo como si fuera suyo?</summary><p>Porque <code>color</code> es una propiedad del texto y se hereda; <code>background</code> es de la caja y no se hereda. Los párrafos no tienen fondo propio: lo que se ve detrás es el fondo del <code>body</code>.</p></details><details><summary>Una caja tiene <code>width: 300px</code>, <code>padding: 20px</code> y <code>border: 2px solid</code>. ¿Cuánto mide de ancho con <code>content-box</code> y con <code>border-box</code>?</summary><p>Con <code>content-box</code>, 300 + 40 + 4 = 344 píxeles. Con <code>border-box</code>, 300 píxeles, y al contenido le quedan 256.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre los píxeles de CSS y los píxeles físicos de una pantalla de celular?<small>Pista: busca «CSS pixel device pixel ratio».</small></li><li>¿Qué hacen los «reset» y los «normalize» de CSS, y por qué los navegadores traen estilos distintos de fábrica?<small>Pista: busca «CSS reset normalize.css».</small></li><li>¿Qué es el contexto de formato de bloque y qué tiene que ver <code>display: flow-root</code> con los márgenes que se juntan?<small>Pista: busca «block formatting context flow-root».</small></li><li>¿Por qué se llama «hexadecimal» la notación de colores, y cuántos colores distintos se pueden escribir con seis cifras?<small>Pista: busca «sistema hexadecimal colores web».</small></li><li>¿Qué son los preprocesadores de CSS como Sass, y qué cosas que antes solo ellos hacían ya llegaron al CSS de los navegadores?<small>Pista: busca «Sass vs CSS nesting variables».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://web.dev/learn/css/the-cascade" target="_blank" rel="noopener">The cascade <small>el capítulo de web.dev sobre la cascada, con origen, importancia y orden, en inglés</small></a><a class="vid" href="https://web.dev/learn/css/specificity" target="_blank" rel="noopener">Specificity <small>web.dev sobre la especificidad, con ejemplos para practicar, en inglés</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/CSS/Specificity" target="_blank" rel="noopener">Especificidad <small>la referencia de MDN, con <code>:is()</code>, <code>:not()</code> y <code>:where()</code></small></a><a class="vid" href="https://web.dev/learn/css/box-model" target="_blank" rel="noopener">Box model <small>web.dev sobre el modelo de caja y <code>box-sizing</code>, en inglés</small></a><a class="vid" href="https://developer.chrome.com/docs/devtools/css/reference" target="_blank" rel="noopener">CSS features reference <small>las pestañas Estilos y Calculado de las DevTools de Chrome: la especificidad al pasar el ratón, lo heredado y el diagrama de caja, en inglés</small></a><a class="vid" href="https://www.w3.org/Style/LieBos2e/history/" target="_blank" rel="noopener">Cascading Style Sheets, designing for the Web: la historia de CSS <small>el capítulo de Håkon Wium Lie y Bert Bos sobre cómo nació CSS, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="04-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const OBJ={boton:'#escribeme',h1:'h1',oficio:'.oficio',menu:'.menu li:nth-child(2) a'};
+  const AL={boton:'al botón',h1:'al título',oficio:'al oficio',menu:'al enlace «Proyectos»'};
+  const NOMBRE={boton:'el botón',h1:'el título',oficio:'el oficio',menu:'el enlace «Proyectos»'};
+  const HTML='<header class="cabecera"><a class="marca" href="#">Rocío Andrade</a><nav><ul class="menu"><li><a href="#">Inicio</a></li><li><a href="#">Proyectos</a></li><li><a href="#">Contacto</a></li></ul></nav></header>'+
+    '<main><section class="presentacion"><div><h1>Rocío Andrade</h1><p class="oficio">Ilustradora y diseñadora gráfica en Medellín</p>'+
+    '<p><a class="boton" id="escribeme" href="#">Escríbeme para un encargo</a></p></div></section></main>';
+  const BASE='*,*::before,*::after{box-sizing:border-box}body{margin:0;color:#2b2522;background:#fffaf5;font-family:system-ui,sans-serif}'+
+    '.cabecera,main{width:min(100% - 2rem,60rem);margin-inline:auto}.cabecera{padding-block:.6rem;border-bottom:1px solid #eadfd6}.marca{font-weight:700;text-decoration:none}'+
+    '.menu{margin:0;padding:0;list-style:none}.menu li{display:inline-block}.menu a{display:inline-block;padding:.4rem .6rem;text-decoration:none}main{padding-block:.8rem}h1{margin:.2em 0}'+
+    '.boton{display:inline-block;padding:.75rem 1.25rem;border:0;background:#b4472f;font-weight:600;text-decoration:none}'+
+    '.c04a-marca{outline:3px dashed #1f5fa8;outline-offset:3px}';
+  let invertido=false;
+
+  // Divide por comas de primer nivel (fuera de paréntesis y corchetes).
+  function partir(s){
+    const out=[];let d=0,cur='',q=null;
+    for(const ch of s){
+      if(q){cur+=ch;if(ch===q)q=null;continue;}
+      if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue;}
+      if(ch==='('||ch==='[')d++;
+      if(ch===')'||ch===']')d--;
+      if(ch===','&&d===0){out.push(cur);cur='';continue;}
+      cur+=ch;
+    }
+    out.push(cur);return out.map(x=>x.trim()).filter(Boolean);
+  }
+  const mayor=(x,y)=>(x[0]-y[0]||x[1]-y[1]||x[2]-y[2])>=0?x:y;
+  const LEGADO=['before','after','first-line','first-letter'];
+  // Especificidad de un selector complejo, según Selectors Level 4.
+  function espec(sel){
+    let a=0,b=0,c=0,i=0;
+    const n=sel.length;
+    const ident=()=>{let s='';while(i<n&&/[\w\- -￿\\]/.test(sel[i])){if(sel[i]==='\\'){s+=sel[i]+(sel[i+1]||'');i+=2;}else s+=sel[i++];}return s;};
+    const parentesis=()=>{let d=0,s='';if(sel[i]!=='(')return null;i++;d=1;while(i<n&&d>0){if(sel[i]==='(')d++;if(sel[i]===')')d--;if(d>0)s+=sel[i];i++;}return s;};
+    while(i<n){
+      const ch=sel[i];
+      if(ch==='#'){i++;ident();a++;}
+      else if(ch==='.'){i++;ident();b++;}
+      else if(ch==='['){let d=0;while(i<n){if(sel[i]==='[')d++;if(sel[i]===']'){d--;if(d===0){i++;break;}}i++;}b++;}
+      else if(ch===':'){
+        i++;
+        if(sel[i]===':'){i++;ident();parentesis();c++;continue;}
+        const nom=ident().toLowerCase();
+        const arg=parentesis();
+        if(LEGADO.includes(nom)){c++;}
+        else if(nom==='where'){}
+        else if(['is','not','has','matches'].includes(nom)&&arg!==null){
+          let m=[0,0,0];partir(arg).forEach(p=>{m=mayor(espec(p),m);});a+=m[0];b+=m[1];c+=m[2];
+        }
+        else if((nom==='nth-child'||nom==='nth-last-child')&&arg&&/\sof\s/i.test(arg)){
+          b++;let m=[0,0,0];partir(arg.split(/\sof\s/i)[1]).forEach(p=>{m=mayor(espec(p),m);});a+=m[0];b+=m[1];c+=m[2];
+        }
+        else b++;
+      }
+      else if(ch==='*'){i++;}
+      else if(/[\w\- -￿\\]/.test(ch)){ident();c++;}
+      else i++;
+    }
+    return [a,b,c];
+  }
+  function docVista(){const f=$('#c04a-vista');return f.contentDocument;}
+  function evaluar(txt,el){
+    txt=(txt||'').trim();
+    if(!txt)return {err:'Escribe un selector.'};
+    try{document.createDocumentFragment().querySelector(txt);}catch(e){return {err:'No es un selector válido: el navegador ignoraría toda la regla.'};}
+    const partes=partir(txt);
+    let best=null,aplica=false;
+    for(const p of partes){
+      let ok=false;try{ok=!!(el&&el.matches(p));}catch(e){}
+      const s=espec(p);
+      if(ok){aplica=true;best=best?mayor(s,best):s;}
+    }
+    if(!best){best=[0,0,0];partes.forEach(p=>{best=mayor(espec(p),best);});}
+    return {s:best,aplica,partes:partes.length};
+  }
+  const fmt=s=>'('+s.join(', ')+')';
+  function marcador(id,s,dec){
+    const nom=['id','clase','tipo'];
+    $(id).innerHTML=s?s.map((v,k)=>'<div'+(dec===k?' class="c04a-dec"':'')+'><b>'+v+'</b><span>'+nom[k]+'</span></div>').join(''):'';
+  }
+  function pintar(){
+    const d=docVista();
+    if(!d||!d.body||!d.getElementById('escribeme'))return;
+    const obj=$('#c04a-obj').value,el=d.querySelector(OBJ[obj]);
+    d.querySelectorAll('.c04a-marca').forEach(x=>x.classList.remove('c04a-marca'));
+    if(el)el.classList.add('c04a-marca');
+    const A={nom:'A',txt:$('#c04a-sa').value,col:$('#c04a-ca').value,imp:$('#c04a-ia').checked};
+    const B={nom:'B',txt:$('#c04a-sb').value,col:$('#c04a-cb').value,imp:$('#c04a-ib').checked};
+    A.r=evaluar(A.txt,el);B.r=evaluar(B.txt,el);
+    const orden=invertido?[B,A]:[A,B];
+    raiz.querySelector('#c04a-ra h4').textContent='Regla A ('+(invertido?'va después':'va primero')+')';
+    raiz.querySelector('#c04a-rb h4').textContent='Regla B ('+(invertido?'va primero':'va después')+')';
+    // Pone las dos reglas de verdad en la vista, en su orden.
+    let st=d.getElementById('c04a-reglas');
+    const css=orden.filter(R=>!R.r.err).map(R=>R.txt+' { color: '+R.col+(R.imp?' !important':'')+'; }').join('\n');
+    st.textContent=css;
+    // Quién gana, paso a paso.
+    let dec=null,gana=null,porque='';
+    const aplican=orden.filter(R=>!R.r.err&&R.r.aplica);
+    if(aplican.length===2){
+      const [P,U]=aplican;
+      if(P.imp!==U.imp){gana=P.imp?P:U;porque='Las dos se aplican, pero solo la regla '+gana.nom+' lleva <code>!important</code>: gana sin mirar la especificidad.';}
+      else{
+        const sp=P.r.s,su=U.r.s;
+        for(let k=0;k<3;k++){if(sp[k]!==su[k]){dec=k;break;}}
+        if(dec!==null){gana=sp[dec]>su[dec]?P:U;const col=['id','clase','tipo'][dec];
+          porque='Las dos se aplican '+AL[obj]+'. Especificidad: A '+fmt(A.r.s)+', B '+fmt(B.r.s)+'. Se compara columna por columna y se decide en la de <b>'+col+'</b>: gana la regla '+gana.nom+(gana===P?', aunque la otra venga después.':'.');}
+        else{gana=U;porque='Las dos se aplican y empatan en especificidad '+fmt(sp)+'. Decide el orden: gana la que aparece última, la regla '+U.nom+'.';}
+      }
+    }else if(aplican.length===1){gana=aplican[0];porque='Solo la regla '+gana.nom+' se aplica '+AL[obj]+'; la otra ni siquiera entra a competir.';}
+    else porque='Ninguna de las dos reglas se aplica '+AL[obj]+': su color sale de las demás reglas de la página.';
+    [[A,'#c04a-ra','#c04a-ma','#c04a-ea'],[B,'#c04a-rb','#c04a-mb','#c04a-eb']].forEach(([R,caja,m,e])=>{
+      const c=$(caja);c.classList.toggle('c04a-gana',R===gana);c.classList.toggle('c04a-pierde',!!gana&&R!==gana&&!R.r.err&&R.r.aplica);
+      const est=$(e);
+      if(R.r.err){marcador(m,null);est.className='c04a-estado c04a-err';est.textContent=R.r.err;return;}
+      marcador(m,R.r.s,(R===gana||(gana&&R.r.aplica))?dec:null);
+      est.className='c04a-estado'+(R.r.aplica?'':' c04a-no');
+      est.textContent=R.r.aplica?(R===gana?'Se aplica y gana.':'Se aplica, pero pierde: en el panel Estilos se vería tachada.'):'No se aplica '+AL[obj]+'.';
+    });
+    const real=el?d.defaultView.getComputedStyle(el).color:'';
+    let extra='';
+    if(obj==='boton'&&el){
+      const fondo=d.defaultView.getComputedStyle(el).backgroundColor;
+      if(real===fondo)extra=' <span class="warn">El texto quedó del mismo color que el fondo: el botón parece vacío.</span>';
+    }
+    $('#c04a-out').innerHTML=porque+' Tu navegador pintó '+NOMBRE[obj]+' con <code>'+real+'</code>.'+extra;
+  }
+  function cargar(){
+    const f=$('#c04a-vista');
+    f.addEventListener('load',pintar);
+    f.srcdoc='<!doctype html><html lang="es"><head><meta charset="utf-8"><style>'+BASE+'</style><style id="c04a-reglas"></style></head><body>'+HTML+'<\/body><\/html>';
+  }
+  ['#c04a-sa','#c04a-sb'].forEach(s=>$(s).addEventListener('input',pintar));
+  ['#c04a-ca','#c04a-cb','#c04a-ia','#c04a-ib','#c04a-obj'].forEach(s=>$(s).addEventListener('change',pintar));
+  $('#c04a-orden').addEventListener('click',()=>{invertido=!invertido;pintar();});
+  $('#c04a-caso').addEventListener('click',()=>{invertido=false;$('#c04a-sa').value='.presentacion a';$('#c04a-sb').value='.boton';$('#c04a-ca').value='#b4472f';$('#c04a-cb').value='#ffffff';$('#c04a-ia').checked=false;$('#c04a-ib').checked=false;$('#c04a-obj').value='boton';pintar();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="04-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  let bs='border-box';
+  function pintar(){
+    const w=+$('#c04b-w').value,p=+$('#c04b-p').value,b=+$('#c04b-b').value,m=+$('#c04b-m').value;
+    $('#c04b-ow').textContent=w+' px';$('#c04b-op').textContent=p+' px';$('#c04b-ob').textContent=b+' px';$('#c04b-om').textContent=m+' px';
+    const caja=$('#c04b-caja');
+    caja.style.boxSizing=bs;caja.style.width=w+'px';caja.style.padding=p+'px';caja.style.borderWidth=b+'px';caja.style.margin=m+'px';
+    raiz.querySelectorAll('#c04b-bs button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===bs)));
+    // Lo que mide el navegador.
+    const borde=caja.offsetWidth,cont=$('#c04b-cont').offsetWidth,total=$('#c04b-margen').offsetWidth;
+    const celda=(v,t)=>'<div><b>'+v+' px</b><span>'+t+'</span></div>';
+    $('#c04b-cuenta').innerHTML=celda(cont,'contenido')+celda(borde,'de borde a borde (lo que se ve)')+celda(total,'lugar que ocupa con el margen');
+    let msg;
+    if(bs==='content-box'){
+      msg='<b>content-box:</b> <code>width: '+w+'px</code> es solo el contenido. La caja visible mide '+w+' + '+p+' + '+p+' + '+b+' + '+b+' = <b>'+(w+2*p+2*b)+' px</b>, más de lo que escribiste. ';
+      if(2*p+2*b>0)msg+='Si dos tarjetas de 50 % llevan relleno o borde, ya no caben una al lado de la otra. ';
+    }else{
+      const c=w-2*p-2*b;
+      msg='<b>border-box:</b> <code>width: '+w+'px</code> incluye relleno y borde. La caja visible mide <b>'+w+' px</b> y al contenido le quedan '+w+' − '+(2*p)+' − '+(2*b)+' = <b>'+Math.max(0,c)+' px</b>. ';
+      if(c<0)msg+='<span class="warn">El relleno y el borde ya no caben en '+w+' px: el contenido queda en 0 y la caja crece.</span> ';
+      else msg+='Por eso la página de Rocío lo pone en todos los elementos: lo que escribes es lo que mide. ';
+    }
+    msg+='El margen ('+m+' px por lado) nunca entra en <code>width</code>: separa la caja de sus vecinas.';
+    $('#c04b-out').innerHTML=msg;
+  }
+  ['#c04b-w','#c04b-p','#c04b-b','#c04b-m'].forEach(s=>$(s).addEventListener('input',pintar));
+  $('#c04b-bs').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;bs=x.dataset.v;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>
