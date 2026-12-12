@@ -1,0 +1,31 @@
+# Páginas web
+
+> Cómo llega una página a tu pantalla y cómo se hace una: HTML semántico, CSS, Flexbox y Grid, diseño adaptable, accesibilidad, formularios, publicar gratis un sitio estático y que Google lo encuentre y se vea bien al compartirlo.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/paginas-web/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/paginas-web/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/paginas-web/temario.md)
+
+## Parte 1 · El contenido
+
+- [01. Del URL al píxel](https://aaramirez.github.io/paginas-web/01-del-url-al-pixel.md)
+- [02. Tu primera página](https://aaramirez.github.io/paginas-web/02-tu-primera-pagina.md)
+- [03. HTML semántico](https://aaramirez.github.io/paginas-web/03-html-semantico.md)
+
+## Parte 2 · La presentación
+
+- [04. Cascada y caja](https://aaramirez.github.io/paginas-web/04-css-cascada-y-caja.md)
+- [05. Texto, color e imágenes](https://aaramirez.github.io/paginas-web/05-texto-color-e-imagenes.md)
+- [06. Flexbox y Grid](https://aaramirez.github.io/paginas-web/06-flexbox-y-grid.md)
+- [07. Diseño adaptable](https://aaramirez.github.io/paginas-web/07-diseno-adaptable.md)
+
+## Parte 3 · Para todos y en internet
+
+- [08. Accesibilidad](https://aaramirez.github.io/paginas-web/08-accesibilidad-del-marcado.md)
+- [09. Formularios](https://aaramirez.github.io/paginas-web/09-formularios.md)
+- [10. Publicar](https://aaramirez.github.io/paginas-web/10-publicar.md)
+- [11. Buscadores y redes](https://aaramirez.github.io/paginas-web/11-buscadores-y-redes.md)
